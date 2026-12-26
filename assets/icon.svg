@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Portal Belajar TI">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+  <circle cx="420" cy="96" r="88" fill="#ffffff" opacity="0.09"/>
+  <circle cx="92" cy="424" r="108" fill="#ffffff" opacity="0.07"/>
+  <!-- Minimalist Graduation Cap -->
+  <polygon points="256,104 424,180 256,256 88,180" fill="url(#capGrad)"/>
+  <path d="M156,214 L156,272 C156,304 202,328 256,328 C310,328 356,304 356,272 L356,214 L256,260 Z" fill="#e0f2fe" opacity="0.96"/>
+  <line x1="398" y1="192" x2="398" y2="274" stroke="#fde047" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="398" cy="284" r="14" fill="#fde047"/>
+  <!-- Monogram TI Pill -->
+  <rect x="136" y="358" width="240" height="72" rx="36" fill="rgba(255,255,255,0.2)"/>
+  <text x="256" y="407" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="2">TI</text>
+</svg>

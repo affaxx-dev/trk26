@@ -1,0 +1,60 @@
+# Berkas mentah dosen / tugas (tetap simpan privat di Google Drive kampus)
+*.pdf
+*.pptx
+*.ppt
+*.docx
+*.doc
+*.xlsx
+*.xls
+*.zip
+*.rar
+*.7z
+
+# Kredensial & rahasia
+.env
+.env.*
+*.key
+*.pem
+*.p12
+
+# File sementara & sistem operasi
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log
+*.tmp
+node_modules/
+
+# Ekspor pengguna, salinan dan database lokal
+portal-ti-backup-*.json
+/backups/
+/backup/
+*.bak
+*.dump
+*.sqlite*
+*.db
+*.sql.gz
+/dumps/
+# Kredensial dan konfigurasi lokal
+*.pfx
+*.jks
+*.ppk
+*.key.json
+service-account*.json
+credentials*.json
+/secrets/
+*.local.json
+.npmrc
+/supabase/.temp/
+# Artefak lokal & dokumen audit internal (tetap disimpan lokal)
+/portal-release/
+/dist/
+/.cache/
+/coverage/
+/playwright-report/
+/test-results/
+/docs/audit/
+/docs/uas-readiness/
+*.har
+*.log.*
+*.tar.gz

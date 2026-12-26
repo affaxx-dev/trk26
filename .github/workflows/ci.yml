@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - 'uas/**'
+      - 'fix/**'
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Syntax & Regression Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Check JavaScript syntax
+        run: |
+          for file in assets/*.js assets/labs/*.js sw.js scripts/preview-uas.mjs; do
+            node --check "$file"
+          done
+
+      - name: Run data-integrity and integration tests
+        run: node --test tests/data-integrity.test.mjs tests/integration.test.mjs

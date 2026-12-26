@@ -1,0 +1,36 @@
+name: Laporan Bug
+description: Laporkan error tampilan, navigasi, lab interaktif, atau mode offline.
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Deskripsi Singkat
+      placeholder: Apa yang terjadi dan di bagian mana?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Langkah Reproduksi
+      placeholder: |
+        1. Buka ...
+        2. Klik ...
+        3. Lihat error ...
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Perangkat & Browser
+      placeholder: "Contoh: Android Chrome 131 / Windows Edge / iPhone Safari"
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Catatan Tambahan / Screenshot
+      description: Jangan lampirkan token, URL login, atau data pribadi.
+      placeholder: Versi portal yang terlihat (mis. v3.3.10) dan tangkapan layar bila ada.

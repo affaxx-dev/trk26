@@ -1,0 +1,43 @@
+name: Koreksi Soal / Materi
+description: Laporkan typo, kunci jawaban keliru, atau materi yang perlu diperbarui.
+title: "[Materi] "
+labels:
+  - content
+body:
+  - type: dropdown
+    id: course
+    attributes:
+      label: Mata Kuliah
+      options:
+        - PTI — Pengantar Teknologi Informasi
+        - K3 & Etika — Kode Etik Profesi & K3
+        - SBD — Sistem Basis Data
+        - Algopro — Algoritma & Pemrograman
+        - SO — Sistem Operasi
+        - Arkom — Arsitektur Komputer
+        - Matdis — Matematika Diskrit
+        - DGM — Desain Grafis & Multimedia
+        - B. Indo — Bahasa Indonesia
+    validations:
+      required: true
+  - type: input
+    id: module
+    attributes:
+      label: Modul / Nomor Soal
+      placeholder: "Contoh: SBD Modul 05, Kuis #3 atau Flashcard #2"
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: Masalah yang Ditemukan
+      placeholder: Jelaskan bagian yang salah/membingungkan.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Usulan Perbaikan & Rujukan
+      placeholder: Tulis jawaban/redaksi yang benar beserta rujukan (slide dosen, dokumentasi, KBBI, dll.).
+    validations:
+      required: true

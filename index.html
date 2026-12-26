@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-scheme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Portal Belajar TI — D4 TRK Polines</title>
+  <meta name="description" content="Portal belajar interaktif offline-first untuk mahasiswa D4 TRK TI Polines: ringkasan, detail 5 lapisan, flashcard 3D, kuis ujian, dan lab interaktif." />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://ipcesvugkleendfwkivv.supabase.co https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://drive.google.com https://docs.google.com;" />
+  <meta property="og:title" content="Portal Belajar TI — D4 TRK Polines" />
+  <meta property="og:description" content="Rangkuman 5 lapisan, flashcard 3D, simulasi ujian, dan lab praktik interaktif lintas mata kuliah D4 TRK Polines (offline-first)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:image" content="assets/og-preview.png" />
+  <meta name="twitter:image" content="assets/og-preview.png" />
+  <meta name="twitter:title" content="Portal Belajar TI — D4 TRK Polines" />
+  <meta name="twitter:description" content="Portal belajar interaktif offline-first untuk 9 mata kuliah Prodi D4 TRK (TI) Polines." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <script src="assets/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/app.css" />
+</head>
+<body>
+  <div id="readingProgressBar" class="reading-progress-bar" aria-hidden="true">
+    <div id="readingProgressFill" class="reading-progress-fill"></div>
+  </div>
+  <div id="appRoot"><p role="status">Memuat Portal Belajar TI… Jika halaman belum terbuka, sambungkan internet dan muat ulang. Data lokal tidak perlu dihapus.</p></div>
+  <div id="portalOverlayRoot"></div>
+
+  <!-- Core Security, Storage & Sync Foundation -->
+  <script src="assets/security.js"></script>
+  <script src="assets/storage.js"></script>
+  <script src="assets/sync.js"></script>
+  <script src="assets/cloud-config.js"></script>
+  <script src="assets/supabase-sync.js"></script>
+
+  <!-- Registry, Source Catalog & Course Modules -->
+  <script src="data/courses.js"></script>
+  <script src="data/sources.js"></script>
+  <script src="data/pti.js"></script>
+  <script src="data/k3.js"></script>
+  <script src="data/sbd.js"></script>
+  <script src="data/algopro.js"></script>
+  <script src="data/so.js"></script>
+  <script src="data/arkom.js"></script>
+  <script src="data/matdis.js"></script>
+  <script src="data/desain.js"></script>
+  <script src="data/bindo.js"></script>
+  <!-- Seluruh 9 mata kuliah Semester 1 aktif -->
+
+  <!-- Interactive Labs Registry & Modules -->
+  <script src="assets/labs/lab-registry.js"></script>
+  <script src="assets/erd-lab.js"></script>
+  <!-- Lab modular dimuat lazy lewat lab-registry.js (9/9 matkul punya lab) -->
+
+  <!-- App Engine v2 -->
+  <script src="assets/app.js"></script>
+</body>
+</html>

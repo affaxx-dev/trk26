@@ -1,0 +1,16 @@
+# Header keamanan untuk deployment Cloudflare Pages / Netlify.
+# Saat menyambung Cloud DB (Fase 4), tambahkan origin Supabase/Firebase ke connect-src
+# dan origin OAuth Google jika memakai popup/SDK eksternal pada script-src.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://ipcesvugkleendfwkivv.supabase.co https://cloudflareinsights.com; frame-src https://drive.google.com https://docs.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';
+
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
+
+/belajar/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate

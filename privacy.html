@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-scheme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script src="assets/theme-init.js"></script>
+  <title>Kebijakan Privasi — Portal Belajar TI</title>
+  <meta name="description" content="Kebijakan privasi ringkas untuk Portal Belajar TI (D4 TRK Polines): mode tamu lokal, login Google opsional lewat Supabase, dan statistik kunjungan tanpa iklan." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+    }
+    html[data-theme="light"] { --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --accent:#2563eb; }
+    html[data-theme="paper"] { --bg:#f6f1e7; --card:#fffdf8; --text:#292524; --muted:#78716c; --border:#e7dfd2; --accent:#b45309; }
+    html[data-theme="mint"] { --bg:#eef7f3; --card:#fff; --text:#12312d; --muted:#52736b; --border:#cfe4db; --accent:#0f766e; }
+    html[data-theme="dark"] { --bg:#09101d; --card:#111b2e; --text:#f1f5f9; --muted:#94a3b8; --border:#334155; --accent:#60a5fa; }
+    html[data-theme="nord"] { --bg:#242933; --card:#2e3440; --text:#eceff4; --muted:#aeb8c5; --border:#434c5e; --accent:#88c0d0; }
+    html[data-theme="obsidian"] { --bg:#08080e; --card:#11111c; --text:#f4f0ff; --muted:#aaa3bd; --border:#302b40; --accent:#a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 48px;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      line-height: 1.3;
+    }
+    .updated {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    h2 {
+      margin: 22px 0 8px;
+      font-size: 1.1rem;
+    }
+    p, li {
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+    }
+    ul {
+      margin: 0 0 12px;
+      padding-left: 20px;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    a:hover { text-decoration: underline; }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+    }
+    footer {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back-link" href="./">&larr; Kembali ke Portal Belajar TI</a>
+    <h1>Kebijakan Privasi</h1>
+    <p class="updated">Terakhir diperbarui: 25 Desember 2026</p>
+
+    <p>Portal Belajar TI adalah media belajar statis untuk mata kuliah Semester 1 D4 Teknologi Rekayasa Komputer (TRK) Polines. Kami menjaga data pengunjung seminimal mungkin.</p>
+
+    <h2>1. Mode Tamu (Penyimpanan Lokal)</h2>
+    <p>Portal dapat digunakan penuh tanpa masuk (login). Pada mode tamu, progres baca, status flashcard, catatan pribadi, pilihan tema, dan skor latihan hanya disimpan di penyimpanan lokal browser (<code>localStorage</code>) perangkat masing-masing dan tidak dikirim ke server mana pun.</p>
+
+    <h2>2. Login Google Opsional (Supabase)</h2>
+    <p>Pengguna dapat memilih masuk dengan akun Google untuk menyinkronkan progres belajar lintas perangkat. Saat Anda memilih masuk:</p>
+    <ul>
+      <li>Data yang diterima dari Google dibatasi pada identitas dasar: <strong>nama tampilan</strong> dan <strong>alamat email Google</strong>.</li>
+      <li>Progres belajar, catatan, preferensi tema, serta riwayat skor latihan disimpan di database Supabase milik pengelola portal.</li>
+      <li>Setiap tabel dilindungi kebijakan <strong>Row Level Security (RLS)</strong> sehingga pengguna hanya dapat membaca, mengubah, dan menghapus data miliknya sendiri.</li>
+      <li>Data tidak dijual dan tidak dibagikan ke pihak ketiga untuk iklan atau profil pemasaran.</li>
+    </ul>
+
+    <h2>3. Statistik Kunjungan</h2>
+    <p>Situs ini menggunakan <strong>Cloudflare Web Analytics</strong> untuk melihat jumlah kunjungan agregat dan halaman yang paling sering diakses tanpa cookie pelacak iklan maupun pelacakan lintas situs.</p>
+
+    <h2>4. Kontak &amp; Penghapusan Data</h2>
+    <p>Anda dapat keluar dari akun Google dan mereset data lokal kapan saja melalui tombol <strong>Data</strong> di dalam portal. Untuk meminta penghapusan akun atau seluruh data sinkronisasi cloud di Supabase, silakan hubungi pengelola melalui email <a href="mailto:akhmadmuwaffaq@gmail.com">akhmadmuwaffaq@gmail.com</a>.</p>
+
+    <footer>
+      Portal Belajar TI &middot; <a href="./">Beranda Portal</a>
+    </footer>
+  </main>
+</body>
+</html>
