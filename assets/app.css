@@ -4687,17 +4687,620 @@ body.sidebar-locked .cmap-header .topbar-group{display:none}.cmap-header{padding
 .course-banner > div:first-child { background:rgba(0,0,0,.63); padding:6px 10px; border-radius:10px; min-width:0; position:relative; z-index:1; }
 .course-banner > div:first-child > div:last-child > div { opacity:1!important; }
 
-.study-guide,.study-prompt {color:var(--text);background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--primary);padding:18px 22px;border-radius:14px;margin:16px 0;overflow-wrap:anywhere}
-.study-guide h1 {font-size:clamp(21px,3vw,28px);line-height:1.2;margin:0}
-.study-guide p,.study-prompt p {margin:6px 0;line-height:1.6}
-.study-guide a,.study-guide summary,.study-prompt summary {color:var(--text);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.study-guide li {margin:8px 0}
-.study-guide ul {padding-left:20px}
-.course-body .course-code {font-size:13px;letter-spacing:.06em;color:var(--muted)}
-.course-body .course-desc {font-size:14px;line-height:1.55;min-height:0}
-.course-body {gap:9px}
-.course-card .course-actions {flex-wrap:wrap}
-.course-card .course-actions .btn {min-height:40px}
+
+/* Hub belajar */
+.study-guide {
+  display:grid; grid-template-columns:1.12fr 1fr; align-items:center;
+  margin:20px 0 26px; border:1px solid var(--border); border-radius:20px;
+  background:linear-gradient(110deg,var(--primary-soft),transparent 64%),var(--surface);
+  padding:clamp(16px,2vw,26px);gap:24px;overflow-wrap:anywhere;
+}
+.study-main h1 {font-size:clamp(23px,3vw,30px);letter-spacing:-.035em;line-height:1.2;margin:0 0 10px}
+.study-guide p,.study-prompt p {margin:6px 0;line-height:1.55}
+.study-guide p {font-size:14px;color:var(--muted)}
+.study-guide a {color:var(--text);text-decoration:none}
+.study-guide a:hover strong,.start-link:hover {text-decoration:underline;text-underline-offset:3px}
+.start-link,.resume-link small {font-size:13px;font-weight:700}
+.resume-link {display:flex;align-items:center;justify-content:space-between;gap:15px}
+.resume-link strong {display:block;margin-top:3px;line-height:1.38;font-size:16px}
+.resume-arrow {display:grid;place-items:center;border-radius:50%;background:var(--primary);color:var(--on-primary);flex:0 0 42px;height:42px;font-size:23px;transition:transform .16s}
+.resume-link:hover .resume-arrow {transform:translateX(3px)}
+.study-review,.study-tip {min-width:0;padding:16px 18px;background:var(--surface);border:1px solid var(--border);border-radius:15px;font-size:14px}
+.study-tip p {margin-bottom:0}
+.study-review summary {cursor:pointer;font-weight:700}
+.study-review summary span {font-size:12px;color:var(--muted);margin-left:5px}
+.study-review ul {margin:10px 0 0;padding:0;list-style:none;max-height:152px;overflow:auto}
+.study-review small {flex:none;border-radius:7px;padding:5px 8px;font-size:12px;font-weight:700;background:var(--warn-soft);color:var(--warn)}
+.study-prompt {color:var(--text);background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--primary);padding:18px 22px;border-radius:14px;margin:16px 0;overflow-wrap:anywhere}
+.study-prompt summary {cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.course-heading {display:flex;gap:12px;align-items:center}
+.course-heading svg {flex:none;width:42px;height:42px;padding:9px;border-radius:13px;background:color-mix(in srgb,var(--ink) 13%,var(--surface));color:color-mix(in srgb,var(--ink) 53%,var(--text))}
+.course-heading h3 {letter-spacing:-.02em;font-size:17px}
+.course-heading .course-code {font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.course-body .course-desc {font-size:14px;line-height:1.5;min-height:0}
+.course-body small {color:var(--muted);font-size:13px}
+.course-body {gap:11px}
+.course-card .course-actions {flex-wrap:wrap;gap:6px}
+.course-card .course-actions .btn {min-height:41px;padding-inline:9px}
+.course-grid + .class-board {margin-top:40px;padding-top:28px;border-top:1px solid var(--border)}
+.class-board .leaderboard-card {margin:0}
+#offlineStatus {font-size:13px;color:var(--muted);margin:16px 0}
+@media(max-width:760px){
+ .study-guide{grid-template-columns:minmax(0,1fr);gap:14px;margin:14px 0 20px}
+ .study-review,.study-tip {padding:12px}
+
+ .study-tip {display:none}
+ .course-grid + .class-board{margin-top:32px;padding-top:24px}
+ .hub-shell .course-body {padding:15px}
+ .study-prompt {padding:14px;margin:12px 0}
+}
 #retryMistakes[hidden],[data-reason][hidden] {display:none!important}
 [data-reason] {margin-bottom:10px}
-@media(max-width:640px){.study-guide,.study-prompt{padding:14px;margin:12px 0}.hub-shell .course-body{padding:15px}.study-guide ul{max-height:155px;overflow:auto}}
+
+.study-guide .resume-arrow {flex:0 0 auto;width:auto;padding:0 15px;border-radius:11px;font-size:14px;font-weight:700;white-space:nowrap}
+.study-review li {border-top:1px solid var(--border)}
+.study-review .review-action {display:flex;align-items:center;gap:12px;justify-content:space-between;text-align:left;background:none;border:0;font:inherit;color:inherit;width:100%;padding:9px 6px;border-radius:9px;cursor:pointer;line-height:1.45}
+.study-review .review-action:hover {background:var(--surface-2)}
+.review-action em {font-style:normal;display:block;font-weight:700;font-size:13px;margin-top:5px}
+.study-review summary span {background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:3px 7px}
+.hub-shell :is(a,button,summary):focus-visible {outline:2px solid var(--primary);outline-offset:2px}
+.study-review ul {padding:4px}
+.course-card .progress-bar {height:4px}
+.board-label {font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--muted);margin:0 0 10px}
+.portal-footer #offlineStatus {display:block;margin:4px 0 0;font-size:12px}
+@media(max-width:520px){
+ .resume-link {flex-direction:column;align-items:stretch;gap:11px}
+ .study-guide .resume-arrow {min-height:44px}
+ .course-card .course-actions {display:grid;grid-template-columns:1fr 1fr}
+ .course-card .course-actions .course-main-action {grid-column:1/-1;min-height:44px}
+ .study-review .review-action {align-items:flex-start;flex-direction:column;gap:6px}
+ .study-review summary {line-height:2}
+}
+
+/* ================= TRK26 ATMOSPHERE, PARALLAX, ILLUSTRATED HERO & MICRO-MOTION ================= */
+#appRoot {
+  position: relative;
+  z-index: 1;
+}
+
+.ambient-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.ambient-grid {
+  position: absolute;
+  inset: -48px;
+  background-image: radial-gradient(color-mix(in srgb, var(--primary) 16%, transparent) 1.15px, transparent 1.15px);
+  background-size: 32px 32px;
+  opacity: .38;
+  transform: translate3d(0, calc(var(--scroll-y, 0px) * -0.04), 0);
+  will-change: transform;
+}
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(56px);
+  will-change: transform;
+}
+.ambient-orb-1 {
+  width: 460px;
+  height: 460px;
+  top: -140px;
+  left: -120px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--primary) 22%, transparent), transparent 68%);
+  transform: translate3d(0, calc(var(--scroll-y, 0px) * -0.09), 0);
+}
+.ambient-orb-2 {
+  width: 420px;
+  height: 420px;
+  top: 22%;
+  right: -140px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--purple) 20%, transparent), transparent 68%);
+  transform: translate3d(0, calc(var(--scroll-y, 0px) * -0.14), 0);
+}
+.ambient-orb-3 {
+  width: 380px;
+  height: 380px;
+  bottom: -140px;
+  left: 30%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--success) 14%, transparent), transparent 68%);
+  transform: translate3d(0, calc(var(--scroll-y, 0px) * 0.07), 0);
+}
+.ambient-constellation {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--primary);
+  opacity: .14;
+  transform: translate3d(0, calc(var(--scroll-y, 0px) * -0.06), 0);
+  will-change: transform;
+}
+[data-scheme="dark"] .ambient-grid { opacity: .26; }
+[data-scheme="dark"] .ambient-orb-1 { background: radial-gradient(circle, color-mix(in srgb, var(--primary) 30%, transparent), transparent 68%); }
+[data-scheme="dark"] .ambient-orb-2 { background: radial-gradient(circle, color-mix(in srgb, var(--purple) 28%, transparent), transparent 68%); }
+[data-scheme="dark"] .ambient-constellation { color: #a5b4fc; opacity: .21; }
+
+@keyframes trkStarTwinkle {
+  0%, 100% { opacity: .45; transform: scale(.86); }
+  50% { opacity: 1; transform: scale(1.16); }
+}
+@keyframes trkArtFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+@keyframes trkDetailsReveal {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.amb-star,
+.hero-art .art-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: trkStarTwinkle 4.4s ease-in-out infinite;
+}
+.amb-star.s2, .hero-art .art-star.s2 { animation-delay: 1.3s; animation-duration: 5.1s; }
+.amb-star.s3 { animation-delay: 2.1s; animation-duration: 4.8s; }
+.amb-star.s4 { animation-delay: .6s; animation-duration: 5.6s; }
+.hero-art .art-float {
+  animation: trkArtFloat 5.8s ease-in-out infinite;
+}
+
+/* Illustrated Hero Art inside Study Guide, Reader Hero, Exam Hero, Materials Hero */
+.has-hero-art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.hero-art {
+  position: absolute;
+  right: 2%;
+  top: 50%;
+  width: clamp(190px, 28%, 300px);
+  max-height: 92%;
+  pointer-events: none;
+  z-index: 0;
+  color: #e0e7ff;
+  transform: translate3d(var(--px, 0px), calc(-50% + var(--py, 0px) + var(--hero-parallax, 0px)), 0);
+  transition: transform .28s cubic-bezier(.22, 1, .36, 1);
+  filter: drop-shadow(0 14px 24px rgba(10, 8, 32, 0.32));
+}
+.hero-art-reader,
+.hero-art-exam,
+.hero-art-materials {
+  opacity: .34;
+  right: 1.5%;
+  width: clamp(170px, 26%, 260px);
+}
+.hero.has-hero-art > *:not(.hero-art),
+.materials-hero.has-hero-art > *:not(.hero-art),
+.study-guide.has-hero-art > *:not(.hero-art) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Study Guide Banner styled with cohesive Book + Indigo/Theme atmosphere */
+.study-guide.has-hero-art {
+  background:
+    radial-gradient(ellipse at 82% 48%, rgba(129, 114, 237, 0.44), transparent 56%),
+    linear-gradient(115deg, #17162f 0%, #2a2359 62%, #312e81 100%);
+  border-color: rgba(196, 181, 253, 0.24);
+  color: #f8fafc;
+  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.18);
+}
+[data-theme="paper"] .study-guide.has-hero-art {
+  background:
+    radial-gradient(ellipse at 82% 48%, rgba(217, 119, 6, 0.36), transparent 56%),
+    linear-gradient(115deg, #2f1f14 0%, #5c3318 62%, #7c3f18 100%);
+  border-color: rgba(251, 191, 36, 0.28);
+}
+[data-theme="mint"] .study-guide.has-hero-art {
+  background:
+    radial-gradient(ellipse at 82% 48%, rgba(16, 185, 129, 0.34), transparent 56%),
+    linear-gradient(115deg, #0b2620 0%, #114c42 62%, #0f6458 100%);
+  border-color: rgba(110, 231, 183, 0.24);
+}
+.study-guide.has-hero-art .hero-art-study {
+  opacity: .26;
+  right: 1%;
+  width: clamp(220px, 32%, 340px);
+}
+.study-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #cfc8ff;
+  margin-bottom: 6px;
+}
+[data-theme="paper"] .study-kicker { color: #fde68a; }
+[data-theme="mint"] .study-kicker { color: #a7f3d0; }
+.study-guide.has-hero-art .study-main h1 { color: #ffffff; }
+.study-guide.has-hero-art .study-main > p { color: rgba(241, 245, 249, 0.86); }
+.study-guide.has-hero-art .study-main a:not(.start-link) { color: #ffffff; }
+.study-guide.has-hero-art .study-main a.start-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 800;
+  transition: transform .18s cubic-bezier(.22, 1, .36, 1), box-shadow .18s ease;
+}
+.study-guide.has-hero-art .start-link:hover {
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+.study-guide.has-hero-art .resume-link {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  transition: transform .18s cubic-bezier(.22, 1, .36, 1), background .18s ease, border-color .18s ease;
+}
+.study-guide.has-hero-art .resume-link:hover {
+  background: rgba(255, 255, 255, 0.17);
+  border-color: rgba(255, 255, 255, 0.38);
+  transform: translateY(-2px);
+}
+.study-guide.has-hero-art .resume-link small { color: #cfc8ff; }
+[data-theme="paper"] .study-guide.has-hero-art .resume-link small { color: #fde68a; }
+[data-theme="mint"] .study-guide.has-hero-art .resume-link small { color: #a7f3d0; }
+.study-guide.has-hero-art .resume-arrow {
+  background: #ffffff;
+  color: #0f172a;
+}
+.study-guide.has-hero-art .study-review,
+.study-guide.has-hero-art .study-tip {
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  color: var(--text);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 28px rgba(10, 8, 32, 0.22);
+}
+
+/* Micro-animations: Course cards, Sidebar menu, Reader cards, Quiz & Exam */
+.course-heading svg {
+  transition: transform .24s cubic-bezier(.22, 1, .36, 1), background .2s ease;
+}
+.course-card:hover .course-heading svg {
+  transform: scale(1.09) rotate(-6deg);
+  background: color-mix(in srgb, var(--ink) 22%, var(--surface));
+}
+.course-card:hover {
+  border-color: color-mix(in srgb, var(--primary) 42%, var(--border));
+  box-shadow: 0 16px 34px color-mix(in srgb, var(--primary) 12%, rgba(15, 23, 42, 0.10));
+}
+
+.nav-item {
+  transition: transform .16s cubic-bezier(.22, 1, .36, 1), background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.nav-item:hover {
+  transform: translateX(3px);
+}
+.nav-item:active {
+  transform: translateX(1px) scale(.99);
+}
+
+/* Reader cards stay completely still for comfortable reading, subtle border glow on hover */
+.card {
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  transition: border-color .2s ease, box-shadow .22s ease;
+}
+.card:hover {
+  border-color: color-mix(in srgb, var(--primary) 28%, var(--border));
+}
+.worked-step {
+  transition: border-color .18s ease, background-color .18s ease, transform .18s cubic-bezier(.22, 1, .36, 1);
+}
+.worked-step:hover {
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+  transform: translateX(2px);
+}
+.study-prompt details[open] > p {
+  animation: trkDetailsReveal .22s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Quiz & Exam interactive micro-animations */
+.quiz-item {
+  transition: border-color .18s ease, background-color .18s ease;
+}
+.quiz-item:hover {
+  border-color: color-mix(in srgb, var(--primary) 34%, var(--border));
+}
+.opt-btn {
+  transition: transform .16s cubic-bezier(.22, 1, .36, 1), border-color .16s ease, background-color .16s ease, box-shadow .18s ease;
+}
+.opt-btn:hover:not(:disabled) {
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--primary) 12%, transparent);
+}
+.opt-btn:active:not(:disabled) {
+  transform: translateX(2px) scale(.99);
+}
+.opt-btn.correct {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--success) 24%, transparent);
+}
+
+.mini-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1), border-color .2s ease, box-shadow .22s ease;
+}
+.mini-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 20%), color-mix(in srgb, var(--primary) 14%, transparent), transparent 70%);
+  transition: opacity .24s ease;
+}
+.mini-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow);
+}
+.mini-card:hover::before {
+  opacity: 1;
+}
+
+@media (max-width: 760px) {
+  .hero-art-reader,
+  .hero-art-exam,
+  .hero-art-materials {
+    opacity: .18;
+    width: 170px;
+    right: -12px;
+  }
+  .study-guide.has-hero-art .hero-art-study {
+    opacity: .16;
+    width: 210px;
+    right: -14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-grid,
+  .ambient-orb,
+  .ambient-constellation,
+  .amb-star,
+  .hero-art,
+  .hero-art .art-float,
+  .hero-art .art-star {
+    animation: none !important;
+    transform: none !important;
+  }
+  .hero-art {
+    transform: translateY(-50%) !important;
+  }
+  .nav-item:hover,
+  .opt-btn:hover,
+  .mini-card:hover,
+  .worked-step:hover,
+  .course-card:hover {
+    transform: none !important;
+  }
+}
+
+@media print {
+  .ambient-scene,
+  .hero-art {
+    display: none !important;
+  }
+}
+
+/* ================= CONSISTENT VECTOR GLYPHS & BRAND ICON ================= */
+.hub-logo {
+  overflow: hidden;
+  padding: 0;
+}
+.hub-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.course-glyph-ico {
+  flex: none;
+  display: inline-block;
+  vertical-align: middle;
+}
+.sb-course-head .sb-course-code,
+.hero-badge,
+.materials-course-badge,
+.exam-top-course,
+.search-hit-course {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.search-hit-course {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--primary);
+}
+.materials-course-pills .pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cmap-hub-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
+}
+.cmap-hub-svg {
+  width: 30px;
+  height: 30px;
+}
+
+/* ================= PER-COURSE THEMATIC BACKGROUNDS (9 SUBJECT WORLDS) ================= */
+.ambient-scene {
+  --amb-c1: var(--primary);
+  --amb-c2: var(--purple);
+  --amb-c3: var(--success);
+  --amb-ink: var(--primary);
+}
+.ambient-orb {
+  transition: background .45s ease;
+}
+.ambient-orb-1 {
+  background: radial-gradient(circle, color-mix(in srgb, var(--amb-c1) 24%, transparent), transparent 68%);
+}
+.ambient-orb-2 {
+  background: radial-gradient(circle, color-mix(in srgb, var(--amb-c2) 22%, transparent), transparent 68%);
+}
+.ambient-orb-3 {
+  background: radial-gradient(circle, color-mix(in srgb, var(--amb-c3) 16%, transparent), transparent 68%);
+}
+.ambient-constellation {
+  color: var(--amb-ink);
+  opacity: .16;
+  transition: color .35s ease, opacity .35s ease;
+}
+[data-scheme="dark"] .ambient-orb-1 {
+  background: radial-gradient(circle, color-mix(in srgb, var(--amb-c1) 33%, transparent), transparent 68%);
+}
+[data-scheme="dark"] .ambient-orb-2 {
+  background: radial-gradient(circle, color-mix(in srgb, var(--amb-c2) 30%, transparent), transparent 68%);
+}
+[data-scheme="dark"] .ambient-orb-3 {
+  background: radial-gradient(circle, color-mix(in srgb, var(--amb-c3) 22%, transparent), transparent 68%);
+}
+[data-scheme="dark"] .ambient-constellation {
+  color: color-mix(in srgb, var(--amb-ink) 72%, #ffffff);
+  opacity: .24;
+}
+
+/* 1. PTI — Jaringan Global & Cloud */
+[data-course="pti"] .ambient-scene {
+  --amb-c1: #2563eb; --amb-c2: #0ea5e9; --amb-c3: #38bdf8; --amb-ink: #2563eb;
+}
+[data-course="pti"] .ambient-grid {
+  background-image: radial-gradient(color-mix(in srgb, #0ea5e9 20%, transparent) 1.25px, transparent 1.25px);
+  background-size: 30px 30px;
+}
+
+/* 2. K3 & Etika — Perisai Keselamatan & Matriks Risiko */
+[data-course="k3"] .ambient-scene {
+  --amb-c1: #d97706; --amb-c2: #f59e0b; --amb-c3: #ea580c; --amb-ink: #d97706;
+}
+[data-course="k3"] .ambient-grid {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, #f59e0b 9%, transparent) 0px,
+    color-mix(in srgb, #f59e0b 9%, transparent) 1px,
+    transparent 1px,
+    transparent 24px
+  );
+  background-size: auto;
+  opacity: .42;
+}
+[data-scheme="dark"][data-course="k3"] .ambient-grid { opacity: .30; }
+
+/* 3. SBD — Blueprint Tabel & Relasi ERD */
+[data-course="sbd"] .ambient-scene {
+  --amb-c1: #0d9488; --amb-c2: #10b981; --amb-c3: #14b8a6; --amb-ink: #0d9488;
+}
+[data-course="sbd"] .ambient-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, #10b981 11%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, #10b981 11%, transparent) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: .42;
+}
+[data-scheme="dark"][data-course="sbd"] .ambient-grid { opacity: .28; }
+
+/* 4. Algopro — Kode & Flowchart Indigo */
+[data-course="algopro"] .ambient-scene {
+  --amb-c1: #4f46e5; --amb-c2: #6366f1; --amb-c3: #8b5cf6; --amb-ink: #6366f1;
+}
+[data-course="algopro"] .ambient-grid {
+  background-image: radial-gradient(color-mix(in srgb, #6366f1 22%, transparent) 1.25px, transparent 1.25px);
+  background-size: 28px 28px;
+}
+
+/* 5. Sistem Operasi — Terminal Linux & Proses */
+[data-course="so"] .ambient-scene {
+  --amb-c1: #38bdf8; --amb-c2: #34d399; --amb-c3: #475569; --amb-ink: #10b981;
+}
+[data-course="so"] .ambient-grid {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    color-mix(in srgb, #34d399 10%, transparent) 0px,
+    color-mix(in srgb, #34d399 10%, transparent) 1px,
+    transparent 1px,
+    transparent 18px
+  );
+  background-size: auto;
+  opacity: .36;
+}
+[data-scheme="dark"][data-course="so"] .ambient-grid { opacity: .24; }
+
+/* 6. Arsitektur Komputer — Sirkuit PCB & Gerbang Logika */
+[data-course="arkom"] .ambient-scene {
+  --amb-c1: #0284c7; --amb-c2: #06b6d4; --amb-c3: #38bdf8; --amb-ink: #0284c7;
+}
+[data-course="arkom"] .ambient-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, #06b6d4 11%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, #06b6d4 11%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: .42;
+}
+[data-scheme="dark"][data-course="arkom"] .ambient-grid { opacity: .28; }
+
+/* 7. Matematika Diskrit — Graf, Pohon & Himpunan */
+[data-course="matdis"] .ambient-scene {
+  --amb-c1: #7c3aed; --amb-c2: #a855f7; --amb-c3: #ec4899; --amb-ink: #8b5cf6;
+}
+[data-course="matdis"] .ambient-grid {
+  background-image: radial-gradient(color-mix(in srgb, #a855f7 22%, transparent) 1.3px, transparent 1.3px);
+  background-size: 36px 36px;
+}
+
+/* 8. DGM — Studio Vektor, Kurva Bezier & Warna */
+[data-course="desain"] .ambient-scene {
+  --amb-c1: #e11d48; --amb-c2: #f43f5e; --amb-c3: #f59e0b; --amb-ink: #e11d48;
+}
+[data-course="desain"] .ambient-grid {
+  background-image:
+    radial-gradient(color-mix(in srgb, #f43f5e 22%, transparent) 1.3px, transparent 1.3px),
+    radial-gradient(color-mix(in srgb, #f59e0b 18%, transparent) 1px, transparent 1px);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+}
+
+/* 9. Bahasa Indonesia — Manuskrip, Buku & Tipografi Editorial */
+[data-course="bindo"] .ambient-scene {
+  --amb-c1: #16a34a; --amb-c2: #22c55e; --amb-c3: #84cc16; --amb-ink: #16a34a;
+}
+[data-course="bindo"] .ambient-grid {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    color-mix(in srgb, #22c55e 12%, transparent) 31px,
+    color-mix(in srgb, #22c55e 12%, transparent) 32px
+  );
+  background-size: auto;
+  opacity: .44;
+}
+[data-scheme="dark"][data-course="bindo"] .ambient-grid { opacity: .28; }

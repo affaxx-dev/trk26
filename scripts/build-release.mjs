@@ -394,10 +394,12 @@ function computePortalStats() {
       if (D.sources[cid][k] && D.sources[cid][k].url) driveCount++;
     }
   }
-  return { courses: courses.length, studyMods, quizCount, labCount, driveCount };
+  const shelf = courses.map(({id,name,code,glyph,accent})=>({id,name,code,glyph,accent,count:D.modules[id].filter(m=>m.quiz?.length).length}));
+  return { shelf, courses: courses.length, studyMods, quizCount, labCount, driveCount };
 }
 
 function buildRootHubHtml({ csp, siteOrigin, version, stats }) {
+  const html = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
   const cleanOrigin = String(siteOrigin || 'https://trk26.pages.dev').trim().replace(/\/+$/, '');
   const ogImg = `${cleanOrigin}/belajar/assets/og-preview.png`;
   return `<!DOCTYPE html>
@@ -460,6 +462,7 @@ function buildRootHubHtml({ csp, siteOrigin, version, stats }) {
       }
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -469,8 +472,87 @@ function buildRootHubHtml({ csp, siteOrigin, version, stats }) {
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .ambient-scene {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ambient-grid {
+      position: absolute;
+      inset: -40px;
+      background-image: radial-gradient(color-mix(in srgb, var(--primary) 16%, transparent) 1.15px, transparent 1.15px);
+      background-size: 32px 32px;
+      opacity: .42;
+      transform: translate3d(0, calc(var(--scroll-y, 0px) * -0.04), 0);
+      will-change: transform;
+    }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(52px);
+      will-change: transform;
+    }
+    .ambient-orb-1 {
+      width: 440px; height: 440px;
+      top: -130px; left: -110px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.22), transparent 68%);
+      transform: translate3d(0, calc(var(--scroll-y, 0px) * -0.10), 0);
+    }
+    .ambient-orb-2 {
+      width: 420px; height: 420px;
+      top: 18%; right: -140px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.19), transparent 68%);
+      transform: translate3d(0, calc(var(--scroll-y, 0px) * -0.15), 0);
+    }
+    .ambient-orb-3 {
+      width: 380px; height: 380px;
+      bottom: -140px; left: 28%;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.14), transparent 68%);
+      transform: translate3d(0, calc(var(--scroll-y, 0px) * 0.08), 0);
+    }
+    :root[data-scheme="dark"] .ambient-grid { opacity: .28; }
+    :root[data-scheme="dark"] .ambient-orb-1 { background: radial-gradient(circle, rgba(99, 102, 241, 0.30), transparent 68%); }
+    :root[data-scheme="dark"] .ambient-orb-2 { background: radial-gradient(circle, rgba(168, 85, 247, 0.26), transparent 68%); }
+    :root[data-scheme="dark"] .ambient-orb-3 { background: radial-gradient(circle, rgba(56, 189, 248, 0.18), transparent 68%); }
+    .ambient-constellation {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      color: var(--primary);
+      opacity: .16;
+      transform: translate3d(0, calc(var(--scroll-y, 0px) * -0.06), 0);
+      will-change: transform;
+    }
+    :root[data-scheme="dark"] .ambient-constellation { color: #a5b4fc; opacity: .22; }
+    .amb-star { transform-box: fill-box; transform-origin: center; animation: starTwinkle 4.4s ease-in-out infinite; }
+    .amb-star.s2 { animation-delay: 1.2s; animation-duration: 5.2s; }
+    .amb-star.s3 { animation-delay: 2.1s; animation-duration: 4.8s; }
+    .amb-star.s4 { animation-delay: .6s; animation-duration: 5.6s; }
+    @keyframes starTwinkle {
+      0%, 100% { opacity: .45; transform: scale(.86); }
+      50% { opacity: 1; transform: scale(1.16); }
+    }
+    @keyframes bookFloat {
+      0%, 100% { transform: translate3d(var(--px, 0px), calc(-50% + var(--py, 0px) + var(--scroll-y, 0px) * 0.05), 0); }
+      50% { transform: translate3d(var(--px, 0px), calc(-50% - 7px + var(--py, 0px) + var(--scroll-y, 0px) * 0.05), 0); }
+    }
+    @keyframes heroGlowDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: .75; }
+      50% { transform: translate3d(-18px, 12px, 0) scale(1.08); opacity: 1; }
+    }
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(14px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .wrap {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 920px;
       margin: 0 auto;
@@ -526,9 +608,10 @@ function buildRootHubHtml({ csp, siteOrigin, version, stats }) {
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card);
-      transition: border-color .16s ease, color .16s ease;
+      transition: transform .18s cubic-bezier(.22,1,.36,1), border-color .16s ease, color .16s ease, box-shadow .18s ease;
     }
-    .top-link:hover { color: var(--text); border-color: var(--primary); }
+    .top-link:hover { color: var(--text); border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); }
+    .top-link:active { transform: translateY(0) scale(.97); }
     .hero {
       background: var(--hero-bg);
       color: #fff;
@@ -576,9 +659,10 @@ function buildRootHubHtml({ csp, siteOrigin, version, stats }) {
       text-decoration: none;
       padding: 11px 18px;
       border-radius: 10px;
-      transition: opacity .15s ease;
+      transition: transform .18s cubic-bezier(.22,1,.36,1), box-shadow .2s ease, opacity .15s ease;
     }
-    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28); }
+    .btn-primary:active { transform: translateY(0) scale(.97); }
     .btn-ghost {
       display: inline-flex;
       align-items: center;
@@ -591,71 +675,50 @@ function buildRootHubHtml({ csp, siteOrigin, version, stats }) {
       text-decoration: none;
       padding: 11px 16px;
       border-radius: 10px;
-      transition: background .15s ease;
+      transition: transform .18s cubic-bezier(.22,1,.36,1), background .15s ease, border-color .15s ease;
     }
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.2); }
-    .featured {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.48); transform: translateY(-2px); }
+    .btn-ghost:active { transform: translateY(0) scale(.97); }
+    .wrap {max-width:1130px}
+    .hero {position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 85% 55%,#534598,transparent 54%),linear-gradient(110deg,#17162f,#2a2359);padding:34px 36% 34px 36px;border-radius:24px;border:1px solid rgba(196,181,253,0.18)}
+    .hero::before {content:"";position:absolute;left:-70px;bottom:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,0.22),transparent 70%);pointer-events:none;z-index:-1;animation:heroGlowDrift 14s ease-in-out infinite}
+    .book {position:absolute;width:32%;max-height:94%;right:3%;top:50%;transform:translate3d(var(--px,0px),calc(-50% + var(--py,0px)),0);z-index:-1;animation:bookFloat 6.2s ease-in-out infinite;transition:transform .28s cubic-bezier(.22,1,.36,1);filter:drop-shadow(0 16px 28px rgba(10,8,32,0.42))}
+    .book .book-star {transform-box:fill-box;transform-origin:center;animation:starTwinkle 3.8s ease-in-out infinite}
+    .book .book-star-2 {animation-delay:1.4s;animation-duration:4.6s}
+    .hero-kicker {color:#cfc8ff;letter-spacing:.1em}
+    h2 {display:flex;align-items:center;gap:12px;margin:25px 0 14px;font-size:1.3rem;letter-spacing:-.02em}
+    h2 small {font-size:.8rem;background:var(--card);color:var(--muted);border-radius:20px;border:1px solid var(--border);padding:3px 10px;letter-spacing:normal}
+    .shelf {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .shelf a {position:relative;overflow:hidden;display:flex;align-items:center;gap:13px;padding:16px;line-height:1.38;font-size:.96rem;font-weight:680;text-decoration:none;color:var(--text);background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);border-radius:16px;border:1px solid var(--border);transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .18s ease,box-shadow .22s ease,background .18s ease}
+    .shelf a::before {content:"";position:absolute;inset:0;background:radial-gradient(240px circle at 12% 20%,color-mix(in srgb,var(--ink) 16%,transparent),transparent 70%);opacity:0;transition:opacity .24s ease;pointer-events:none}
+    .shelf small {display:block;color:var(--muted);font-size:.78rem;font-weight:550;margin-bottom:4px}
+    .shelf svg {position:relative;z-index:1;width:44px;height:44px;flex:none;padding:10px;border-radius:13px;color:color-mix(in srgb,var(--ink) 53%,var(--text));background:color-mix(in srgb,var(--ink) 13%,var(--card));transition:transform .24s cubic-bezier(.22,1,.36,1),background .2s ease}
+    .shelf span {position:relative;z-index:1}
+    .shelf i {position:relative;z-index:1;margin-left:auto;font-style:normal;color:var(--muted);transition:transform .22s cubic-bezier(.22,1,.36,1),color .18s ease}
+    .shelf a:hover {border-color:var(--ink);box-shadow:0 14px 28px color-mix(in srgb,var(--ink) 16%,rgba(15,23,42,0.12));transform:translateY(-4px)}
+    .shelf a:hover::before {opacity:1}
+    .shelf a:hover svg {transform:scale(1.08) rotate(-5deg);background:color-mix(in srgb,var(--ink) 22%,var(--card))}
+    .shelf a:hover i {transform:translate(3px,-3px);color:var(--ink)}
+    .shelf a:active {transform:translateY(-1px) scale(.985)}
+    .hub-motion-ready .shelf a {opacity:0;transform:translateY(14px)}
+    .hub-motion-ready .shelf a.is-visible {opacity:1;transform:translateY(0);animation:cardEnter .38s cubic-bezier(.22,1,.36,1) both;animation-delay:min(calc(var(--stagger,0) * 35ms),280ms)}
+    .hint {color:var(--muted);font-size:.86rem;margin:20px 0 0}
+    :root[data-scheme="dark"] footer a {color:#c5cfff}
+    :root[data-theme="obsidian"] {--border:#303047;--muted:#b7b7d1}
+    @media (prefers-reduced-motion: reduce) {
+      html {scroll-behavior:auto}
+      .ambient-grid,.ambient-orb,.ambient-constellation,.book,.hero::before,.amb-star,.book .book-star {animation:none !important;transform:none !important}
+      .book {transform:translateY(-50%) !important}
+      .hub-motion-ready .shelf a,.hub-motion-ready .shelf a.is-visible {opacity:1 !important;transform:none !important;animation:none !important}
+      .shelf a:hover,.btn-primary:hover,.btn-ghost:hover,.top-link:hover {transform:none !important}
     }
-    .featured-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+    @media(max-width:920px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:640px){
+      .shelf{grid-template-columns:1fr;gap:9px}.shelf a{padding:13px}
+      .hero {padding:22px 18px}.book {display:none}
+      .hero-actions a{padding:10px 12px;font-size:.87rem}
+      .wrap{padding-inline:12px;gap:15px}.brand-sub{font-size:.76rem}
     }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: var(--badge-ok-bg);
-      color: var(--badge-ok-tx);
-    }
-    .road-path {
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    .featured h2 { margin: 6px 0 4px; font-size: 1.28rem; }
-    .featured p { margin: 0; color: var(--muted); font-size: 0.94rem; max-width: 660px; }
-    .stat-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
-      gap: 10px;
-    }
-    .stat {
-      background: var(--card-muted);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-    .stat strong { display: block; font-size: 1.15rem; color: var(--primary); }
-    :root[data-scheme="dark"] .stat strong { color:#60a5fa; }
-    .stat span { font-size: 0.82rem; color: var(--muted); }
-    .plan-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    .plan-strip strong { color: var(--text); }
     footer {
       margin-top: auto;
       border-top: 1px solid var(--border);
@@ -672,7 +735,7 @@ function buildRootHubHtml({ csp, siteOrigin, version, stats }) {
     footer a:hover { text-decoration: underline; }
     @media (max-width: 640px) {
       .hero { padding: 24px 20px; }
-      .featured { padding: 18px; }
+
     }
     :root[data-theme="paper"] { --bg:#faf6ed; --card:#fffaf0; --primary:#92400e; }
     :root[data-theme="mint"] { --bg:#ecfdf5; --primary:#0f766e; }
@@ -681,6 +744,26 @@ function buildRootHubHtml({ csp, siteOrigin, version, stats }) {
   </style>
 </head>
 <body>
+  <div class="ambient-scene" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+    <div class="ambient-orb ambient-orb-3"></div>
+    <svg class="ambient-constellation" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+      <g stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M40 160h76l34-34h52M1400 220h-84l-32 32h-48M64 680h62l28-28v-42M1384 740h-72l-30-30h-46"/>
+        <circle cx="40" cy="160" r="3.5"/><circle cx="202" cy="126" r="3.5"/>
+        <circle cx="1400" cy="220" r="3.5"/><circle cx="1236" cy="252" r="3.5"/>
+        <circle cx="64" cy="680" r="3.5"/><circle cx="1384" cy="740" r="3.5"/>
+      </g>
+      <g fill="currentColor">
+        <path class="amb-star s1" d="M180 280l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+        <path class="amb-star s2" d="M1270 150l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>
+        <path class="amb-star s3" d="M1320 580l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+        <path class="amb-star s4" d="M120 520l2.5 7.5 7.5 2.5-7.5 2.5-2.5 7.5-2.5-7.5-7.5-2.5 7.5-2.5z"/>
+      </g>
+    </svg>
+  </div>
   <div class="wrap">
     <header class="topbar">
       <div class="brand">
@@ -696,44 +779,50 @@ function buildRootHubHtml({ csp, siteOrigin, version, stats }) {
       </div>
     </header>
 
+    <main>
     <section class="hero">
-      <span class="hero-kicker">Semester 1 · D4 TRK Polines</span>
-      <h1>Belajar dan arsip materi TRK26</h1>
-      <p>Ringkasan ujian, uraian sesuai topik, flashcard 3D, simulasi ujian acak, 9 lab praktik interaktif, dan ${stats.driveCount} berkas Google Drive kelas yang bisa langsung dipakai tanpa wajib login.</p>
+      <svg class="book" viewBox="0 0 340 220" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <g stroke="#afa1ff" opacity=".55"><path d="M4 105h42l28-28h30M327 153h-32l-28-28M244 45l21-21h42M121 55 91 25H48"/><circle cx="46" cy="25" r="4"/><circle cx="310" cy="24" r="4"/><circle cx="330" cy="153" r="4"/></g>
+        <g transform="rotate(-7 170 110)">
+          <path fill="#8172ed" d="M53 69q62-22 117 9 55-31 117-9v127q-63-17-117 8-54-25-117-8z"/>
+          <path fill="#c5befe" d="M61 60q51-20 109 10 58-30 109-10v126q-57-16-109 11-52-27-109-11z"/>
+          <path fill="#fff" d="M67 49q49-12 103 18v122q-50-29-103-16z"/>
+          <path fill="#eae8ff" d="M170 67q54-30 103-18v124q-53-13-103 16z"/>
+          <path stroke="#6350cb" stroke-width="5" d="m103 76-12 9 12 11m26-15 11 12-11 8m-9-29-9 32"/>
+          <path stroke="#aba5e5" stroke-width="4" d="M87 118q27-3 61 10m-61 8q27-3 61 10m-61 8q20-2 37 3m75-20q28-11 54-10m-54 27q20-8 37-9"/>
+          <path stroke="#7365cf" stroke-width="3" d="m202 103 22-29 25 25z"/>
+          <g fill="#6350cb" stroke="#fff" stroke-width="2"><circle cx="202" cy="103" r="7"/><circle cx="224" cy="74" r="7"/><circle cx="249" cy="99" r="7"/></g>
+          <path fill="#ffb45f" d="M184 160l13-6v49l-7-5-6 9z"/>
+        </g>
+        <path class="book-star" fill="#ffc879" d="m151 6 5 15 15 5-15 5-5 15-5-15-15-5 15-5z"/>
+        <path class="book-star book-star-2" fill="#ffc879" d="m308 73 3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/>
+      </svg>
+      <span class="hero-kicker">Semester 1 · TRK26 Polines</span>
+      <h1>Mau belajar apa hari ini?</h1>
+      <p>Baca materi kuliah, praktik di lab, atau uji pemahamanmu lewat kuis. Kamu bisa langsung mulai tanpa akun.</p>
       <div class="hero-actions">
-        <a class="btn-primary" href="./belajar/">Mulai belajar &rarr;</a>
-        <a class="btn-ghost" href="./belajar/#materi">Akses Materi (${stats.driveCount} File)</a>
+        <a class="btn-primary" href="./belajar/">Buka ruang belajar &rarr;</a>
+        <a class="btn-ghost" href="./belajar/#materi">Akses materi</a>
       </div>
     </section>
-
-    <article class="featured">
-      <div class="featured-head">
-        <div>
-          <span class="badge">Aktif · v${version}</span>
-          <h2>Materi TRK26</h2>
-          <p>Dapat dipasang di layar utama HP (PWA) dan tetap bisa dipakai offline untuk membaca modul, flashcard, latihan soal, maupun lab praktik.</p>
-        </div>
-        <span class="road-path">/belajar/</span>
+    <nav aria-label="Mata kuliah">
+      <h2>Mata kuliah <small>${stats.courses} pilihan</small></h2>
+      <div class="shelf">
+      ${stats.shelf.map(c=>`<a href="./belajar/#course/${encodeURIComponent(c.id)}" style="--ink:${html(c.accent)}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${html(c.glyph)}"/></svg>
+        <span><small>${html(c.code)} · ${c.count} modul</small>${html(c.name)}</span>
+        <i aria-hidden="true">↗</i></a>`).join('')}
       </div>
-      <div class="stat-row">
-        <div class="stat"><strong>${stats.courses} Matkul</strong><span>Semester 1 aktif</span></div>
-        <div class="stat"><strong>${stats.studyMods} Modul</strong><span>Ringkas &amp; detail</span></div>
-        <div class="stat"><strong>${stats.quizCount} Soal</strong><span>Bank kuis &amp; ujian</span></div>
-        <div class="stat"><strong>${stats.labCount} Lab</strong><span>Simulasi interaktif</span></div>
-        <div class="stat"><strong>${stats.driveCount} File</strong><span>Arsip Drive publik</span></div>
-      </div>
-    </article>
-
-    <div class="plan-strip">
-      <span><strong>Rencana modul berikutnya:</strong> Jadwal kelas (<code>/jadwal/</code>), rekap kas (<code>/kas/</code>), dan etalase proyek (<code>/proyek/</code>).</span>
-      <a href="./belajar/" style="color:var(--primary);text-decoration:none;font-weight:700;">Mulai belajar &rarr;</a>
-    </div>
+    </nav>
+    <p class="hint">Setelah portal dimuat, modul dan latihan bisa dipakai offline. Berkas Google Drive memerlukan internet.</p>
+    </main>
 
     <footer>
-      <span>TRK26 &middot; D4 Teknologi Rekayasa Komputer Polines</span>
+      <span>TRK26 v${version} &middot; D4 Teknologi Rekayasa Komputer Polines</span>
       <span><a href="./belajar/">Portal Belajar</a> &middot; <a href="./privacy">Kebijakan Privasi</a></span>
     </footer>
   </div>
+  <script src="./belajar/assets/hub-motion.js" defer></script>
 </body>
 </html>
 `;
@@ -790,6 +879,26 @@ function buildBundleHtml(dataScriptTags, { csp, publicUrl = '' } = {}) {
 <body>
   <div id="readingProgressBar" class="reading-progress-bar" aria-hidden="true">
     <div id="readingProgressFill" class="reading-progress-fill"></div>
+  </div>
+  <div class="ambient-scene" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+    <div class="ambient-orb ambient-orb-3"></div>
+    <svg class="ambient-constellation" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+      <g class="ambient-trace" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M40 160h76l34-34h52M1400 220h-84l-32 32h-48M64 680h62l28-28v-42M1384 740h-72l-30-30h-46"/>
+        <circle cx="40" cy="160" r="3.5"/><circle cx="202" cy="126" r="3.5"/>
+        <circle cx="1400" cy="220" r="3.5"/><circle cx="1236" cy="252" r="3.5"/>
+        <circle cx="64" cy="680" r="3.5"/><circle cx="1384" cy="740" r="3.5"/>
+      </g>
+      <g class="ambient-stars" fill="currentColor">
+        <path class="amb-star s1" d="M180 280l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+        <path class="amb-star s2" d="M1270 150l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>
+        <path class="amb-star s3" d="M1320 580l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+        <path class="amb-star s4" d="M120 520l2.5 7.5 7.5 2.5-7.5 2.5-2.5 7.5-2.5-7.5-7.5-2.5 7.5-2.5z"/>
+      </g>
+    </svg>
   </div>
   <div id="appRoot"><p role="status">Memuat TRK26… Jika halaman belum terbuka, sambungkan internet dan muat ulang. Data lokal tidak perlu dihapus.</p></div>
   <div id="portalOverlayRoot"></div>
@@ -921,6 +1030,7 @@ function main() {
     'privacy.html',
     'assets/app.css',
     'assets/theme-init.js',
+    'assets/hub-motion.js',
     'assets/app.js',
     'assets/icon.svg',
     'assets/icon-192.png',
@@ -968,6 +1078,7 @@ function main() {
     './manifest.json',
     './assets/app.css',
     './assets/theme-init.js',
+    './assets/hub-motion.js',
     './assets/core.bundle.js',
     ...dataScripts.map(s => './' + s),
     './assets/labs.bundle.js',

@@ -44,6 +44,7 @@
   let examSession = null;
   let modQuizState = {};
   let pendingRetry = new Set();
+  let retryDestination = '';
   let fcFilter = 'all';
   let themePopoverOpen = false;
   let dataModalOpen = false;
@@ -993,10 +994,10 @@
       aria-label="Versi aktif ${version}. Buka catatan rilis" title="Yang baru di versi ${version}">v${version}</button>`;
   }
 
-  function renderFooter() {
+  function renderFooter(showStatus = false) {
     return `
       <footer class="portal-footer">
-        <div class="portal-footer-brand"><a href="/" aria-label="Kembali ke Hub TRK26"><strong>TRK26 \u00b7 D4 TRK Polines</strong></a></div>
+        <div class="portal-footer-brand"><a href="/" aria-label="Kembali ke Hub TRK26"><strong>TRK26 \u00b7 D4 TRK Polines</strong></a>${showStatus ? '<span role="status" id="offlineStatus">'+esc(offlineStatus)+'</span>' : ''}</div>
         <nav class="portal-footer-links" aria-label="Tautan portal">
           <a class="footer-link-btn" href="/">Beranda</a>
           <button type="button" class="footer-link-btn" data-action="go" data-hash="#materi">Akses Materi</button>
@@ -1146,16 +1147,41 @@
     activeSourceKey = null;
     themePopoverOpen = false;
     render();
+    const startRetry = retryDestination === location.hash && route.view === 'course';
+    retryDestination = '';
+    if (startRetry) {
+      Actions.retryMistakes();
+      const first = Math.min(...pendingRetry);
+      const target = document.querySelector('[data-mod-q="'+first+'"]');
+      if (target) {
+        target.querySelector('button')?.focus({preventScroll:true});
+        target.scrollIntoView({block:'center',behavior:'instant'});
+      }
+    }
     ensureLeaderboardPolling();
     if (shouldPollLeaderboard()) Actions.loadLeaderboard(true);
-    if (!pendingScrollTarget) {
+    if (!startRetry && !pendingScrollTarget) {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
   });
 
   // ================= READING PROGRESS & SCROLL-SPY =================
+  function updateScrollParallax(scrollTopNow) {
+    const docStyle = document.documentElement && document.documentElement.style;
+    if (!docStyle || typeof docStyle.setProperty !== 'function') return;
+    if (prefersReducedMotion()) {
+      docStyle.setProperty('--scroll-y', '0px');
+      docStyle.setProperty('--hero-parallax', '0px');
+      return;
+    }
+    const clamped = Math.min(2400, Math.max(0, Number(scrollTopNow) || 0));
+    docStyle.setProperty('--scroll-y', `${clamped.toFixed(1)}px`);
+    docStyle.setProperty('--hero-parallax', `${Math.min(22, clamped * 0.045).toFixed(1)}px`);
+  }
+
   function updateReadingProgressAndSpy() {
     const scrollTopNow = window.scrollY || document.documentElement?.scrollTop || 0;
+    updateScrollParallax(scrollTopNow);
     const isScrolled = scrollTopNow > 16;
     const stickyShell = document.querySelector('.reader-sticky-shell');
     if (stickyShell?.classList) stickyShell.classList.toggle('is-scrolled', isScrolled);
@@ -2406,7 +2432,7 @@
       <div class="welcome-shell main-view-enter">
         <header class="welcome-topbar">
           <div class="hub-brand">
-            <div class="hub-logo">🎓</div>
+            <div class="hub-logo"><img src="assets/icon.svg" alt="" width="44" height="44" /></div>
             <div>
               <div class="portal-title-row"><strong>${esc(PORTAL_META.title)}</strong>${renderVersionBadge()}</div>
               <p>${esc(PORTAL_META.kelas)}</p>
@@ -2442,24 +2468,440 @@
     `;
   }
 
+  // ================= ILLUSTRATED HERO ART, AMBIENT THEMES & COURSE GLYPHS (OFFLINE SVG) =================
+  function renderCourseGlyph(course, size = 16, cls = 'course-glyph-ico') {
+    if (course && course.glyph) {
+      return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${esc(course.glyph)}"/></svg>`;
+    }
+    return esc((course && course.icon) || '');
+  }
+
+  function renderAmbientConstellation(courseId) {
+    switch (courseId) {
+      case 'pti': // Jaringan informasi, globe, cloud & node konektivitas
+        return `<g stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="118" cy="210" r="62" opacity=".72"/><ellipse cx="118" cy="210" rx="28" ry="62" opacity=".62"/><path d="M56 210h124M66 180h104M66 240h104" opacity=".55"/>
+          <path d="M180 210h54l26-26h32" opacity=".65"/><circle cx="295" cy="184" r="4"/>
+          <path d="M1268 185a28 28 0 0 1 52-10 22 22 0 0 1 36 18 20 20 0 0 1-6 39h-92a22 22 0 0 1-4-43 26 26 0 0 1 14-4z" opacity=".75"/>
+          <path d="M1290 232v44m-24-44v28l-22 22m48-50v28l24 24" opacity=".58"/>
+          <circle cx="1290" cy="280" r="4"/><circle cx="1244" cy="282" r="4"/><circle cx="1338" cy="284" r="4"/>
+          <path d="M76 660l46-32 54 24 40-44M1248 690l52-40 58 28 42-34" opacity=".62"/>
+          <circle cx="76" cy="660" r="5"/><circle cx="122" cy="628" r="5"/><circle cx="176" cy="652" r="5"/><circle cx="216" cy="608" r="4"/>
+          <circle cx="1248" cy="690" r="5"/><circle cx="1300" cy="650" r="5"/><circle cx="1358" cy="678" r="5"/><circle cx="1400" cy="644" r="4"/>
+        </g>
+        <g fill="currentColor">
+          <path class="amb-star s1" d="M210 132l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+          <path class="amb-star s2" d="M1200 135l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>
+          <path class="amb-star s3" d="M1330 560l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+          <path class="amb-star s4" d="M110 515l2.5 7.5 7.5 2.5-7.5 2.5-2.5 7.5-2.5-7.5-7.5-2.5 7.5-2.5z"/>
+        </g>`;
+      case 'k3': // Perisai K3, matriks risiko HIRADC 5x5 & chevron keselamatan
+        return `<g stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M116 146l56 22v42c0 36-24 62-56 76-32-14-56-40-56-76v-42z" opacity=".75"/>
+          <path d="M96 212l15 15 28-30" stroke-width="2.2" opacity=".8"/>
+          <rect x="1238" y="152" width="120" height="120" rx="10" opacity=".62"/>
+          <path d="M1268 152v120m30-120v120m30-120v120M1238 182h120m-120 30h120m-120 30h120" opacity=".42"/>
+          <path d="M46 640l24-24m0 24l24-24m0 24l24-24m0 24l24-24M1270 704l24-24m0 24l24-24m0 24l24-24m0 24l24-24" stroke-width="2" opacity=".52"/>
+          <path d="M116 544l46 78H70z" opacity=".65"/><path d="M116 574v22" stroke-width="2.2"/><circle cx="116" cy="608" r="2.2" fill="currentColor"/>
+          <circle cx="1328" cy="596" r="46" stroke-dasharray="6 6" opacity=".55"/>
+          <path d="M1328 568v56m-28-28h56" opacity=".55"/>
+        </g>
+        <g fill="currentColor">
+          <path class="amb-star s1" d="M214 176l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+          <path class="amb-star s2" d="M1196 244l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+          <path class="amb-star s3" d="M1370 508l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+        </g>`;
+      case 'sbd': // Silinder basis data, ERD entity-relationship & SQL JOIN
+        return `<g stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="114" cy="176" rx="48" ry="16" opacity=".78"/>
+          <path d="M66 176v82c0 9 21 16 48 16s48-7 48-16v-82M66 204c0 9 21 16 48 16s48-7 48-16M66 232c0 9 21 16 48 16s48-7 48-16" opacity=".68"/>
+          <rect x="1224" y="154" width="84" height="52" rx="8" opacity=".72"/><path d="M1224 174h84" opacity=".55"/>
+          <rect x="1318" y="244" width="84" height="52" rx="8" opacity=".72"/><path d="M1318 264h84" opacity=".55"/>
+          <path d="M1308 180h46v64m-10-12l10 12 10-12" opacity=".62"/>
+          <circle cx="102" cy="642" r="38" opacity=".65"/><circle cx="144" cy="642" r="38" opacity=".65"/>
+          <rect x="1250" y="612" width="114" height="84" rx="10" opacity=".62"/>
+          <path d="M1250 638h114M1288 638v58M1250 666h114" opacity=".46"/>
+        </g>
+        <g fill="currentColor">
+          <path class="amb-star s1" d="M196 154l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+          <path class="amb-star s2" d="M1188 214l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+          <path class="amb-star s3" d="M1360 554l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+          <path class="amb-star s4" d="M128 532l2.5 7.5 7.5 2.5-7.5 2.5-2.5 7.5-2.5-7.5-7.5-2.5 7.5-2.5z"/>
+        </g>`;
+      case 'algopro': // Kode </>, blok flowchart, decision diamond & perulangan
+        return `<g stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M88 184l-26 24 26 24m56-48l26 24-26 24m-18-56l-18 64" stroke-width="2" opacity=".78"/>
+          <rect x="1264" y="142" width="90" height="32" rx="16" opacity=".68"/>
+          <path d="M1309 174v24m0 0l36 28-36 28-36-28z" opacity=".75"/>
+          <path d="M1345 226h32v56h-68m0-28v28" opacity=".6"/>
+          <rect x="1269" y="282" width="80" height="30" rx="6" opacity=".68"/>
+          <path d="M74 606c-16 0-16 14-16 26s-12 18-12 18 12 6 12 18 0 26 16 26m104-88c16 0 16 14 16 26s12 18 12 18-12 6-12 18 0 26-16 26" stroke-width="1.8" opacity=".62"/>
+          <path d="M98 634h56m-56 20h40m-40 20h52" opacity=".5"/>
+          <path d="M1260 660a44 44 0 1 1 36 43m-8-14l8 14-14 8" opacity=".65"/>
+        </g>
+        <g fill="currentColor">
+          <path class="amb-star s1" d="M198 150l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+          <path class="amb-star s2" d="M1214 198l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+          <path class="amb-star s3" d="M1374 568l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+        </g>`;
+      case 'so': // Terminal Linux $_, pohon proses, pipeline & kernel
+        return `<g stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="52" y="156" width="136" height="94" rx="12" opacity=".72"/>
+          <path d="M52 180h136" opacity=".52"/>
+          <circle cx="70" cy="168" r="3"/><circle cx="82" cy="168" r="3"/><circle cx="94" cy="168" r="3"/>
+          <path d="M72 204l14 12-14 12m24 0h38" stroke-width="2" opacity=".78"/>
+          <circle cx="1312" cy="166" r="14" opacity=".75"/>
+          <path d="M1312 180v28m0 0l-44 26m44-26l44 26m-44-26v32" opacity=".62"/>
+          <rect x="1250" y="234" width="36" height="24" rx="6" opacity=".68"/>
+          <rect x="1294" y="240" width="36" height="24" rx="6" opacity=".68"/>
+          <rect x="1338" y="234" width="36" height="24" rx="6" opacity=".68"/>
+          <circle cx="118" cy="642" r="46" opacity=".58"/><circle cx="118" cy="642" r="24" stroke-dasharray="5 5" opacity=".72"/>
+          <path d="M1254 636h124m-124 24h92m-92 24h110" stroke-width="1.8" opacity=".55"/>
+        </g>
+        <g fill="currentColor">
+          <path class="amb-star s1" d="M214 176l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+          <path class="amb-star s2" d="M1214 178l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+          <path class="amb-star s3" d="M1344 554l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+        </g>`;
+      case 'arkom': // Chip CPU, jalur PCB bus, pin memori & gerbang logika
+        return `<g stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="76" y="168" width="84" height="84" rx="12" opacity=".76"/>
+          <rect x="98" y="190" width="40" height="40" rx="6" opacity=".65"/>
+          <path d="M94 148v20m24-20v20m24-20v20M94 252v20m24-20v20m24-20v20M56 186h20m-20 24h20m-20 24h20M160 186h20m-20 24h20m-20 24h20" opacity=".72"/>
+          <path d="M1248 176h36c24 0 38 14 38 30s-14 30-38 30h-36zM1222 192h26m-26 28h26m74-14h42" stroke-width="1.6" opacity=".72"/>
+          <path d="M40 600h58l30 30h44l24-24h28M1240 676h64l28-28h60" opacity=".62"/>
+          <circle cx="40" cy="600" r="4"/><circle cx="224" cy="606" r="4"/><circle cx="1240" cy="676" r="4"/><circle cx="1392" cy="648" r="4"/>
+          <path d="M68 672h18v-24h24v24h24v-24h24v24h18" opacity=".58"/>
+        </g>
+        <g fill="currentColor">
+          <path class="amb-star s1" d="M214 144l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+          <path class="amb-star s2" d="M1200 148l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+          <path class="amb-star s3" d="M1354 554l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+        </g>`;
+      case 'matdis': // Graf berbobot, pohon biner & diagram Venn himpunan
+        return `<g stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M72 224l42-64 56 36-32 68-66-40m42-64l24 104m-66-40l98-28" opacity=".68"/>
+          <circle cx="72" cy="224" r="7" fill="currentColor" opacity=".5"/><circle cx="114" cy="160" r="7" fill="currentColor" opacity=".5"/>
+          <circle cx="170" cy="196" r="7" fill="currentColor" opacity=".5"/><circle cx="138" cy="264" r="7" fill="currentColor" opacity=".5"/>
+          <path d="M1310 156l-44 48m44-48l44 48m-44 0l-28 48m-16-48l28 48m16-48l42 48" opacity=".66"/>
+          <circle cx="1310" cy="156" r="6"/><circle cx="1266" cy="204" r="6"/><circle cx="1354" cy="204" r="6"/>
+          <circle cx="1238" cy="252" r="5"/><circle cx="1294" cy="252" r="5"/><circle cx="1396" cy="252" r="5"/>
+          <circle cx="102" cy="634" r="42" opacity=".62"/><circle cx="144" cy="634" r="42" opacity=".62"/><circle cx="123" cy="598" r="42" opacity=".52"/>
+          <path d="M1260 660l32-54 32 54m-50-18h36M1352 608v52m0-52h30m-30 26h24m-24 26h30" stroke-width="1.8" opacity=".58"/>
+        </g>
+        <g fill="currentColor">
+          <path class="amb-star s1" d="M214 150l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+          <path class="amb-star s2" d="M1210 162l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+          <path class="amb-star s3" d="M1364 532l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+        </g>`;
+      case 'desain': // Kurva Bezier dengan handle vektor, grid tipografi & lingkaran warna
+        return `<g stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M52 246C72 154 154 154 186 226" stroke-width="1.9" opacity=".78"/>
+          <path d="M52 246l36-86m98 66l-32-72" stroke-dasharray="4 4" opacity=".62"/>
+          <rect x="46" y="240" width="12" height="12" rx="2"/><rect x="180" y="220" width="12" height="12" rx="2"/>
+          <circle cx="88" cy="160" r="5"/><circle cx="154" cy="154" r="5"/>
+          <circle cx="1286" cy="204" r="42" opacity=".64"/><circle cx="1334" cy="204" r="42" opacity=".54"/><circle cx="1310" cy="242" r="42" opacity=".48"/>
+          <path d="M72 678l36-92 36 92m-58-30h44" stroke-width="2" opacity=".66"/>
+          <path d="M54 576h18m-18 0v18m108-18h-18m18 0v18M54 694h18m-18 0v-18m108 18h-18m18 0v-18" opacity=".52"/>
+          <path d="M1252 672C1278 604 1344 604 1384 656" stroke-width="1.8" opacity=".68"/>
+          <rect x="1246" y="666" width="10" height="10" rx="2"/><rect x="1378" y="650" width="10" height="10" rx="2"/>
+        </g>
+        <g fill="currentColor">
+          <path class="amb-star s1" d="M210 144l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+          <path class="amb-star s2" d="M1214 148l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+          <path class="amb-star s3" d="M1354 558l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+        </g>`;
+      case 'bindo': // Buku terbuka, tanda petik editorial, ujung pena & garis manuskrip
+        return `<g stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M118 176c-22-14-48-14-68-4v82c20-10 46-10 68 4 22-14 48-14 68-4v-82c-20-10-46-10-68 4zm0 0v82" opacity=".76"/>
+          <path d="M68 196h34m-34 18h30m36-18h34m-34 18h30" opacity=".54"/>
+          <path d="M1284 182c-16 0-26 12-26 28 0 12 8 20 18 20 8 0 14-6 14-14 0-7-5-12-12-12-3 0-6 1-8 3 2-10 8-16 18-18zm52 0c-16 0-26 12-26 28 0 12 8 20 18 20 8 0 14-6 14-14 0-7-5-12-12-12-3 0-6 1-8 3 2-10 8-16 18-18z" opacity=".62"/>
+          <path d="M84 662l56-56 20 20-56 56-28 8zM132 614l20 20" opacity=".7"/>
+          <path d="M1248 614h116m-116 24h94m-94 24h108m-108 24h76" stroke-width="1.6" opacity=".56"/>
+        </g>
+        <g fill="currentColor">
+          <path class="amb-star s1" d="M214 148l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+          <path class="amb-star s2" d="M1208 158l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+          <path class="amb-star s3" d="M1354 556l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+        </g>`;
+      default: // Default TRK26 hub: sirkuit & bintang
+        return `<g class="ambient-trace" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 160h76l34-34h52M1400 220h-84l-32 32h-48M64 680h62l28-28v-42M1384 740h-72l-30-30h-46"/>
+          <circle cx="40" cy="160" r="3.5"/><circle cx="202" cy="126" r="3.5"/>
+          <circle cx="1400" cy="220" r="3.5"/><circle cx="1236" cy="252" r="3.5"/>
+          <circle cx="64" cy="680" r="3.5"/><circle cx="1384" cy="740" r="3.5"/>
+        </g>
+        <g class="ambient-stars" fill="currentColor">
+          <path class="amb-star s1" d="M180 280l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+          <path class="amb-star s2" d="M1270 150l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>
+          <path class="amb-star s3" d="M1320 580l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+          <path class="amb-star s4" d="M120 520l2.5 7.5 7.5 2.5-7.5 2.5-2.5 7.5-2.5-7.5-7.5-2.5 7.5-2.5z"/>
+        </g>`;
+    }
+  }
+
+  let lastAmbientCourseKey = null;
+  function syncCourseAtmosphere(courseId) {
+    const key = courseId || '';
+    const el = document.documentElement;
+    if (el && typeof el.setAttribute === 'function') {
+      if (key) el.setAttribute('data-course', key);
+      else if (typeof el.removeAttribute === 'function') el.removeAttribute('data-course');
+    }
+    if (key === lastAmbientCourseKey) return;
+    lastAmbientCourseKey = key;
+    const svg = document.querySelector && document.querySelector('.ambient-constellation');
+    if (svg) svg.innerHTML = renderAmbientConstellation(key);
+  }
+
+  function renderCourseHeroArt(courseId) {
+    switch (courseId) {
+      case 'pti':
+        return `<svg class="hero-art hero-art-reader" viewBox="0 0 320 200" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <g stroke="rgba(255,255,255,0.45)" stroke-width="1.5">
+            <path d="M18 112h44l22-22h20M302 142h-36l-22-22M236 40l18-18h40"/>
+            <circle cx="18" cy="112" r="3.5"/><circle cx="296" cy="22" r="3.5"/><circle cx="304" cy="142" r="3.5"/>
+          </g>
+          <g class="art-float">
+            <circle cx="168" cy="104" r="56" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.62)" stroke-width="2.2"/>
+            <ellipse cx="168" cy="104" rx="26" ry="56" stroke="rgba(255,255,255,0.52)" stroke-width="1.8"/>
+            <path d="M112 104h112M122 78h92M122 130h92" stroke="rgba(255,255,255,0.46)" stroke-width="1.6"/>
+            <path d="M204 66a16 16 0 0 1 30-5 13 13 0 0 1 20 11 12 12 0 0 1-3 23h-52a13 13 0 0 1-2-25 14 14 0 0 1 7-4z" fill="rgba(255,255,255,0.28)" stroke="#fff" stroke-width="1.8"/>
+            <circle cx="114" cy="68" r="6" fill="#38bdf8" stroke="#fff" stroke-width="2"/>
+            <circle cx="222" cy="142" r="6" fill="#fbbf24" stroke="#fff" stroke-width="2"/>
+          </g>
+          <path class="art-star s1" fill="#ffc879" d="m140 10 4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>
+          <path class="art-star s2" fill="#ffc879" d="m282 70 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+        </svg>`;
+      case 'k3':
+        return `<svg class="hero-art hero-art-reader" viewBox="0 0 320 200" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <g stroke="rgba(255,255,255,0.42)" stroke-width="1.5">
+            <path d="M22 120h44l20-20M298 136h-36l-20-20M234 40l18-18h40"/>
+            <circle cx="22" cy="120" r="3.5"/><circle cx="294" cy="22" r="3.5"/>
+          </g>
+          <g class="art-float">
+            <path d="M168 32l62 24v46c0 40-26 68-62 82-36-14-62-42-62-82V56z" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.72)" stroke-width="2.4"/>
+            <path d="M168 50l46 18v34c0 28-18 48-46 58-28-10-46-30-46-58V68z" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.38)" stroke-width="1.5"/>
+            <path d="m146 106 16 16 32-34" stroke="#fde047" stroke-width="6"/>
+          </g>
+          <path class="art-star s1" fill="#fde68a" d="m106 24 4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>
+          <path class="art-star s2" fill="#fde68a" d="m268 78 3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+        </svg>`;
+      case 'sbd':
+        return `<svg class="hero-art hero-art-reader" viewBox="0 0 320 200" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <g stroke="rgba(255,255,255,0.44)" stroke-width="1.5">
+            <path d="M22 106h48M226 106h44l16-16M240 44l16-16h38"/>
+            <circle cx="22" cy="106" r="3.5"/><circle cx="296" cy="28" r="3.5"/>
+          </g>
+          <g class="art-float">
+            <ellipse cx="144" cy="58" rx="48" ry="17" fill="rgba(255,255,255,0.28)" stroke="#fff" stroke-width="2.2"/>
+            <path d="M96 58v84c0 10 21 17 48 17s48-7 48-17V58" fill="rgba(255,255,255,0.15)" stroke="#fff" stroke-width="2.2"/>
+            <path d="M96 86c0 10 21 17 48 17s48-7 48-17M96 114c0 10 21 17 48 17s48-7 48-17" stroke="rgba(255,255,255,0.68)" stroke-width="1.8"/>
+            <rect x="206" y="76" width="66" height="52" rx="10" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.75)" stroke-width="1.8"/>
+            <path d="M206 94h66M192 102h14m-6-6l6 6-6 6" stroke="#a7f3d0" stroke-width="2"/>
+          </g>
+          <path class="art-star s1" fill="#ffc879" d="m118 14 4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+          <path class="art-star s2" fill="#ffc879" d="m282 132 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+        </svg>`;
+      case 'so':
+        return `<svg class="hero-art hero-art-reader" viewBox="0 0 320 200" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <g stroke="rgba(255,255,255,0.4)" stroke-width="1.5">
+            <path d="M16 116h42l20-20M298 140h-34l-20-20"/>
+            <circle cx="16" cy="116" r="3.5"/><circle cx="300" cy="140" r="3.5"/>
+          </g>
+          <g class="art-float" transform="rotate(-4 166 102)">
+            <rect x="78" y="38" width="174" height="124" rx="16" fill="rgba(15,23,42,0.52)" stroke="rgba(255,255,255,0.58)" stroke-width="2.2"/>
+            <path d="M78 66h174" stroke="rgba(255,255,255,0.34)" stroke-width="1.6"/>
+            <circle cx="98" cy="52" r="4" fill="#fb7185"/><circle cx="112" cy="52" r="4" fill="#fbbf24"/><circle cx="126" cy="52" r="4" fill="#34d399"/>
+            <path d="m100 92 16 12-16 12" stroke="#34d399" stroke-width="4"/>
+            <rect x="128" y="99" width="66" height="10" rx="5" fill="rgba(255,255,255,0.78)"/>
+            <rect x="100" y="130" width="96" height="8" rx="4" fill="rgba(56,189,248,0.65)"/>
+            <rect x="202" y="128" width="12" height="12" rx="2" fill="#34d399"/>
+          </g>
+          <path class="art-star s1" fill="#ffc879" d="m144 10 4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>
+          <path class="art-star s2" fill="#ffc879" d="m278 62 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+        </svg>`;
+      case 'arkom':
+        return `<svg class="hero-art hero-art-reader" viewBox="0 0 320 200" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <g stroke="rgba(255,255,255,0.45)" stroke-width="1.5">
+            <path d="M18 98h48M256 98h46M236 40l18-18h40M302 146h-34l-18-18"/>
+            <circle cx="18" cy="98" r="3.5"/><circle cx="296" cy="22" r="3.5"/><circle cx="304" cy="146" r="3.5"/>
+          </g>
+          <g class="art-float">
+            <rect x="114" y="46" width="108" height="108" rx="18" fill="rgba(255,255,255,0.16)" stroke="#fff" stroke-width="2.4"/>
+            <rect x="140" y="72" width="56" height="56" rx="10" fill="rgba(255,255,255,0.28)" stroke="#7dd3fc" stroke-width="2"/>
+            <path d="M138 26v20m30-20v20m30-20v20M138 154v20m30-20v20m30-20v20M94 70h20m-20 30h20m-20 30h20M222 70h20m-20 30h20m-20 30h20" stroke="#fff" stroke-width="2.8"/>
+            <circle cx="168" cy="100" r="10" fill="#fde047"/>
+          </g>
+          <path class="art-star s1" fill="#ffc879" d="m88 22 4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+          <path class="art-star s2" fill="#ffc879" d="m274 74 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+        </svg>`;
+      case 'matdis':
+        return `<svg class="hero-art hero-art-reader" viewBox="0 0 320 200" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <g stroke="rgba(255,255,255,0.4)" stroke-width="1.5">
+            <path d="M18 112h40l22-22M296 142h-36l-20-20"/>
+            <circle cx="18" cy="112" r="3.5"/><circle cx="298" cy="142" r="3.5"/>
+          </g>
+          <g class="art-float">
+            <path d="M106 134 156 52l78 24-28 78-100-20m50-82 50 102M106 134l128-58" stroke="rgba(255,255,255,0.58)" stroke-width="2.4"/>
+            <path d="M106 134 156 52l78 24" stroke="#fde047" stroke-width="3.4"/>
+            <circle cx="106" cy="134" r="12" fill="#c084fc" stroke="#fff" stroke-width="2.4"/>
+            <circle cx="156" cy="52" r="13" fill="#fde047" stroke="#fff" stroke-width="2.4"/>
+            <circle cx="234" cy="76" r="12" fill="#38bdf8" stroke="#fff" stroke-width="2.4"/>
+            <circle cx="206" cy="154" r="11" fill="rgba(255,255,255,0.35)" stroke="#fff" stroke-width="2.2"/>
+          </g>
+          <path class="art-star s1" fill="#ffc879" d="m94 26 4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+          <path class="art-star s2" fill="#ffc879" d="m274 114 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+        </svg>`;
+      case 'desain':
+        return `<svg class="hero-art hero-art-reader" viewBox="0 0 320 200" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <g stroke="rgba(255,255,255,0.44)" stroke-width="1.5">
+            <path d="M26 150C74 44 218 44 274 134" stroke-width="2.6" stroke="#fff"/>
+            <path d="M26 150l54-92m194 76l-52-84" stroke-dasharray="5 5"/>
+          </g>
+          <g class="art-float">
+            <rect x="20" y="144" width="12" height="12" rx="2" fill="#fff"/>
+            <rect x="268" y="128" width="12" height="12" rx="2" fill="#fff"/>
+            <circle cx="80" cy="58" r="6" fill="#fde047"/><circle cx="222" cy="50" r="6" fill="#fde047"/>
+            <circle cx="148" cy="126" r="28" fill="rgba(251,113,133,0.42)" stroke="#fff" stroke-width="2"/>
+            <circle cx="182" cy="126" r="28" fill="rgba(251,191,36,0.36)" stroke="#fff" stroke-width="2"/>
+            <path d="m164 78 26 30-16 14-30-26 6-22z" fill="#fff" opacity=".92"/>
+          </g>
+          <path class="art-star s1" fill="#fde68a" d="m138 14 4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+          <path class="art-star s2" fill="#fde68a" d="m282 64 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+        </svg>`;
+      case 'bindo':
+        return `<svg class="hero-art hero-art-reader" viewBox="0 0 320 200" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <g stroke="rgba(255,255,255,0.42)" stroke-width="1.5">
+            <path d="M18 110h42l20-20M298 142h-36l-18-18"/>
+            <circle cx="18" cy="110" r="3.5"/><circle cx="300" cy="142" r="3.5"/>
+          </g>
+          <g class="art-float" transform="rotate(-5 168 106)">
+            <path d="M76 54q44-12 92 16v104q-46-24-92-14z" fill="rgba(255,255,255,0.92)"/>
+            <path d="M168 70q48-28 92-16v106q-46-10-92 14z" fill="rgba(220,252,231,0.88)"/>
+            <path d="M92 84h54m-54 16h48m-48 16h52m-52 16h34M184 86h54m-54 16h48m-48 16h40" stroke="#15803d" stroke-width="3.6" opacity=".62"/>
+            <path fill="#f59e0b" d="M180 144l12-5v42l-6-4-6 7z"/>
+            <path d="m224 128 36-36 12 12-36 36-18 6z" fill="#fde047" stroke="#14532d" stroke-width="2"/>
+          </g>
+          <path class="art-star s1" fill="#fde68a" d="m146 8 4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>
+          <path class="art-star s2" fill="#fde68a" d="m282 68 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+        </svg>`;
+      case 'algopro':
+      default:
+        return `<svg class="hero-art hero-art-reader" viewBox="0 0 340 220" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <g stroke="#cfc8ff" opacity=".52" stroke-width="1.5">
+            <path d="M4 105h42l28-28h30M327 153h-32l-28-28M244 45l21-21h42M121 55 91 25H48"/>
+            <circle cx="46" cy="25" r="4"/><circle cx="310" cy="24" r="4"/><circle cx="330" cy="153" r="4"/>
+          </g>
+          <g class="art-float" transform="rotate(-7 170 110)">
+            <path fill="#8172ed" d="M53 69q62-22 117 9 55-31 117-9v127q-63-17-117 8-54-25-117-8z"/>
+            <path fill="#c5befe" d="M61 60q51-20 109 10 58-30 109-10v126q-57-16-109 11-52-27-109-11z"/>
+            <path fill="#fff" d="M67 49q49-12 103 18v122q-50-29-103-16z"/>
+            <path fill="#eae8ff" d="M170 67q54-30 103-18v124q-53-13-103 16z"/>
+            <path stroke="#6350cb" stroke-width="5" d="m103 76-12 9 12 11m26-15 11 12-11 8m-9-29-9 32"/>
+            <path stroke="#aba5e5" stroke-width="4" d="M87 118q27-3 61 10m-61 8q27-3 61 10m-61 8q20-2 37 3m75-20q28-11 54-10m-54 27q20-8 37-9"/>
+            <path stroke="#7365cf" stroke-width="3" d="m202 103 22-29 25 25z"/>
+            <g fill="#6350cb" stroke="#fff" stroke-width="2"><circle cx="202" cy="103" r="7"/><circle cx="224" cy="74" r="7"/><circle cx="249" cy="99" r="7"/></g>
+            <path fill="#ffb45f" d="M184 160l13-6v49l-7-5-6 9z"/>
+          </g>
+          <path class="art-star s1" fill="#ffc879" d="m151 6 5 15 15 5-15 5-5 15-5-15-15-5 15-5z"/>
+          <path class="art-star s2" fill="#ffc879" d="m308 73 3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/>
+        </svg>`;
+    }
+  }
+
+  function renderHeroArt(variant, courseId) {
+    if (variant === 'reader' && courseId) {
+      return renderCourseHeroArt(courseId);
+    }
+    if (variant === 'exam') {
+      return `<svg class="hero-art hero-art-exam" viewBox="0 0 320 200" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <g stroke="currentColor" opacity=".42" stroke-width="1.5">
+          <path d="M12 102h46l24-24h26M308 142h-36l-24-24M228 42l20-20h44M106 46 82 22H42"/>
+          <circle cx="40" cy="22" r="3.5"/><circle cx="294" cy="22" r="3.5"/><circle cx="310" cy="142" r="3.5"/>
+        </g>
+        <g class="art-float" transform="rotate(-5 168 104)">
+          <rect x="86" y="34" width="156" height="134" rx="18" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+          <rect x="102" y="54" width="124" height="16" rx="8" fill="rgba(255,255,255,0.28)"/>
+          <circle cx="116" cy="94" r="10" fill="#34d399"/>
+          <path d="m112 94 3 3 6-6" stroke="#0f172a" stroke-width="2.5"/>
+          <rect x="134" y="88" width="84" height="10" rx="5" fill="rgba(255,255,255,0.78)"/>
+          <circle cx="116" cy="126" r="10" fill="rgba(255,255,255,0.24)" stroke="rgba(255,255,255,0.6)" stroke-width="2"/>
+          <rect x="134" y="120" width="66" height="10" rx="5" fill="rgba(255,255,255,0.52)"/>
+          <rect x="102" y="148" width="48" height="8" rx="4" fill="#fbbf24"/>
+        </g>
+        <path class="art-star s1" fill="#ffc879" d="m146 8 4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/>
+        <path class="art-star s2" fill="#ffc879" d="m282 68 3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+      </svg>`;
+    }
+    if (variant === 'materials') {
+      return `<svg class="hero-art hero-art-materials" viewBox="0 0 320 200" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <g stroke="currentColor" opacity=".4" stroke-width="1.5">
+          <path d="M18 112h42l22-22h28M302 138h-34l-24-24M236 44l18-18h40"/>
+          <circle cx="18" cy="112" r="3.5"/><circle cx="296" cy="26" r="3.5"/><circle cx="304" cy="138" r="3.5"/>
+        </g>
+        <g class="art-float" transform="rotate(-4 166 108)">
+          <path d="M84 62a14 14 0 0 1 14-14h42l14 14h78a14 14 0 0 1 14 14v72a14 14 0 0 1-14 14H98a14 14 0 0 1-14-14V62z" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.48)" stroke-width="2"/>
+          <rect x="104" y="82" width="122" height="12" rx="6" fill="rgba(255,255,255,0.75)"/>
+          <rect x="104" y="106" width="92" height="10" rx="5" fill="rgba(255,255,255,0.48)"/>
+          <rect x="104" y="128" width="68" height="10" rx="5" fill="#fbbf24"/>
+        </g>
+        <path class="art-star s1" fill="#ffc879" d="m142 12 4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>
+        <path class="art-star s2" fill="#ffc879" d="m278 72 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+      </svg>`;
+    }
+    const cls = variant === 'study' ? 'hero-art hero-art-study' : 'hero-art hero-art-reader';
+    return `<svg class="${cls}" viewBox="0 0 340 220" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <g stroke="#cfc8ff" opacity=".52" stroke-width="1.5">
+        <path d="M4 105h42l28-28h30M327 153h-32l-28-28M244 45l21-21h42M121 55 91 25H48"/>
+        <circle cx="46" cy="25" r="4"/><circle cx="310" cy="24" r="4"/><circle cx="330" cy="153" r="4"/>
+      </g>
+      <g class="art-float" transform="rotate(-7 170 110)">
+        <path fill="#8172ed" d="M53 69q62-22 117 9 55-31 117-9v127q-63-17-117 8-54-25-117-8z"/>
+        <path fill="#c5befe" d="M61 60q51-20 109 10 58-30 109-10v126q-57-16-109 11-52-27-109-11z"/>
+        <path fill="#fff" d="M67 49q49-12 103 18v122q-50-29-103-16z"/>
+        <path fill="#eae8ff" d="M170 67q54-30 103-18v124q-53-13-103 16z"/>
+        <path stroke="#6350cb" stroke-width="5" d="m103 76-12 9 12 11m26-15 11 12-11 8m-9-29-9 32"/>
+        <path stroke="#aba5e5" stroke-width="4" d="M87 118q27-3 61 10m-61 8q27-3 61 10m-61 8q20-2 37 3m75-20q28-11 54-10m-54 27q20-8 37-9"/>
+        <path stroke="#7365cf" stroke-width="3" d="m202 103 22-29 25 25z"/>
+        <g fill="#6350cb" stroke="#fff" stroke-width="2"><circle cx="202" cy="103" r="7"/><circle cx="224" cy="74" r="7"/><circle cx="249" cy="99" r="7"/></g>
+        <path fill="#ffb45f" d="M184 160l13-6v49l-7-5-6 9z"/>
+      </g>
+      <path class="art-star s1" fill="#ffc879" d="m151 6 5 15 15 5-15 5-5 15-5-15-15-5 15-5z"/>
+      <path class="art-star s2" fill="#ffc879" d="m308 73 3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/>
+    </svg>`;
+  }
+
   // ================= HUB RENDER =================
   function studyGuide() {
-    let recent = '', reviews = [];
+    let recent = '';
+    const reviews = [];
     for (const c of DATA.courses) for (const m of getStudyModules(c.id)) {
       const key = c.id + ':' + m.id;
-      const link = '<a href="#course/' + esc(c.id) + '/' + esc(m.id) + '">' + esc(c.code) + ' · ' + esc(m.title) + '</a>';
-      if (key === state.lastStudy) recent = link;
+      const href = '#course/' + esc(c.id) + '/' + esc(m.id);
+      const title = esc(m.title);
+      const code = esc(c.code);
+      if (key === state.lastStudy) recent = `
+        <a class="resume-link" href="${href}">
+          <span><small>Lanjutkan bacaan · ${code}</small><strong>${title}</strong></span>
+          <span class="resume-arrow" aria-hidden="true">Lanjut baca →</span>
+        </a>`;
       const d = state.modulePractice?.[key];
       if (!d || !m.quiz || d.version !== practiceVersion(m.quiz)) continue;
       const errors = m.quiz.filter((q,i) => d.answers[i] && d.answers[i] !== '-' && d.answers[i] !== q.ans).length;
-      if (errors) reviews.push({errors,link});
+      if (errors) reviews.push({errors,href,title,code});
     }
     reviews.sort((a,b)=>b.errors-a.errors);
-    return '<section class="study-guide"><h1>Ruang belajar</h1>' +
-      (recent ? '<p>Lanjutkan bacaan · ' + recent + '</p>' : '<p>Pilih mata kuliah, pelajari contoh, lalu uji pemahamanmu.</p>') +
-      (reviews.length ? '<details open><summary>Perlu dipelajari lagi ('+ reviews.length +')</summary><ul>' +
-        reviews.map(r=>'<li>'+r.link+' · '+r.errors+' soal keliru</li>').join('')+'</ul></details>' : '') +
-      '</section>';
+    return `<section class="study-guide has-hero-art">
+      ${renderHeroArt('study')}
+      <div class="study-main"><span class="study-kicker">${esc(PORTAL_META.semester)} · ${esc(PORTAL_META.title)}</span><h1>Ruang belajar</h1>
+        ${recent || '<p>Pilih mata kuliah untuk mulai membaca, lalu coba kuis di akhir modul.</p><a class="start-link" href="#materi">Jelajahi arsip materi →</a>'}
+      </div>
+      ${reviews.length ? `<details open class="study-review">
+        <summary>Perlu dipelajari lagi <span>${reviews.length} modul</span></summary>
+        <ul>${reviews.map(r=>`<li><button type="button" class="review-action" data-action="review-module" data-hash="${r.href}"><span><b>${r.code}</b> · ${r.title}<em>Ulang soal →</em></span><small>${r.errors} soal keliru</small></button></li>`).join('')}</ul>
+      </details>` : `<div class="study-tip"><strong>${recent?'Coba tanpa catatan':'Tips belajar'}</strong><p>Tutup catatan, jelaskan satu konsep dengan kata-katamu sendiri, lalu cek lewat kuis.</p></div>`}
+    </section>`;
   }
 
   function renderHub() {
@@ -2477,9 +2919,9 @@
       <div class="hub-shell main-view-enter">
         <header class="hub-nav">
           <div class="hub-brand">
-            <div class="hub-logo">🎓</div>
+            <div class="hub-logo"><img src="assets/icon.svg" alt="" width="44" height="44" /></div>
             <div>
-              <div class="portal-title-row"><h1>${esc(PORTAL_META.title)}</h1>${renderVersionBadge()}</div>
+              <div class="portal-title-row"><strong>${esc(PORTAL_META.title)}</strong>${renderVersionBadge()}</div>
               <p>${esc(subtitle)}</p>
             </div>
           </div>
@@ -2515,9 +2957,8 @@
         <section class="course-grid">
           ${filteredCourses.map(c => renderCourseCard(c)).join('')}
         </section>
-        ${renderLeaderboardCard()}
-        <p role="status" id="offlineStatus">${esc(offlineStatus)}</p>
-        ${renderFooter()}
+        <div class="class-board"><h2 class="board-label">Komunitas kelas</h2>${renderLeaderboardCard()}</div>
+        ${renderFooter(true)}
       </div>
     `;
   }
@@ -2534,7 +2975,7 @@
     const signedIn = Boolean(Cloud && Cloud.getStatus && Cloud.getStatus().signedIn);
     if (!signedIn) {
       return `
-        <section id="leaderboardCard" class="card leaderboard-card leaderboard-guest">
+        <section id="leaderboardCard" class="card leaderboard-card leaderboard-guest reveal-sec">
           <div class="leaderboard-guest-info">
             <div class="lb-trophy" aria-hidden="true">🏆</div>
             <div>
@@ -2666,23 +3107,25 @@
     const driveCnt = getCourseDriveCount(c.id);
 
     return `
-      <article class="course-card" data-course-card data-course-hash="#course/${esc(c.id)}">
+      <article class="course-card reveal-sec" data-course-card data-course-hash="#course/${esc(c.id)}">
         <div class="course-body">
-          <strong class="course-code">${esc(c.code)}</strong>
-          <h3>${esc(c.name)}</h3>
-          <p class="course-desc">${esc(c.desc)}</p>
+          <div class="course-heading" style="--ink:${safeColor(c.accent)}">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${esc(c.glyph)}"/></svg>
+            <div><strong class="course-code">${esc(c.code)}</strong><h3>${esc(c.name)}</h3></div>
+          </div>
+          <p class="course-desc">${esc(c.searchHint || c.desc)}</p>
           ${isReady ? `
             <small>${st.totalQuiz} soal · ${st.labCount} lab${st.reviewMods ? ' · ' + st.reviewMods + ' ditandai' : ''}${best ? ' · Terbaik ' + best.score + '%' : ''}</small>
             <div>
               <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;">
                 <span style="color:var(--muted);">Progres modul</span>
-                <strong>${st.doneMods}/${st.totalMods} (${pct}%)</strong>
+                <strong>${st.doneMods}/${st.totalMods} modul</strong>
               </div>
               <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${safeColor(c.accent)};"></div></div>
             </div>
             <div class="course-actions">
               <button type="button" class="btn primary course-main-action" data-action="go" data-hash="#course/${esc(c.id)}">Buka Modul</button>
-              <button type="button" class="btn soft" data-action="go" data-hash="#exam/${esc(c.id)}">🎯 Simulasi Ujian</button>
+              <button type="button" class="btn soft" data-action="go" data-hash="#exam/${esc(c.id)}">Simulasi Ujian</button>
               ${driveCnt > 0 ? `<button type="button" class="btn course-drive-btn" data-action="go" data-hash="#materi/${esc(c.id)}" title="Akses ${driveCnt} berkas Google Drive ${esc(c.code)}">Drive</button>` : ''}
             </div>
           ` : `
@@ -2722,7 +3165,7 @@
         ${hits.sort((a,b) => a.rank - b.rank).map(h => `
           <a class="search-hit" href="#course/${esc(h.course.id)}/${esc(h.mod.id)}">
             <div>
-              <div style="font-size:11.5px;font-weight:700;color:var(--primary);">${esc(h.course.icon)} ${esc(h.course.name)} • ${esc(h.mod.code)}</div>
+              <div class="search-hit-course">${renderCourseGlyph(h.course, 14)}<span>${esc(h.course.name)} • ${esc(h.mod.code)}</span></div>
               <div style="font-weight:700;font-size:14px;">${esc(h.mod.title)}</div>
               <div style="font-size:12.5px;color:var(--muted);">${esc(h.mod.summary.slice(0, 110))}...</div>
             </div>
@@ -2776,7 +3219,7 @@
             <button type="button" class="btn mobile-sb-close" data-action="close-sidebar">&times; Tutup</button>
           </div>
           <div class="sb-course-head" style="background:${safeGrad(course.gradient)}">
-            <span>${esc(course.icon)} ${esc(course.code)}</span>
+            <span class="sb-course-code">${renderCourseGlyph(course, 15)} ${esc(course.code)}</span>
             <h2>${esc(course.name)}</h2>
             <span>${st.totalMods} modul • ${st.totalQuiz} soal PG</span>
           </div>
@@ -2865,9 +3308,10 @@
             ` : ''}
           </div>
 
-          <header class="hero" style="background:${safeGrad(mod.color || course.gradient)}">
+          <header class="hero has-hero-art" style="background:${safeGrad(mod.color || course.gradient)}">
+            ${renderHeroArt('reader', course.id)}
             <div class="hero-badges">
-              <span class="hero-badge">${esc(course.icon)} ${esc(course.code)}</span>
+              <span class="hero-badge">${renderCourseGlyph(course, 14)} ${esc(course.code)}</span>
               <span class="hero-badge">${esc(mod.code)} • ${esc(mod.lec)}</span>
               <span class="hero-badge">Mode: ${state.readMode === 'detail' ? '📖 Detail Lengkap' : '⚡ Rangkuman Cepat'}</span>
               ${isFlagged ? `<span class="hero-badge" data-flag-badge="1" style="background:rgba(251,191,36,0.32);">🔖 Perlu Diulang</span>` : ''}
@@ -3394,9 +3838,10 @@
               <button type="button" class="btn" data-action="go" data-hash="#hub">🏠 Hub Utama</button>
             </div>
           </div>
-          <header class="hero" style="background:${safeGrad(course.gradient)}">
+          <header class="hero has-hero-art" style="background:${safeGrad(course.gradient)}">
+            ${renderHeroArt('exam')}
             <div class="hero-badges">
-              <span class="hero-badge">${esc(course.icon)} Simulasi Ujian</span>
+              <span class="hero-badge">${renderCourseGlyph(course, 14)} Simulasi Ujian</span>
               <span class="hero-badge">Bank Soal: ${st.totalQuiz} PG</span>
               ${best ? `<span class="hero-badge">🏆 Skor Terbaik: ${best.score}%</span>` : ''}
             </div>
@@ -3444,7 +3889,7 @@
         <div class="topbar">
           <div class="topbar-group">
             <button type="button" class="btn" data-action="exit-exam" data-course-id="${esc(course.id)}">← Keluar Simulasi</button>
-            <strong>${esc(course.icon)} ${esc(course.name)}</strong>
+            <strong class="exam-top-course">${renderCourseGlyph(course, 16)} ${esc(course.name)}</strong>
           </div>
           <div class="topbar-group">
             <span id="examProgressText" style="font-size:13px;font-weight:700;color:var(--primary);">${answered} / ${total} terjawab${saveFailed ? ' · Belum tersimpan' : ''}</span>
@@ -3640,7 +4085,7 @@
             </div>
             <div class="cmap-hub-col">
               <div class="cmap-hub-node" style="background:${safeGrad(course.gradient)}">
-                <div class="cmap-hub-icon">${esc(course.icon)}</div>
+                <div class="cmap-hub-icon">${renderCourseGlyph(course, 30, 'course-glyph-ico cmap-hub-svg')}</div>
                 <div class="cmap-hub-code">${esc(course.code)}</div>
                 <div class="cmap-hub-pct">${pct}% Selesai</div>
                 <div class="cmap-hub-sub">${st.doneMods}/${st.totalMods} Modul Materi${st.labCount ? ` - ${st.labCount} Lab terpisah` : ''} - ${st.totalQuiz} Soal</div>
@@ -3728,7 +4173,7 @@
       <section class="card materials-group">
         <div class="materials-group-head">
           <div class="materials-group-title">
-            <span class="materials-course-badge" style="background:${safeGrad(course.gradient)}">${esc(course.icon)} ${esc(course.code)}</span>
+            <span class="materials-course-badge" style="background:${safeGrad(course.gradient)}">${renderCourseGlyph(course, 14)} ${esc(course.code)}</span>
             <div>
               <h3>${esc(course.name)}</h3>
               <span>${items.length} berkas siap dibuka</span>
@@ -3785,6 +4230,7 @@
   function refreshMaterialsResults() {
     const box = document.getElementById('materialsResultsBox');
     if (!box || route.view !== 'materials') return;
+    syncCourseAtmosphere(materialsState.courseId && materialsState.courseId !== 'all' ? materialsState.courseId : '');
     currentSourcesMap = Object.create(null);
     const { publicItems, privateCount } = collectAllPublicMaterials();
     const { matched } = buildMaterialsFilterData(publicItems);
@@ -3816,7 +4262,8 @@
           </div>
         </header>
 
-        <section class="materials-hero">
+        <section class="materials-hero has-hero-art">
+          ${renderHeroArt('materials')}
           <div class="materials-hero-grid">
             <div>
               <span class="hero-badge">Arsip Google Drive • Akses Lihat Tanpa Minta Izin</span>
@@ -3865,7 +4312,7 @@
             ${DATA.courses.map(c => {
               const cnt = perCourseCount[c.id] || 0;
               if (!cnt) return '';
-              return `<button type="button" class="pill-btn sm ${materialsState.courseId === c.id ? 'active' : ''}" data-action="set-mat-course" data-course-id="${esc(c.id)}">${esc(c.icon)} ${esc(c.code)} (${cnt})</button>`;
+              return `<button type="button" class="pill-btn sm ${materialsState.courseId === c.id ? 'active' : ''}" data-action="set-mat-course" data-course-id="${esc(c.id)}">${renderCourseGlyph(c, 14)} ${esc(c.code)} (${cnt})</button>`;
             }).join('')}
           </div>
         </section>
@@ -4071,13 +4518,51 @@
     lastRenderCourseId = route.courseId || '';
     lastRenderModId = route.modId || '';
 
+    const activeAtmosphere = (route.view === 'course' || route.view === 'exam')
+      ? (route.courseId || '')
+      : (route.view === 'materials' && materialsState.courseId && materialsState.courseId !== 'all' ? materialsState.courseId : '');
+    syncCourseAtmosphere(activeAtmosphere);
+
     updateReadingProgressAndSpy();
-    initScrollReveal(root, isViewChange && route.view !== 'course');
+    initScrollReveal(root, true);
     if (isViewChange || (route.view === 'exam' && examSession && examSession.submitted)) {
       animateStatNumbers(root);
     }
     checkRelease();
   }
+
+  // Subtle pointer spotlight on cards & gentle parallax on hero art (desktop pointer only)
+  let pointerRaf = 0;
+  let lastPointerTarget = null;
+  let lastPointerX = 0;
+  let lastPointerY = 0;
+  document.addEventListener('pointermove', (e) => {
+    if (prefersReducedMotion() || typeof requestAnimationFrame !== 'function') return;
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    const card = e.target && e.target.closest ? e.target.closest('.course-card, .mini-card, .material-card, .has-hero-art') : null;
+    if (!card || !card.style || typeof card.getBoundingClientRect !== 'function') return;
+    lastPointerTarget = card;
+    lastPointerX = e.clientX;
+    lastPointerY = e.clientY;
+    if (pointerRaf) return;
+    pointerRaf = requestAnimationFrame(() => {
+      pointerRaf = 0;
+      const el = lastPointerTarget;
+      if (!el || !el.isConnected) return;
+      const rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const rx = lastPointerX - rect.left;
+      const ry = lastPointerY - rect.top;
+      el.style.setProperty('--mx', `${rx.toFixed(0)}px`);
+      el.style.setProperty('--my', `${ry.toFixed(0)}px`);
+      if (el.classList && el.classList.contains('has-hero-art')) {
+        const px = ((rx / rect.width) - 0.5) * 14;
+        const py = ((ry / rect.height) - 0.5) * 10;
+        el.style.setProperty('--px', `${px.toFixed(1)}px`);
+        el.style.setProperty('--py', `${py.toFixed(1)}px`);
+      }
+    });
+  }, { passive: true });
 
   // ================= DELEGATED EVENT LISTENERS (ZERO INLINE JS) =================
   document.addEventListener('click', e => {
@@ -4302,6 +4787,10 @@
             el.getAttribute('data-choice'),
             el.getAttribute('data-correct')
           );
+          break;
+        case 'review-module':
+          retryDestination = el.getAttribute('data-hash');
+          go(retryDestination);
           break;
         case 'retry-mistakes': Actions.retryMistakes(); break;
         case 'reset-mod-quiz':

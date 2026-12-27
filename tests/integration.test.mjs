@@ -859,3 +859,17 @@ test('TRK26: worked examples and actionable feedback in every course module',()=
   assert.ok(detailed>=84);
   assert.ok(eligible>200 && Math.abs(longest/eligible-.25)<.05);
 });
+
+test('TRK26: course shelf precedes the class board and preserves study links',()=>{
+  const p=page();
+  p.actions.welcomeContinueGuest();
+  p.navigate('#course/algopro/ap01');
+  const q=p.w.PORTAL_DATA.modules.algopro.find(m=>m.id==='ap01').quiz[0];
+  p.actions.answerModQuiz(0,q.ans==='A'?'B':'A',q.ans);
+  const hub=p.navigate('#hub');
+  assert.match(hub,/class="resume-link" href="#course\/algopro\/ap01"/);
+  assert.match(hub,/1 modul<\/span><\/summary>/);
+  assert.match(hub,/data-action="review-module" data-hash="#course\/algopro\/ap01"/);
+  assert.equal((hub.match(/class="course-heading"/g)||[]).length,9);
+  assert.match(hub,/class="course-grid"[\s\S]*class="class-board"\s*>\s*<h2[^>]*>Komunitas kelas<\/h2>\s*<section id="leaderboardCard"/);
+});

@@ -1,14 +1,11 @@
 # Changelog — TRK26
 
-## v3.4.0 · 27 Desember 2026
+## `3.4.0` · 2026-12-27 · Belajar dari jawabanmu dan tampilan baru
 
-Tambahan 31 contoh bertahap melengkapi 80 modul. Pembahasan khusus mencakup tiga pilihan keliru pada masing-masing dari 84 soal. Soal lainnya menampilkan perbandingan jawaban dengan kunci dan pembahasan umum. Simulasi menampilkan umpan balik setelah dikumpulkan.
-
-Redaksi pilihan diperbarui pada 96 dari 343 soal tanpa mengubah posisi kunci. Karena identitas latihan menyertakan pilihan, sesi lama yang memuat soal yang berubah bisa perlu dimulai ulang. Lihat [evaluasi per soal](docs/EVALUASI_3_4.md).
-
-## v3.4.0-rc.1 · Kandidat lokal
-
-Cakupan v3.4 hingga v3.6 digabung dalam v3.4. Ruang belajar menampilkan bacaan terakhir dan modul yang memerlukan latihan ulang. Semua 80 modul memiliki materi tambahan. Enam modul memperoleh contoh baru dengan tiga langkah. SBD 09 memuat umpan balik khusus untuk 15 pilihan salah. Evaluasi redaksi seluruh bank soal tetap bertahap.
+- **Ruang Belajar & latihan terarah:** pintasan *Lanjutkan bacaan*, daftar *Perlu dipelajari lagi* otomatis dari kesalahan kuis modul, dan aksi *Latih lagi yang keliru* tanpa menghapus jawaban benar.
+- **Kualitas materi & bank soal:** contoh bertahap melengkapi seluruh 80 modul, pembahasan khusus tersedia untuk 3 pilihan keliru pada 84 soal di 9 mata kuliah (252 pembahasan distraktor), soal lainnya menampilkan perbandingan jawaban dengan kunci + pembahasan umum, dan simulasi menampilkan umpan balik setelah dikumpulkan.
+- **Redaksi soal lebih adil:** 96 dari 343 soal diperbarui redaksinya tanpa mengubah posisi kunci (lihat [evaluasi per soal](docs/EVALUASI_3_4.md)). Karena identitas latihan menyertakan opsi, sesi lama pada soal yang berubah bisa perlu dimulai ulang.
+- **Tampilan baru & latar tematik:** beranda akses langsung 9 mata kuliah, ikon SVG seragam di seluruh portal (termasuk Peta Konsep, sidebar, simulasi, dan Akses Materi), pemisah tegas Papan Semangat, latar paralaks + ilustrasi hero unik untuk tiap 9 mata kuliah, serta mikro-animasi yang menghormati `prefers-reduced-motion`.
 
 ## v3.3.11 · 27 Desember 2026
 

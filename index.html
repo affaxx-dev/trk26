@@ -30,6 +30,26 @@
   <div id="readingProgressBar" class="reading-progress-bar" aria-hidden="true">
     <div id="readingProgressFill" class="reading-progress-fill"></div>
   </div>
+  <div class="ambient-scene" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+    <div class="ambient-orb ambient-orb-3"></div>
+    <svg class="ambient-constellation" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+      <g class="ambient-trace" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M40 160h76l34-34h52M1400 220h-84l-32 32h-48M64 680h62l28-28v-42M1384 740h-72l-30-30h-46"/>
+        <circle cx="40" cy="160" r="3.5"/><circle cx="202" cy="126" r="3.5"/>
+        <circle cx="1400" cy="220" r="3.5"/><circle cx="1236" cy="252" r="3.5"/>
+        <circle cx="64" cy="680" r="3.5"/><circle cx="1384" cy="740" r="3.5"/>
+      </g>
+      <g class="ambient-stars" fill="currentColor">
+        <path class="amb-star s1" d="M180 280l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+        <path class="amb-star s2" d="M1270 150l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>
+        <path class="amb-star s3" d="M1320 580l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+        <path class="amb-star s4" d="M120 520l2.5 7.5 7.5 2.5-7.5 2.5-2.5 7.5-2.5-7.5-7.5-2.5 7.5-2.5z"/>
+      </g>
+    </svg>
+  </div>
   <div id="appRoot"><p role="status">Memuat TRK26… Jika halaman belum terbuka, sambungkan internet dan muat ulang. Data lokal tidak perlu dihapus.</p></div>
   <div id="portalOverlayRoot"></div>
 

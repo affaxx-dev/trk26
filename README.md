@@ -35,9 +35,9 @@ Dibangun tanpa *framework* maupun *bundler* berat: cukup HTML, CSS, JavaScript m
 
 ---
 
-## v3.4.0 · Pemahaman materi
+## v3.4.0 · Belajar dari jawabanmu dan tampilan baru
 
-Semua 80 modul memiliki contoh bertahap. Tersedia 252 alasan khusus pada 84 soal di sembilan mata kuliah. Lihat [evaluasi 343 soal](docs/EVALUASI_3_4.md). Coba jawab SBD 09, pilih jawaban keliru, baca alasan, lalu gunakan Latih lagi yang keliru. Hub menampilkan rekomendasi dari kuis modul pada perangkat ini. Simulasi ujian tetap terpisah.
+Semua **80 modul** kini memiliki contoh bertahap dan tersedia **252 pembahasan khusus pilihan keliru** pada 84 soal di 9 mata kuliah (lihat [evaluasi 343 soal](docs/EVALUASI_3_4.md)). **Ruang Belajar** menampilkan pintasan *Lanjutkan bacaan*, rekomendasi *Perlu dipelajari lagi*, dan *Latih lagi yang keliru* tanpa menghapus jawaban benar. Tampilan beranda, ikon SVG seragam di seluruh menu, pemisah Papan Semangat, latar paralaks + ilustrasi hero tematik unik untuk tiap 9 mata kuliah, serta mikro-animasi ringan turut dihadirkan pada rilis ini.
 
 ## Fitur Utama
 
@@ -125,7 +125,7 @@ Prasyarat: **Node.js 24+** (tidak perlu `npm install` karena repositori ini nol 
 node scripts/preview-uas.mjs 4178
 # Buka http://127.0.0.1:4178/belajar/
 
-# 2. Jalankan seluruh suite uji data & integrasi (49 tes)
+# 2. Jalankan seluruh suite uji data & integrasi (55 tes)
 node --test tests/data-integrity.test.mjs tests/integration.test.mjs
 
 # 3. Pemeriksaan sintaks cepat
@@ -138,7 +138,8 @@ node --check assets/app.js
 
 ## Status & Rilis Terakhir
 
-- **v3.3.11** · TRK26, pencarian lengkap dan draf kuis modul.
+- **`v3.4.0`:** Ruang Belajar berbasis kesalahan kuis, contoh bertahap 80/80 modul, 252 pembahasan pilihan keliru, perapihan redaksi 96 soal, beranda baru, ikon SVG seragam, dan latar tematik paralaks 9 mata kuliah.
+- **`v3.3.11`:** identitas TRK26, pencarian lengkap, akses keyboard, dan pemulihan latihan per modul.
 - **v3.3.10** pembaruan DOM parsial untuk menghilangkan kedipan dan lompatan *scroll* saat berpindah modul, mengganti mode baca, atau memfilter Hub.
 - **`v3.3.9`:** Bahasa Indonesia lengkap 9 bab (termasuk `BI 00`) dengan 48 *flashcard*, serta perapihan K3 ke 4 modul inti.
 - **`v3.3.8`:** catatan rilis terintegrasi offline dan penghitungan XP terverifikasi di server Supabase.

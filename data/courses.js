@@ -15,14 +15,19 @@ window.PORTAL_DATA = Object.assign(window.PORTAL_DATA || {}, {
   // Newest first. Keep these notes bundled so they work without a connection.
   releases: [
     {
-      version: '3.4.0', date: '2026-12-27', title: 'Pahami langkah dan alasan',
-      added: ['Contoh bertahap tersedia di 80 modul. Setiap modul memiliki soal yang menjelaskan masing-masing pilihan keliru.'],
-      changed: ['Redaksi opsi di 96 soal diperbarui. Pembahasan simulasi muncul setelah jawaban dikumpulkan.']
-    },
-    {
-      version: '3.4.0-rc.1', date: '2026-12-27', title: 'Belajar dari jawabanmu',
-      added: ['Latihan ulang khusus soal keliru, contoh bertahap di enam modul, serta pembahasan setiap opsi pada SBD 09.'],
-      changed: ['Ruang belajar menampilkan rekomendasi dari latihan modul dan pintasan melanjutkan bacaan.']
+      version: '3.4.0', date: '2026-12-27', title: 'Belajar dari jawabanmu dan tampilan baru',
+      added: [
+        'Ruang belajar menampilkan pintasan Lanjutkan bacaan, daftar modul yang perlu dipelajari lagi, dan latihan ulang khusus soal keliru.',
+        'Contoh bertahap tersedia di seluruh 80 modul dan setiap modul memuat pembahasan khusus untuk tiap pilihan keliru.',
+        'Latar tematik unik untuk tiap 9 mata kuliah dengan efek paralaks, ilustrasi hero, dan mikro-animasi yang menghormati mode minim gerak.'
+      ],
+      changed: [
+        'Tampilan beranda, kartu mata kuliah, dan navigasi diperbarui dengan akses langsung ke 9 mata kuliah serta pembahasan simulasi tampil setelah jawaban dikumpulkan.',
+        'Redaksi opsi pada 96 dari 343 soal diperbarui tanpa mengubah posisi kunci untuk mengurangi bias panjang jawaban.'
+      ],
+      fixed: [
+        'Pemisah tegas dan ruang napas untuk Papan Semangat agar tidak menempel ke kartu mata kuliah, serta penyeragaman seluruh ikon lama ke SVG.'
+      ]
     },
     {
       version: '3.3.11', date: '2026-12-27', title: 'TRK26 • Latihan tersimpan',
@@ -72,6 +77,7 @@ window.PORTAL_DATA = Object.assign(window.PORTAL_DATA || {}, {
   courses: [
     {
       id: "pti",
+      glyph: "M2 12h20M12 2a10 10 0 1 0 .01 0M12 2c-6 6-6 14 0 20 6-6 6-14 0-20",
       code: "PTI",
       searchHint: "CBIS, DSS, cloud computing",
       name: "Pengantar Teknologi Informasi",
@@ -84,6 +90,7 @@ window.PORTAL_DATA = Object.assign(window.PORTAL_DATA || {}, {
     },
     {
       id: "k3",
+      glyph: "M12 2l9 4v6q-1 6-9 10-8-4-9-10V6zM8 12l3 3 5-6",
       code: "K3 & Etika",
       searchHint: "OHSAS, ergonomi, APD",
       name: "Kode Etik Profesi & K3",
@@ -96,6 +103,7 @@ window.PORTAL_DATA = Object.assign(window.PORTAL_DATA || {}, {
     },
     {
       id: "sbd",
+      glyph: "M3 6a9 4 0 1 0 18 0 9 4 0 1 0-18 0v12a9 4 0 0 0 18 0V6M3 12a9 4 0 0 0 18 0",
       code: "SBD",
       searchHint: "ERD, normalisasi, JOIN",
       name: "Sistem Basis Data",
@@ -108,6 +116,7 @@ window.PORTAL_DATA = Object.assign(window.PORTAL_DATA || {}, {
     },
     {
       id: "algopro",
+      glyph: "M7 7l-5 5 5 5M17 7l5 5-5 5M14 3l-4 18",
       code: "Algopro",
       searchHint: "Python, flowchart, perulangan",
       name: "Algoritma & Pemrograman",
@@ -120,6 +129,7 @@ window.PORTAL_DATA = Object.assign(window.PORTAL_DATA || {}, {
     },
     {
       id: "so",
+      glyph: "M2 4h20v16H2zM6 9l3 3-3 3m6 0h5",
       code: "SO",
       searchHint: "Linux, chmod, proses",
       name: "Sistem Operasi",
@@ -132,6 +142,7 @@ window.PORTAL_DATA = Object.assign(window.PORTAL_DATA || {}, {
     },
     {
       id: "arkom",
+      glyph: "M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3",
       code: "Arkom",
       searchHint: "biner, CPU, cache",
       name: "Arsitektur Komputer",
@@ -144,6 +155,7 @@ window.PORTAL_DATA = Object.assign(window.PORTAL_DATA || {}, {
     },
     {
       id: "matdis",
+      glyph: "M10 6L5 16m3 2h8M14 6l5 10M12 2a2.5 2.5 0 1 0 .01 0M5 16a2.5 2.5 0 1 0 .01 0M19 16a2.5 2.5 0 1 0 .01 0",
       code: "Matdis",
       searchHint: "logika, graf, Dijkstra",
       name: "Matematika Diskrit",
@@ -156,6 +168,7 @@ window.PORTAL_DATA = Object.assign(window.PORTAL_DATA || {}, {
     },
     {
       id: "desain",
+      glyph: "M3 21l3-13 9-3 4 4-3 9zM3 21l8-8M15 5l3-3 4 4-3 3M12 10a2 2 0 1 0 .01 0",
       code: "DGM",
       searchHint: "tipografi, warna, desain",
       name: "Desain Grafis & Multimedia",
@@ -168,6 +181,7 @@ window.PORTAL_DATA = Object.assign(window.PORTAL_DATA || {}, {
     },
     {
       id: "bindo",
+      glyph: "M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15",
       code: "B. Indo",
       searchHint: "EYD, paragraf, karya ilmiah",
       name: "Bahasa Indonesia",
