@@ -1,6 +1,10 @@
-# Changelog — TRK 26
+# Changelog — TRK26
 
-Ringkasan perubahan publik portal belajar **TRK 26** (selaras dengan `releases` di `data/courses.js`).
+## v3.3.11 · 27 Desember 2026
+
+TRK26, tema konsisten, kontras, akses keyboard, pencarian lengkap dan pemulihan latihan per modul.
+
+Ringkasan perubahan publik portal belajar **TRK26** (selaras dengan `releases` di `data/courses.js`).
 
 ## `3.3.10` · 2026-12-26 · Navigasi mulus tanpa kedip
 - Pindah modul, tandai selesai, tandai ulang, lipat menu kiri, dan ganti filter Hub hanya memperbarui bagian DOM yang berubah.

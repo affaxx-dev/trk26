@@ -1,7 +1,7 @@
 {
-  "name": "Portal Belajar TI — D4 TRK Polines",
-  "short_name": "Portal TI",
-  "description": "Portal belajar interaktif offline-first untuk 9 mata kuliah Prodi D4 TRK (TI) Polines.",
+  "name": "TRK26 — D4 TRK Polines",
+  "short_name": "TRK26",
+  "description": "Portal belajar interaktif offline-first untuk 9 mata kuliah Prodi D4 TRK Polines.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

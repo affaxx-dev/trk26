@@ -1,4 +1,4 @@
--- Skema Cloud DB (PostgreSQL / Supabase) untuk Portal Belajar TI — Fase 4
+-- Skema Cloud DB (PostgreSQL / Supabase) untuk TRK26 — Fase 4
 -- Hanya untuk instalasi kosong. Lanjutkan dengan supabase/migrations secara berurutan.
 -- Jangan jalankan ulang di produksi. Lihat DEPLOY_DAN_CLOUD_SYNC.md.
 do $bootstrap$

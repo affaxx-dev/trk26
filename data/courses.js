@@ -1,19 +1,24 @@
 window.PORTAL_DATA = Object.assign(window.PORTAL_DATA || {}, {
   portal: {
-    title: "Portal Belajar TI",
-    kelas: "Prodi D4 TRK (TI) • Polines",
+    title: "TRK26",
+    kelas: "Prodi D4 TRK • Polines",
     semester: "Semester 1 (Ganjil 2026/2027)",
-    version: "3.3.10",
+    version: "3.3.11",
     driveFolderUrl: "https://drive.google.com/drive/folders/19bFx1cS8O_sy-Mh_s7KxZqev5LrDX1fM",
     creator: {
       name: "Akhmad Muwaffaq",
-      role: "D4 TRK TI Polines",
+      role: "D4 TRK Polines",
       githubUrl: "",
       linkedinUrl: ""
     }
   },
   // Newest first. Keep these notes bundled so they work without a connection.
   releases: [
+    {
+      version: '3.3.11', date: '2026-12-27', title: 'TRK26 • Latihan tersimpan',
+      changed: ['Identitas TRK26, tema awal mengikuti perangkat, akses keyboard untuk pencarian dan flashcard.'],
+      fixed: ['Semua hasil pencarian dapat dibuka. Jawaban latihan modul tersimpan per profil dan versi soal.']
+    },
     {
       version: '3.3.10', date: '2026-12-26', title: 'Navigasi mulus tanpa kedip',
       changed: ['Pindah modul, tandai selesai, tandai ulang, lipat menu kiri, dan ganti filter Hub sekarang hanya memperbarui bagian yang berubah tanpa merender ulang seluruh halaman.'],

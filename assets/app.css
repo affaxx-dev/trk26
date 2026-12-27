@@ -4676,3 +4676,13 @@ body.sidebar-locked .cmap-header .topbar-group{display:none}.cmap-header{padding
   }
   .fx-burst { display: none !important; }
 }
+
+/* TRK26 • pembacaan dan akses keyboard */
+.search-hit { text-decoration:none; color:var(--text); }
+.flip-key { position:absolute; width:1px; height:1px; opacity:0; }
+.fc-scene:has(.flip-key:focus-visible), .search-hit:focus-visible { outline:3px solid var(--primary); outline-offset:3px; }
+.fc-face[inert] { pointer-events:none; }
+[data-theme="light"] :is(.btn.soft,.portal-version,.course-meta-pill) { color:#1d4ed8; }
+.course-banner .badge.ready { background:#f1f5f9; color:#0f172a; position:relative; z-index:1; }
+.course-banner > div:first-child { background:rgba(0,0,0,.63); padding:6px 10px; border-radius:10px; min-width:0; position:relative; z-index:1; }
+.course-banner > div:first-child > div:last-child > div { opacity:1!important; }

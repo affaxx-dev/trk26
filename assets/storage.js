@@ -85,7 +85,7 @@
       updatedAt: null,
       itemUpdatedAt: {},
       profile: { displayName: '' },
-      theme: 'light',
+      theme: window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
       readMode: 'summary',
       hubFilter: 'all',
       globalQuery: '',
@@ -93,7 +93,7 @@
       done: {},
       bestExam: {},
       examHistory: [],
-      lastMod: {},
+      lastMod: {}, modulePractice: {},
       flashcards: {},
       reviewFlags: {},
       notes: {}, noteVersions: {}, examDrafts: {}, awards: {}
@@ -202,6 +202,12 @@
       }
     }
 
+    for (const [key,draft] of Object.entries(src.modulePractice || {}).slice(0,300)) {
+      if (!/^[a-z0-9_-]{1,40}:[a-z0-9_-]{1,40}$/i.test(key)) continue;
+      if (/^[a-f0-9]{1,8}$/.test(String(draft?.version)) && typeof draft?.answers === 'string' && /^[A-E-]{0,100}$/.test(draft.answers)) {
+        out.modulePractice[key] = { version: String(draft.version), answers: draft.answers };
+      }
+    }
     if (src.lastMod && typeof src.lastMod === 'object' && !Array.isArray(src.lastMod)) {
       const lKeys = Object.keys(src.lastMod);
       let count = 0;
@@ -463,7 +469,7 @@
     ) {
       rawPortal = clean;
     } else {
-      return { ok: false, error: 'File ini bukan backup Portal Belajar TI yang valid.' };
+      return { ok: false, error: 'File ini bukan backup TRK26 yang valid.' };
     }
 
     if (Array.isArray(rawPortal) || !['profile','done','notes','flashcards','bestExam'].some(k =>

@@ -10,7 +10,7 @@ const PORTAL_DIR = process.env.PORTAL_DIR || path.resolve(path.dirname(fileURLTo
 const RELEASE_ROOT = process.env.PORTAL_RELEASE_ROOT || path.join(PORTAL_DIR, 'portal-release');
 const OPENBOT_DIR = path.join(RELEASE_ROOT, 'openbot-site');
 const CF_DIR = path.join(RELEASE_ROOT, 'cloudflare-pages');
-const VERSION = '3.3.10';
+const VERSION = '3.3.11';
 const CF_ZIP_PATH = path.join(RELEASE_ROOT, 'trk26-cf.zip');
 const SUPABASE_URL_RE = /^https:\/\/[a-z0-9-]+\.supabase\.co$/i;
 const ALLOWED_EXTS = new Set(['.html', '.css', '.js', '.json', '.svg', '.webp', '.png', '.jpg', '.jpeg', '.ico', '.woff2', '.txt', '.webmanifest']);
@@ -206,7 +206,7 @@ function generateOgPreviewPng(outPath) {
 
   // Main title (two crisp lines)
   drawText('PORTAL BELAJAR', 140, 198, 8, [255, 255, 255], 1);
-  drawText('TI POLINES', 140, 272, 8, [125, 211, 252], 1);
+  drawText('TRK26 POLINES', 140, 272, 8, [125, 211, 252], 1);
 
   // Subtitle
   drawText('D4 TRK - 9 MATKUL - 9 LAB INTERAKTIF', 140, 360, 3, [203, 213, 225], 1);
@@ -405,25 +405,26 @@ function buildRootHubHtml({ csp, siteOrigin, version, stats }) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>TRK 26 Polines — Portal Belajar TI</title>
+  <title>TRK26 — Portal Belajar Polines</title>
   <meta name="description" content="Portal belajar mandiri D4 Teknologi Rekayasa Komputer (TRK) 2026 Polines: ${stats.courses} matkul, ${stats.studyMods} modul, ${stats.quizCount} soal ujian, ${stats.labCount} lab interaktif, dan ${stats.driveCount} berkas Drive." />
   <meta name="theme-color" content="#2563eb" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="${csp}" />
-  <meta property="og:title" content="TRK 26 Polines — Portal Belajar TI" />
-  <meta property="og:description" content="Portal Belajar TI (${stats.courses} matkul, ${stats.studyMods} modul, ${stats.quizCount} soal PG, ${stats.labCount} lab praktik) untuk D4 TRK 2026 Polines." />
+  <meta property="og:title" content="TRK26 — Portal Belajar Polines" />
+  <meta property="og:description" content="TRK26 (${stats.courses} matkul, ${stats.studyMods} modul, ${stats.quizCount} soal PG, ${stats.labCount} lab praktik) untuk D4 TRK 2026 Polines." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="id_ID" />
   <meta property="og:url" content="${cleanOrigin}/" />
   <meta property="og:image" content="${ogImg}" />
-  <meta property="og:image:alt" content="TRK 26 — Portal Belajar TI D4 TRK Polines" />
+  <meta property="og:image:alt" content="TRK26 — Portal Belajar D4 TRK Polines" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="TRK 26 Polines — Portal Belajar TI" />
+  <meta name="twitter:title" content="TRK26 — Portal Belajar Polines" />
   <meta name="twitter:description" content="Materi kuliah, latihan ujian, lab interaktif, dan arsip Drive Semester 1 D4 TRK 2026 Polines." />
   <meta name="twitter:image" content="${ogImg}" />
   <link rel="canonical" href="${cleanOrigin}/" />
   <link rel="icon" type="image/svg+xml" href="belajar/assets/icon.svg" />
   <link rel="apple-touch-icon" href="belajar/assets/icon-192.png" />
+  <script src="./belajar/assets/theme-init.js"></script>
   <style>
     :root {
       color-scheme: light dark;
@@ -441,8 +442,8 @@ function buildRootHubHtml({ csp, siteOrigin, version, stats }) {
       --hero-bg: #0f172a;
       --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
+    @media all {
+      :root[data-scheme="dark"] {
         --bg: #0b1220;
         --card: #111b2e;
         --card-muted: #162238;
@@ -639,6 +640,7 @@ function buildRootHubHtml({ csp, siteOrigin, version, stats }) {
       padding: 12px 14px;
     }
     .stat strong { display: block; font-size: 1.15rem; color: var(--primary); }
+    :root[data-scheme="dark"] .stat strong { color:#60a5fa; }
     .stat span { font-size: 0.82rem; color: var(--muted); }
     .plan-strip {
       display: flex;
@@ -672,6 +674,10 @@ function buildRootHubHtml({ csp, siteOrigin, version, stats }) {
       .hero { padding: 24px 20px; }
       .featured { padding: 18px; }
     }
+    :root[data-theme="paper"] { --bg:#faf6ed; --card:#fffaf0; --primary:#92400e; }
+    :root[data-theme="mint"] { --bg:#ecfdf5; --primary:#0f766e; }
+    :root[data-theme="nord"] { --bg:#2e3440; --card:#3b4252; }
+    :root[data-theme="obsidian"] { --bg:#11111c; --card:#191927; }
   </style>
 </head>
 <body>
@@ -680,7 +686,7 @@ function buildRootHubHtml({ csp, siteOrigin, version, stats }) {
       <div class="brand">
         <div class="brand-icon"><img src="belajar/assets/icon.svg" alt="" width="40" height="40" /></div>
         <div>
-          <p class="brand-title">TRK 26 Polines</p>
+          <p class="brand-title">TRK26 Polines</p>
           <p class="brand-sub">D4 Teknologi Rekayasa Komputer · Angkatan 2026</p>
         </div>
       </div>
@@ -692,10 +698,10 @@ function buildRootHubHtml({ csp, siteOrigin, version, stats }) {
 
     <section class="hero">
       <span class="hero-kicker">Semester 1 · D4 TRK Polines</span>
-      <h1>Portal Belajar TI &amp; Arsip Materi Kuliah</h1>
-      <p>Ringkasan ujian, uraian 5 lapisan, flashcard 3D, simulasi ujian acak, 9 lab praktik interaktif, dan ${stats.driveCount} berkas Google Drive kelas yang bisa langsung dipakai tanpa wajib login.</p>
+      <h1>Belajar dan arsip materi TRK26</h1>
+      <p>Ringkasan ujian, uraian sesuai topik, flashcard 3D, simulasi ujian acak, 9 lab praktik interaktif, dan ${stats.driveCount} berkas Google Drive kelas yang bisa langsung dipakai tanpa wajib login.</p>
       <div class="hero-actions">
-        <a class="btn-primary" href="./belajar/">Buka Portal Belajar TI &rarr;</a>
+        <a class="btn-primary" href="./belajar/">Mulai belajar &rarr;</a>
         <a class="btn-ghost" href="./belajar/#materi">Akses Materi (${stats.driveCount} File)</a>
       </div>
     </section>
@@ -704,7 +710,7 @@ function buildRootHubHtml({ csp, siteOrigin, version, stats }) {
       <div class="featured-head">
         <div>
           <span class="badge">Aktif · v${version}</span>
-          <h2>Isi Portal Belajar TI</h2>
+          <h2>Materi TRK26</h2>
           <p>Dapat dipasang di layar utama HP (PWA) dan tetap bisa dipakai offline untuk membaca modul, flashcard, latihan soal, maupun lab praktik.</p>
         </div>
         <span class="road-path">/belajar/</span>
@@ -724,7 +730,7 @@ function buildRootHubHtml({ csp, siteOrigin, version, stats }) {
     </div>
 
     <footer>
-      <span>TRK 26 &middot; D4 Teknologi Rekayasa Komputer Polines</span>
+      <span>TRK26 &middot; D4 Teknologi Rekayasa Komputer Polines</span>
       <span><a href="./belajar/">Portal Belajar</a> &middot; <a href="./privacy">Kebijakan Privasi</a></span>
     </footer>
   </div>
@@ -736,16 +742,16 @@ function buildRootHubHtml({ csp, siteOrigin, version, stats }) {
 function buildRootPrivacyHtml({ csp, appSubpath }) {
   const raw = fs.readFileSync(path.join(PORTAL_DIR, 'privacy.html'), 'utf8');
   return raw
-    .replace(/<title>.*?<\/title>/, '<title>Kebijakan Privasi — TRK 26 &amp; Portal Belajar TI</title>')
+    .replace(/<title>.*?<\/title>/, '<title>Kebijakan Privasi — TRK26</title>')
     .replace(/<meta http-equiv="Content-Security-Policy" content="[^"]*" \/>/, `<meta http-equiv="Content-Security-Policy" content="${csp}" />`)
     .replace(/(src|href)="assets\//g, `$1="${appSubpath}/assets/`)
     .replace(
-      '<a class="back-link" href="./">&larr; Kembali ke Portal Belajar TI</a>',
-      '<a class="back-link" href="./belajar/">&larr; Buka Portal Belajar TI</a> &nbsp;&middot;&nbsp; <a class="back-link" href="./">Hub TRK 26</a>'
+      '<a class="back-link" href="./">&larr; Kembali ke TRK26</a>',
+      '<a class="back-link" href="./belajar/">&larr; Buka TRK26</a> &nbsp;&middot;&nbsp; <a class="back-link" href="./">Hub TRK26</a>'
     )
     .replace(
-      'Portal Belajar TI &middot; <a href="./">Beranda Portal</a>',
-      'TRK 26 &middot; <a href="./">Hub Angkatan</a> &middot; <a href="./belajar/">Portal Belajar TI</a>'
+      'TRK26 &middot; <a href="./">Beranda Portal</a>',
+      'TRK26 &middot; <a href="./">Hub Angkatan</a> &middot; <a href="./belajar/">TRK26</a>'
     )
     .replaceAll('href="./belajar/', `href="./${appSubpath}/`);
 }
@@ -754,7 +760,7 @@ function buildBundleHtml(dataScriptTags, { csp, publicUrl = '' } = {}) {
   const effectiveCsp = csp || buildCsp();
   const cleanPublicUrl = String(publicUrl || '').trim().replace(/\/+$/, '');
   const ogExtra = cleanPublicUrl
-    ? `\n  <meta property="og:url" content="${cleanPublicUrl}/" />\n  <meta property="og:image" content="${cleanPublicUrl}/assets/og-preview.png" />\n  <meta property="og:image:alt" content="Portal Belajar TI D4 TRK Polines" />\n  <meta name="twitter:card" content="summary_large_image" />\n  <meta name="twitter:image" content="${cleanPublicUrl}/assets/og-preview.png" />`
+    ? `\n  <meta property="og:url" content="${cleanPublicUrl}/" />\n  <meta property="og:image" content="${cleanPublicUrl}/assets/og-preview.png" />\n  <meta property="og:image:alt" content="TRK26 D4 TRK Polines" />\n  <meta name="twitter:card" content="summary_large_image" />\n  <meta name="twitter:image" content="${cleanPublicUrl}/assets/og-preview.png" />`
     : `\n  <meta name="twitter:card" content="summary" />`;
   return `<!DOCTYPE html>
 <html lang="id" data-theme="light" data-scheme="light">
@@ -764,17 +770,17 @@ function buildBundleHtml(dataScriptTags, { csp, publicUrl = '' } = {}) {
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Portal Belajar TI — D4 TRK Polines</title>
-  <meta name="description" content="Portal belajar interaktif offline-first untuk 9 mata kuliah dan 9 lab praktik Prodi D4 TRK (TI) Polines." />
+  <title>TRK26 — D4 TRK Polines</title>
+  <meta name="description" content="Portal belajar interaktif offline-first untuk 9 mata kuliah dan 9 lab praktik Prodi D4 TRK Polines." />
   <meta name="theme-color" content="#2563eb" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="${effectiveCsp}" />
-  <meta property="og:title" content="Portal Belajar TI — D4 TRK Polines" />
+  <meta property="og:title" content="TRK26 — D4 TRK Polines" />
   <meta property="og:description" content="9 mata kuliah, 9 lab interaktif, flashcard 3D, simulasi ujian, dan materi ringkas/detail offline-first." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="id_ID" />${ogExtra}
-  <meta name="twitter:title" content="Portal Belajar TI — D4 TRK Polines" />
-  <meta name="twitter:description" content="Portal belajar interaktif offline-first untuk 9 mata kuliah dan 9 lab Prodi D4 TRK (TI) Polines." />
+  <meta name="twitter:title" content="TRK26 — D4 TRK Polines" />
+  <meta name="twitter:description" content="Portal belajar interaktif offline-first untuk 9 mata kuliah dan 9 lab Prodi D4 TRK Polines." />
   ${cleanPublicUrl ? `<link rel="canonical" href="${cleanPublicUrl}/" />\n  ` : ''}<link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
@@ -785,7 +791,7 @@ function buildBundleHtml(dataScriptTags, { csp, publicUrl = '' } = {}) {
   <div id="readingProgressBar" class="reading-progress-bar" aria-hidden="true">
     <div id="readingProgressFill" class="reading-progress-fill"></div>
   </div>
-  <div id="appRoot"><p role="status">Memuat Portal Belajar TI… Jika halaman belum terbuka, sambungkan internet dan muat ulang. Data lokal tidak perlu dihapus.</p></div>
+  <div id="appRoot"><p role="status">Memuat TRK26… Jika halaman belum terbuka, sambungkan internet dan muat ulang. Data lokal tidak perlu dihapus.</p></div>
   <div id="portalOverlayRoot"></div>
 
   <script src="assets/core.bundle.js"></script>

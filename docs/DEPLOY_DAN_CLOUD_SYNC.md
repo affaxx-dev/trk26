@@ -1,6 +1,6 @@
-# Panduan Deploy & Aktivasi Cloud Sync (Portal Belajar TI `v3.0.0`)
+# Panduan Deploy & Aktivasi Cloud Sync (TRK26 `v3.0.0`)
 
-Portal Belajar TI dirancang **Offline-First & Zero-CDN**: tetap berjalan penuh tanpa server database maupun login (**Guest Mode**), dan siap dinaikkan ke mode **Cloud Sync (Google Sign-In + Supabase PostgreSQL)** kapan saja.
+TRK26 dirancang **Offline-First & Zero-CDN**: tetap berjalan penuh tanpa server database maupun login (**Guest Mode**), dan siap dinaikkan ke mode **Cloud Sync (Google Sign-In + Supabase PostgreSQL)** kapan saja.
 
 ## 1. Pilihan Deploy Statis
 

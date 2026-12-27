@@ -1,6 +1,6 @@
-# Panduan Kontribusi — TRK 26
+# Panduan Kontribusi — TRK26
 
-Terima kasih sudah ikut membantu merapikan materi, memperbaiki soal, atau meningkatkan tampilan **TRK 26**.
+Terima kasih sudah ikut membantu merapikan materi, memperbaiki soal, atau meningkatkan tampilan **TRK26**.
 
 ## Alur Singkat
 

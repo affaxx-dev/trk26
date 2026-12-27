@@ -779,3 +779,22 @@ test('v3.3.5: source drawer preview button, Drive preview stage, fullscreen togg
   assert.doesNotMatch(buildScript,/Tenova Satria Panjalu/);
   assert.doesNotMatch(buildScript,/Indah Rahayu Novitaliani/);
 });
+
+test('TRK26: practice survives routes and reopening, resets and invalidates changed content',()=>{
+  const device=store(), a=page(backend(),device);
+  const path='#course/sbd/s09';
+  a.navigate(path);
+  a.actions.answerModQuiz(0,'C','C');
+  assert.match(a.navigate('#course/sbd/s10'),/Belum dijawab/);
+  assert.match(a.navigate(path),/Skor sementara: 1 \/ 1 benar/);
+  const b=page(backend(),device);
+  assert.match(b.navigate(path),/Skor sementara: 1 \/ 1 benar/);
+  b.w.PORTAL_DATA.modules.sbd.find(m=>m.id==='s09').quiz[0].q+=' revised';
+  assert.match(b.navigate(path),/Belum dijawab/);
+  b.actions.resetModQuiz();
+  assert.match(page(backend(),device).navigate(path),/Belum dijawab/);
+});
+test('TRK26: invalid practice input is discarded',()=>{
+  const a=page();
+  assert.equal(Object.keys(a.st.sanitizeState({modulePractice:{'sbd:s09':{version:'bad',answers:'INVALID'}}}).modulePractice).length,0);
+});

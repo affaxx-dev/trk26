@@ -12,7 +12,7 @@
     var session = JSON.parse(localStorage.getItem('portal_ti1a_cloud_session_v1') || 'null');
     var suffix = session?.access_token && session.user?.id ? ':user:' + session.user.id : ':guest';
     var raw = JSON.parse(localStorage.getItem('portal_ti1a_state_v1' + suffix) || '{}');
-    var theme = (raw && Object.prototype.hasOwnProperty.call(THEME_META, raw.theme)) ? raw.theme : 'light';
+    var theme = (raw && Object.prototype.hasOwnProperty.call(THEME_META, raw.theme)) ? raw.theme : (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     var meta = THEME_META[theme];
     var el = document.documentElement;
     el.setAttribute('data-theme', theme);

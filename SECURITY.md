@@ -1,4 +1,4 @@
-# Kebijakan Keamanan — TRK 26
+# Kebijakan Keamanan — TRK26
 
 Keamanan dan privasi mahasiswa menjadi prioritas utama portal ini.
 

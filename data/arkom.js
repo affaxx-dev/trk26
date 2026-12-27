@@ -6,7 +6,7 @@ window.PORTAL_DATA.modules.arkom = [
     lec: "Bab 1–7 + Bilangan",
     title: "Peta Konsep Arsitektur & Organisasi Komputer",
     color: "linear-gradient(135deg, #0c4a6e 0%, #0284c7 100%)",
-    summary: "Panduan lengkap Arsitektur Komputer D4 TRK TI Polines sesuai Kisi & Soal UTS 2026: Bab 1–7, Eksekusi Instruksi CPU, Sistem Bilangan Bulat & Pecahan, Rangkaian Digital Elektronik, hingga Perakitan & Troubleshooting PC.",
+    summary: "Panduan lengkap Arsitektur Komputer D4 TRK Polines sesuai Kisi & Soal UTS 2026: Bab 1–7, Eksekusi Instruksi CPU, Sistem Bilangan Bulat & Pecahan, Rangkaian Digital Elektronik, hingga Perakitan & Troubleshooting PC.",
     keywords: "arsitektur komputer organisasi tanenbaum stallings multi level ias cpu register bus motherboard memori cache io bios post biner oktal heksa pecahan gerbang logika perakitan",
     sections: [
       {

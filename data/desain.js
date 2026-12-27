@@ -6,7 +6,7 @@ window.PORTAL_DATA.modules.desain = [
     lec: "Materi 1–10 + Brief",
     title: "Peta Konsep Desain Grafis & Multimedia",
     color: "linear-gradient(135deg, #9f1239 0%, #e11d48 100%)",
-    summary: "Panduan lengkap Desain Grafis & Multimedia D4 TRK TI Polines: dasar vektor & CorelDRAW, Kerangka Kerja Desain (Double Diamond & Design Thinking), Tipografi/Poster/Infografis, Client & Project Brief (UMKM Tahu Boss), Perancangan Logo & GSM, hingga Analisis Kemasan Ritel.",
+    summary: "Panduan lengkap Desain Grafis & Multimedia D4 TRK Polines: dasar vektor & CorelDRAW, Kerangka Kerja Desain (Double Diamond & Design Thinking), Tipografi/Poster/Infografis, Client & Project Brief (UMKM Tahu Boss), Perancangan Logo & GSM, hingga Analisis Kemasan Ritel.",
     keywords: "desain grafis coreldraw vektor rgb cmyk double diamond design thinking segmentasi moodboard tipografi poster client brief project brief logo gsm kemasan von restorff",
     sections: [
       {

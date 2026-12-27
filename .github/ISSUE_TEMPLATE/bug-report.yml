@@ -33,4 +33,4 @@ body:
     attributes:
       label: Catatan Tambahan / Screenshot
       description: Jangan lampirkan token, URL login, atau data pribadi.
-      placeholder: Versi portal yang terlihat (mis. v3.3.10) dan tangkapan layar bila ada.
+      placeholder: Versi portal yang terlihat (mis. v3.3.11) dan tangkapan layar bila ada.

@@ -6,7 +6,7 @@ window.PORTAL_DATA.modules.so = [
     lec: "Praktikum 1–12",
     title: "Peta Konsep Sistem Operasi (Linux, Shell, Web Server & File Sharing)",
     color: "linear-gradient(135deg, #0f172a 0%, #334155 100%)",
-    summary: "Panduan lengkap Sistem Operasi D4 TRK TI Polines: mulai konsep OS & DOS/CMD, instalasi Lubuntu di VirtualBox, SSH, struktur direktori & permission chmod, I/O redirection, manajemen proses, Bash Shell I–II, hingga Web Server Apache2 dan File Sharing FTP/NFS.",
+    summary: "Panduan lengkap Sistem Operasi D4 TRK Polines: mulai konsep OS & DOS/CMD, instalasi Lubuntu di VirtualBox, SSH, struktur direktori & permission chmod, I/O redirection, manajemen proses, Bash Shell I–II, hingga Web Server Apache2 dan File Sharing FTP/NFS.",
     keywords: "sistem operasi linux ubuntu lubuntu cmd dos ssh chmod chown umask redirection pipe grep sort ps kill bash shell apache nginx ftp nfs",
     sections: [
       {

@@ -6,7 +6,7 @@ window.PORTAL_DATA.modules.bindo = [
     lec: "9 Bab (Pengantar–Des 2026)",
     title: "Peta Konsep Bahasa Indonesia (Fungsi, Ejaan, Kalimat Efektif, Karya Ilmiah & Presentasi)",
     color: "linear-gradient(135deg, #065f46 0%, #16a34a 100%)",
-    summary: "Seluruh 9 bab lengkap catatan perkuliahan Bahasa Indonesia D4 TRK TI Polines (Sumber 1 Ela: 20 foto & Sumber 2 Alya: 29 halaman unik HD, periode pengantar s.d. 7 Des 2026), diperkaya tugas Analisis Ejaan TikTok (EYD) serta komparasi Abstrak/Ringkasan dan Kata Pengantar/Prakata sesuai KBBI.",
+    summary: "Seluruh 9 bab lengkap catatan perkuliahan Bahasa Indonesia D4 TRK Polines (Sumber 1 Ela: 20 foto & Sumber 2 Alya: 29 halaman unik HD, periode pengantar s.d. 7 Des 2026), diperkaya tugas Analisis Ejaan TikTok (EYD) serta komparasi Abstrak/Ringkasan dan Kata Pengantar/Prakata sesuai KBBI.",
     keywords: "bahasa indonesia fungsi kedudukan bahasa nasional negara sumpah pemuda uud 1945 ragam formal nonformal lisan tulis whatsapp baku eyd v ebi diftong ei diakritik apostrof elipsis diksi kalimat efektif kontaminasi koherensi renggang rapat transitif intransitif penekanan variasi optocoupler paralelisme penalaran genre narasi rekon deskripsi perung laporan prosedur eksposisi diskusi makalah kerangka karangan abstrak ringkasan prakata kata pengantar proposal mendeley zotero presentasi audiens moderator",
     sections: [
       {
@@ -685,7 +685,7 @@ window.PORTAL_DATA.modules.bindo = [
     ],
     essays: [
       {
-        case: "Susun 1 kalimat Rumusan Masalah dan 1 kalimat Tujuan yang sejalan untuk proyek Portal Belajar TI!",
+        case: "Susun 1 kalimat Rumusan Masalah dan 1 kalimat Tujuan yang sejalan untuk proyek TRK26!",
         points: [
           "Rumusan Masalah: \"Bagaimana merancang portal belajar web offline-first yang mengintegrasikan materi, kuis, dan simulasi interaktif untuk mahasiswa D4 TRK TI?\"",
           "Tujuan: \"Merancang, membangun, dan menguji portal belajar web offline-first berbasis modul dan laboratorium interaktif untuk mendukung persiapan ujian mahasiswa D4 TRK TI.\""

@@ -12,11 +12,11 @@
   let offlineStatus = 'Mode tamu tanpa wajib akun';
 
   const PORTAL_META = Object.assign({
-    title: 'Portal Belajar TI',
-    kelas: 'Prodi D4 TRK (TI) • Polines',
+    title: 'TRK26',
+    kelas: 'Prodi D4 TRK • Polines',
     semester: 'Semester 1 (Ganjil 2026/2027)',
-    version: '3.3.10',
-    creator: { name: 'Akhmad Muwaffaq', role: 'D4 TRK TI Polines', githubUrl: '', linkedinUrl: '' }
+    version: '3.3.11',
+    creator: { name: 'Akhmad Muwaffaq', role: 'D4 TRK Polines', githubUrl: '', linkedinUrl: '' }
   }, DATA.portal);
 
   const THEMES = [
@@ -919,7 +919,7 @@
     overlay.insertAdjacentHTML('beforeend', `
       <dialog id="releaseDialog" class="release-dialog" aria-labelledby="releaseTitle" aria-modal="true">
         <header>
-          <div><h2 id="releaseTitle" tabindex="-1" autofocus>Yang baru di Portal Belajar TI</h2>
+          <div><h2 id="releaseTitle" tabindex="-1" autofocus>Yang baru di TRK26</h2>
           <div class="release-meta"><span>${versionText}</span><time datetime="${esc(current.date)}">${releaseDate(current)}</time></div></div>
           <button type="button" class="release-x" data-action="close-release" aria-label="Tutup catatan rilis">×</button>
         </header>
@@ -964,7 +964,7 @@
     history.hidden = !show;
     document.getElementById('releaseLatest').hidden = show;
     const heading = document.getElementById('releaseTitle');
-    heading.textContent = show ? 'Riwayat perubahan lengkap' : 'Yang baru di Portal Belajar TI';
+    heading.textContent = show ? 'Riwayat perubahan lengkap' : 'Yang baru di TRK26';
     button.textContent = show ? '← Kembali ke ringkasan' : 'Riwayat perubahan lengkap';
     button.setAttribute('aria-expanded', String(show));
     heading.focus({preventScroll:true});
@@ -995,7 +995,7 @@
   function renderFooter() {
     return `
       <footer class="portal-footer">
-        <div class="portal-footer-brand"><a href="/" aria-label="Kembali ke Hub TRK 26"><strong>Portal Belajar TI \u00b7 D4 TRK Polines</strong></a></div>
+        <div class="portal-footer-brand"><a href="/" aria-label="Kembali ke Hub TRK26"><strong>TRK26 \u00b7 D4 TRK Polines</strong></a></div>
         <nav class="portal-footer-links" aria-label="Tautan portal">
           <a class="footer-link-btn" href="/">Beranda</a>
           <button type="button" class="footer-link-btn" data-action="go" data-hash="#materi">Akses Materi</button>
@@ -1591,7 +1591,7 @@
               <h2 id="aboutTitle">Tentang Portal</h2>
               <button type="button" class="btn sm" data-action="close-about-modal">Tutup ✕</button>
             </header>
-            <p>Portal belajar mandiri untuk 9 mata kuliah Semester 1 Prodi D4 TRK (TI) Polines: ringkasan ujian, uraian 5 lapisan, flashcard 3D, simulasi ujian, dan 9 lab praktik interaktif.</p>
+            <p>Portal belajar mandiri untuk 9 mata kuliah Semester 1 Prodi D4 TRK Polines: ringkasan ujian, uraian sesuai topik, flashcard 3D, simulasi ujian, dan 9 lab praktik interaktif.</p>
             <div class="about-release">
               <strong>Versi aktif · v${esc(PORTAL_META.version)}</strong>
               ${DATA.releases?.[0] ? `<span>${esc(DATA.releases[0].title)} · ${releaseDate(DATA.releases[0])}</span>` : ''}
@@ -1905,7 +1905,10 @@
       });
     },
     flipCard(el) {
-      el.classList.toggle('flipped');
+      const back = el.classList.toggle('flipped');
+      el.querySelector('.fc-face-front').inert = back;
+      el.querySelector('.fc-face-back').inert = !back;
+      el.querySelector('.flip-key').setAttribute('aria-pressed', String(back));
     },
     rateFlashcard(courseId, modId, cardIdx, rating, btnEl) {
       if (!['again', 'unsure', 'known'].includes(rating)) return;
@@ -1962,6 +1965,7 @@
     answerModQuiz(qIdx, choice, correct) {
       if (modQuizState[qIdx]) return;
       modQuizState[qIdx] = { choice, correct };
+      persistPractice();
       const item = document.querySelector(`[data-mod-q="${qIdx}"]`);
       if (!item) return;
       item.querySelectorAll('.opt-btn').forEach(b => {
@@ -1984,6 +1988,7 @@
     },
     resetModQuiz() {
       modQuizState = {};
+      persistPractice();
       render();
     },
     toggleEssay(btn) {
@@ -2390,7 +2395,7 @@
             </div>
             <ul class="welcome-benefits">
               <li><span>✓</span><span id="offlineStatus" role="status">${offlineStatus}</span></li>
-              <li><span>✓</span><span>Mode Ringkas &amp; Detail 5 lapisan</span></li>
+              <li><span>✓</span><span>Mode Ringkas &amp; Detail sesuai topik</span></li>
               <li><span>✓</span><span>Cloud Sync opsional lintas HP &amp; laptop</span></li>
             </ul>
           </div>
@@ -2442,7 +2447,7 @@
             <div>
               <span class="hero-badge">${esc(PORTAL_META.semester)}</span>
               <h2>Satu Hub untuk Semua Mata Kuliah</h2>
-              <p>Pilih mode <strong>Ringkas</strong> untuk review cepat sebelum ujian, atau aktifkan <strong>Detail</strong> untuk uraian mendalam 5 lapisan, contoh bertahap, sitasi sumber klik-buka, flashcard 3D, dan lab interaktif.</p>
+              <p>Pilih mode <strong>Ringkas</strong> untuk review cepat sebelum ujian, atau aktifkan <strong>Detail</strong> untuk penjelasan dan contoh sesuai topik, contoh bertahap, sitasi sumber klik-buka, flashcard 3D, dan lab interaktif.</p>
             </div>
             <div class="hub-stats">
               <div class="stat-box">
@@ -2476,11 +2481,11 @@
 
         <div id="globalSearchBox"></div>
 
-        ${renderLeaderboardCard()}
         <section class="course-grid">
           ${filteredCourses.map(c => renderCourseCard(c)).join('')}
         </section>
-
+        ${renderLeaderboardCard()}
+        <p role="status" id="offlineStatus">${esc(offlineStatus)}</p>
         ${renderFooter()}
       </div>
     `;
@@ -2639,7 +2644,7 @@
               <div style="font-size:12px;opacity:.92;">${esc(c.sourceInfo)}</div>
             </div>
           </div>
-          <span class="badge ${isReady ? 'ready' : 'soon'}" style="background:rgba(255,255,255,0.22);color:#fff;">
+          <span class="badge ${isReady ? 'ready' : 'soon'}" >
             ${isReady ? '<span class="badge-live-dot" aria-hidden="true"></span>Aktif' : '○ Antrean'}
           </span>
         </div>
@@ -2689,7 +2694,7 @@
     DATA.courses.filter(c => c.status === 'ready').forEach(c => {
       getModules(c.id).forEach(m => {
         const hay = `${c.name} ${c.code} ${m.code} ${m.lec} ${m.title} ${m.summary} ${m.keywords || ''} ${(m.sections || []).map(s => s.heading + ' ' + (s.detail || '') + ' ' + (s.analogy || '')).join(' ')}`.toLowerCase();
-        if (hay.includes(q)) hits.push({ course: c, mod: m });
+        if (hay.includes(q)) hits.push({ course: c, mod: m, rank: m.title.toLowerCase().includes(q) ? 0 : m.isOverview ? 2 : 1 });
       });
     });
 
@@ -2701,15 +2706,15 @@
     box.innerHTML = `
       <div class="search-results">
         <div style="font-size:13.5px;font-weight:700;">Ditemukan ${hits.length} modul untuk "${esc(q)}"</div>
-        ${hits.slice(0, 8).map(h => `
-          <div class="search-hit" data-action="go" data-hash="#course/${esc(h.course.id)}/${esc(h.mod.id)}">
+        ${hits.sort((a,b) => a.rank - b.rank).map(h => `
+          <a class="search-hit" href="#course/${esc(h.course.id)}/${esc(h.mod.id)}">
             <div>
               <div style="font-size:11.5px;font-weight:700;color:var(--primary);">${esc(h.course.icon)} ${esc(h.course.name)} • ${esc(h.mod.code)}</div>
               <div style="font-weight:700;font-size:14px;">${esc(h.mod.title)}</div>
               <div style="font-size:12.5px;color:var(--muted);">${esc(h.mod.summary.slice(0, 110))}...</div>
             </div>
             <span class="btn sm soft">Buka →</span>
-          </div>
+          </a>
         `).join('')}
       </div>
     `;
@@ -3207,6 +3212,7 @@
             ${visible.map(({ fc, idx, status }) => `
               <div class="fc-scene">
                 <div class="fc-card-3d" data-action="flip-card">
+                  <button type="button" class="flip-key" aria-label="Balik kartu: ${esc(fc.front)}" aria-pressed="false"></button>
                   <div class="fc-face fc-face-front ${status ? 'fc-rated-' + esc(status) : ''}">
                     <div class="fc-top-row">
                       <span style="font-size:11px;font-weight:700;color:var(--muted);">Kartu #${idx + 1}</span>
@@ -3215,7 +3221,7 @@
                     <div class="fc-front">${esc(fc.front)}</div>
                     <div class="fc-hint">👆 Klik untuk balik & uji ingatan</div>
                   </div>
-                  <div class="fc-face fc-face-back">
+                  <div class="fc-face fc-face-back" inert>
                     <div class="fc-back">${esc(fc.back)}</div>
                     <div class="fc-rate-row">
                       <button type="button" class="fc-rate-btn again ${status === 'again' ? 'active' : ''}" data-action="rate-flashcard" data-course-id="${esc(courseId)}" data-mod-id="${esc(modId)}" data-fc-idx="${idx}" data-rating="again">🔴 Belum</button>
@@ -3232,7 +3238,32 @@
     `;
   }
 
+  // Invalidate practice if a question, option order or answer changes.
+  function practiceVersion(quiz) {
+    let stamp = 2166136261;
+    for (const c of JSON.stringify(quiz)) stamp = Math.imul(stamp ^ c.charCodeAt(0), 16777619);
+    return (stamp >>> 0).toString(16);
+  }
+
+  function persistPractice() {
+    const quiz = getModules(route.courseId).find(m => m.id === route.modId)?.quiz;
+    if (!quiz) return;
+    const key = route.courseId + ':' + route.modId;
+    if (!Object.keys(modQuizState).length) delete state.modulePractice[key];
+    else state.modulePractice[key] = {
+      version: practiceVersion(quiz),
+      answers: quiz.map((_,i) => modQuizState[i]?.choice || '-').join('')
+    };
+    saveState();
+  }
+
   function renderModuleQuiz(quiz, num) {
+    modQuizState = {};
+    const draft = state.modulePractice?.[route.courseId + ':' + route.modId];
+    if (draft?.version === practiceVersion(quiz)) quiz.forEach((q,i) => {
+      const choice = draft.answers[i];
+      if (q.opts.some(o => o.trim()[0] === choice)) modQuizState[i] = { choice, correct:q.ans };
+    });
     const answeredVals = Object.values(modQuizState);
     const correctCnt = answeredVals.filter(v => v.choice === v.correct).length;
     const scoreText = answeredVals.length
@@ -4565,6 +4596,14 @@
       if (retryNeeded) registerPortalSw();
     });
     registerPortalSw();
+    // One bounded recovery after an interrupted first install, even if no online event fires.
+    if (typeof window.setTimeout === 'function') window.setTimeout(async () => {
+      if (sw.controller || navigator.onLine === false) return;
+      try {
+        const reg = await sw.getRegistration();
+        if (!reg || (!reg.installing && !reg.active && !reg.waiting)) await registerPortalSw();
+      } catch { failedInstall(); }
+    }, 5500);
   }
 })();
 

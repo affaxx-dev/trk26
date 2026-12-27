@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/og-preview.png" alt="TRK 26 — Portal Belajar TI Polines" width="760" />
+<img src="assets/og-preview.png" alt="TRK26 — Portal Belajar Polines" width="760" />
 
-# TRK 26 — Portal Belajar
+# TRK26 — Portal Belajar
 
 **Portal belajar interaktif *offline-first* untuk mahasiswa D4 Teknologi Rekayasa Komputer (TRK), Politeknik Negeri Semarang.**
 
@@ -10,7 +10,7 @@ Dibangun tanpa *framework* maupun *bundler* berat: cukup HTML, CSS, JavaScript m
 
 <p>
   <a href="https://github.com/affaxx-dev/trk26/actions/workflows/ci.yml"><img src="https://github.com/affaxx-dev/trk26/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
-  <img src="https://img.shields.io/badge/versi-3.3.10-2563eb?style=flat" alt="Versi 3.3.10" />
+  <img src="https://img.shields.io/badge/versi-3.3.11-2563eb?style=flat" alt="Versi 3.3.11" />
   <img src="https://img.shields.io/badge/matkul-9_aktif-0d9488?style=flat" alt="9 Mata Kuliah" />
   <img src="https://img.shields.io/badge/stack-Vanilla_JS_%2B_PWA-1e293b?style=flat" alt="Vanilla JS + PWA" />
   <img src="https://img.shields.io/badge/lisensi-MIT-16a34a?style=flat" alt="Lisensi MIT" />
@@ -31,7 +31,7 @@ Dibangun tanpa *framework* maupun *bundler* berat: cukup HTML, CSS, JavaScript m
 
 ## Tentang
 
-**TRK 26** dibuat agar mahasiswa bisa membaca ringkasan kuliah, latihan soal ujian, membalik *flashcard*, dan mencoba simulasi lab langsung dari HP atau laptop, termasuk saat jaringan kampus putus. Seluruh data belajar tersimpan lokal di browser terlebih dahulu (*offline-first*), sementara login Google dan sinkronisasi lintas perangkat bersifat opsional.
+**TRK26** dibuat agar mahasiswa bisa membaca ringkasan kuliah, latihan soal ujian, membalik *flashcard*, dan mencoba simulasi lab langsung dari HP atau laptop, termasuk saat jaringan kampus putus. Seluruh data belajar tersimpan lokal di browser terlebih dahulu (*offline-first*), sementara login Google dan sinkronisasi lintas perangkat bersifat opsional.
 
 ---
 
@@ -40,7 +40,7 @@ Dibangun tanpa *framework* maupun *bundler* berat: cukup HTML, CSS, JavaScript m
 - **Materi Terstruktur & Mode Baca Nyaman:** ringkasan cepat dan detail 5 lapisan, tabel, potongan kode, serta penanda *Selesai* dan *Perlu Diulang* per modul.
 - **Navigasi Mulus Tanpa Kedip (`v3.3.10`):** berpindah modul, mengganti mode baca, melipat menu kiri, dan memfilter Hub memperbarui bagian DOM yang berubah saja sehingga posisi *scroll* dan pencarian modul tetap utuh.
 - **Flashcard 3D & Simulasi Ujian (UAS):** *active recall* per mata kuliah dan simulasi ujian acak dengan pemulihan draf otomatis saat halaman dimuat ulang pada browser yang sama.
-- **9 Lab Praktik Interaktif (*Lazy-Loaded*):** satu lab per mata kuliah (termasuk *ERD Lab*, *sandbox* Linux, *cipher & graf*, rangkaian digital, *tracer* Python, hingga klinik ejaan Bahasa Indonesia).
+- **9 Lab Praktik Interaktif:** satu lab per mata kuliah (termasuk *ERD Lab*, *sandbox* Linux, *cipher & graf*, rangkaian digital, *tracer* Python, hingga klinik ejaan Bahasa Indonesia).
 - **Offline-First PWA:** `manifest.json` dan `sw.js` menyimpan shell aplikasi serta materi ke *cache* per versi build agar bisa diinstal di layar utama dan dipakai tanpa internet.
 - **Cloud Sync Opsional & Aman:** sinkronisasi catatan, progres, dan papan semangat kelas (*opt-in*) memakai Supabase Auth (PKCE S256), RLS di server, pemisahan *publishable key*, dan header CSP ketat di `_headers`.
 
@@ -48,20 +48,20 @@ Dibangun tanpa *framework* maupun *bundler* berat: cukup HTML, CSS, JavaScript m
 
 ## Cakupan Mata Kuliah
 
-Seluruh 9 mata kuliah Semester 1 (Ganjil 2026/2027) aktif dengan total **98 modul**, **343 soal kuis**, **323 flashcard**, dan **9 lab interaktif** (dihitung langsung dari `data/*.js`):
+Seluruh 9 mata kuliah Semester 1 (Ganjil 2026/2027) aktif dengan total **80 modul belajar**, **9 peta konsep**, **343 soal kuis**, **323 flashcard**, dan **9 lab interaktif** (dihitung langsung dari `data/*.js`):
 
 | Kode | Mata Kuliah | Modul | Soal Kuis | Flashcard | Fokus & Lab Interaktif |
 | --- | --- | ---: | ---: | ---: | --- |
-| `PTI` | Pengantar Teknologi Informasi | 12 | 41 | 31 | CBIS, E-Commerce, ERP, DSS, SDLC, Cloud & XR (`lab-pti.js`) |
-| `K3 & Etika` | Kode Etik Profesi & K3 | 6 | 20 | 16 | OHSAS 18001, SOAC, HIRADC 5×5, Regulasi K3 RI (`lab-k3.js`) |
-| `SBD` | Sistem Basis Data | 16 | 74 | 56 | ERD, Normalisasi, SQL JOIN/DML/DDL/Views (`erd-lab.js`) |
-| `Algopro` | Algoritma & Pemrograman | 11 | 36 | 36 | Flowchart, Python, modularitas, StegoVault (`lab-algopro.js`) |
-| `SO` | Sistem Operasi | 12 | 40 | 40 | Linux, `chmod`, SSH, pipeline, Bash (`lab-so.js`) |
-| `Arkom` | Arsitektur Komputer | 12 | 40 | 40 | CPU, cache, I/O, biner & rangkaian digital (`lab-arkom.js`) |
-| `Matdis` | Matematika Diskrit | 10 | 32 | 32 | Logika, himpunan, cipher klasik, graf & tree (`lab-matdis.js`) |
-| `DGM` | Desain Grafis & Multimedia | 8 | 24 | 24 | Vektor, *Design Thinking*, tipografi, kemasan (`lab-dgm.js`) |
-| `B. Indo` | Bahasa Indonesia | 11 | 36 | 48 | Ragam baku, EYD V, kalimat efektif, karya ilmiah (`lab-bindo.js`) |
-| **Total** | **9 Mata Kuliah** | **98** | **343** | **323** | **9 / 9 lab aktif** |
+| `PTI` | Pengantar Teknologi Informasi | 10 | 41 | 31 | CBIS, E-Commerce, ERP, DSS, SDLC, Cloud & XR (`lab-pti.js`) |
+| `K3 & Etika` | Kode Etik Profesi & K3 | 4 | 20 | 16 | OHSAS 18001, SOAC, HIRADC 5×5, Regulasi K3 RI (`lab-k3.js`) |
+| `SBD` | Sistem Basis Data | 14 | 74 | 56 | ERD, Normalisasi, SQL JOIN/DML/DDL/Views (`erd-lab.js`) |
+| `Algopro` | Algoritma & Pemrograman | 9 | 36 | 36 | Flowchart, Python, modularitas, StegoVault (`lab-algopro.js`) |
+| `SO` | Sistem Operasi | 10 | 40 | 40 | Linux, `chmod`, SSH, pipeline, Bash (`lab-so.js`) |
+| `Arkom` | Arsitektur Komputer | 10 | 40 | 40 | CPU, cache, I/O, biner & rangkaian digital (`lab-arkom.js`) |
+| `Matdis` | Matematika Diskrit | 8 | 32 | 32 | Logika, himpunan, cipher klasik, graf & tree (`lab-matdis.js`) |
+| `DGM` | Desain Grafis & Multimedia | 6 | 24 | 24 | Vektor, *Design Thinking*, tipografi, kemasan (`lab-dgm.js`) |
+| `B. Indo` | Bahasa Indonesia | 9 | 36 | 48 | Ragam baku, EYD V, kalimat efektif, karya ilmiah (`lab-bindo.js`) |
+| **Total** | **9 Mata Kuliah** | **80** | **343** | **323** | **9 / 9 lab aktif** |
 
 ---
 
@@ -134,7 +134,8 @@ node --check assets/app.js
 
 ## Status & Rilis Terakhir
 
-- **`v3.3.10` (cabang `main`, lokal/repo):** pembaruan DOM parsial untuk menghilangkan kedipan dan lompatan *scroll* saat berpindah modul, mengganti mode baca, atau memfilter Hub.
+- **v3.3.11** · TRK26, pencarian lengkap dan draf kuis modul.
+- **v3.3.10** pembaruan DOM parsial untuk menghilangkan kedipan dan lompatan *scroll* saat berpindah modul, mengganti mode baca, atau memfilter Hub.
 - **`v3.3.9`:** Bahasa Indonesia lengkap 9 bab (termasuk `BI 00`) dengan 48 *flashcard*, serta perapihan K3 ke 4 modul inti.
 - **`v3.3.8`:** catatan rilis terintegrasi offline dan penghitungan XP terverifikasi di server Supabase.
 

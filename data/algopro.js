@@ -25,7 +25,7 @@ window.PORTAL_DATA.modules.algopro = [
           ["AP 08", "JS 9 Bag. 2", "Algoritma Searching: Linear Search O(n) vs Binary Search O(log n)"],
           ["AP 09", "Proyek StegoVault", "Pixel RGB, Bit/Byte, Steganografi LSB, Enkripsi SHA-256 + XOR & Lossless PNG"]
         ],
-        detail: "Setiap modul dirancang selaras dengan urutan praktikum Jobsheet 1–9 D4 TRK TI Polines dan dilengkapi kasus nyata dari proyek kuliah."
+        detail: "Setiap modul dirancang selaras dengan urutan praktikum Jobsheet 1–9 D4 TRK Polines dan dilengkapi kasus nyata dari proyek kuliah."
       },
       {
         heading: "4 Kebiasaan Programmer Python yang Baik",

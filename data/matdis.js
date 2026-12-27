@@ -6,7 +6,7 @@ window.PORTAL_DATA.modules.matdis = [
     lec: "M1–M12 + Tree",
     title: "Peta Konsep Matematika Diskrit (Logika, Himpunan, Kripto, Graf & Pohon)",
     color: "linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%)",
-    summary: "Panduan lengkap Matematika Diskrit D4 TRK TI Polines mengikuti Roadmap 5 Fase kuliah: Logika & Penalaran (M1–M4), Himpunan/Relasi/Fungsi (M5–M7), Cybersecurity & Kriptografi (M8–M10), hingga Teori Graf Semarang (M12) & Pohon Huffman/LCA.",
+    summary: "Panduan lengkap Matematika Diskrit D4 TRK Polines mengikuti Roadmap 5 Fase kuliah: Logika & Penalaran (M1–M4), Himpunan/Relasi/Fungsi (M5–M7), Cybersecurity & Kriptografi (M8–M10), hingga Teori Graf Semarang (M12) & Pohon Huffman/LCA.",
     keywords: "matematika diskrit logika proposisi tabel kebenaran de morgan himpunan relasi fungsi injektif surjektif bijektif cybersecurity kriptografi caesar atbash vigenere rail fence graf dijkstra bfs dfs huffman lca",
     sections: [
       {
