@@ -527,10 +527,13 @@
     return normalized.map(src => {
       const key = registerSourceForRender(src, courseId);
       const label = src.location ? `${src.title} • ${src.location}` : src.title;
+      const hasUrl = Boolean(S.safeExternalUrl(src.url || ''));
+      const isInternal = !hasUrl;
       return `
-        <button class="source-chip" type="button" data-action="open-source-drawer" data-src-key="${esc(key)}" title="Lihat detail sumber: ${esc(label)}">
+        <button class="source-chip${isInternal ? ' is-internal' : ''}" type="button" data-action="open-source-drawer" data-src-key="${esc(key)}" title="${isInternal ? 'Referensi internal (ringkasan tersedia di modul ini): ' : 'Lihat detail sumber: '}${esc(label)}">
           <span>${sourceIcon(src.type)}</span>
           <span class="source-chip-text">${esc(label)}</span>
+          ${isInternal ? '<span class="source-internal-tag">Referensi internal</span>' : ''}
         </button>
       `;
     }).join('');
@@ -620,7 +623,10 @@
         <div class="source-drawer" role="dialog" aria-modal="true" aria-label="Detail Sumber Materi">
           <div class="source-drawer-head">
             <div>
-              <span class="badge info">${sourceIcon(src.type)} ${esc(src.type)}${src.location ? ` • ${esc(src.location)}` : ''}</span>
+              <div class="source-drawer-badges">
+                <span class="badge info">${sourceIcon(src.type)} ${esc(src.type)}${src.location ? ` • ${esc(src.location)}` : ''}</span>
+                ${!validUrl ? '<span class="badge warn">Referensi internal</span>' : ''}
+              </div>
               <h3>${esc(src.title)}</h3>
               <div class="source-drawer-meta">${esc(src.file || 'Berkas sumber materi')}</div>
             </div>
@@ -642,7 +648,7 @@
           </div>
           ${showWebUnlinkedNote ? `
             <div class="source-cloud-note">
-              🔒 ${esc(src.accessNote || 'Tautan Google Drive belum tersedia. Berkas asli disimpan terpisah dari repositori web publik.')}
+              🔒 <strong>Referensi internal (tanpa tautan Drive publik).</strong> ${esc(src.accessNote && !/^Khusus akun kampus/i.test(src.accessNote) ? src.accessNote : 'Inti materi sudah dirangkum pada modul ini; berkas tugas/catatan asli tidak dipublikasikan demi menjaga privasi dan hak cipta.')}
             </div>
           ` : ''}
           <div class="source-meta-url">${esc(metaCopyText)}</div>
@@ -1139,6 +1145,7 @@
   }
 
   window.addEventListener('hashchange', () => {
+    const hadPendingTarget = Boolean(pendingScrollTarget);
     closeReleaseNotes();
     parseHash();
     modQuizState = {};
@@ -1151,8 +1158,10 @@
     retryDestination = '';
     if (startRetry) {
       Actions.retryMistakes();
-      const first = Math.min(...pendingRetry);
-      const target = document.querySelector('[data-mod-q="'+first+'"]');
+      const first = pendingRetry.size ? Math.min(...pendingRetry) : -1;
+      const target = first >= 0
+        ? document.querySelector('[data-mod-q="'+first+'"]')
+        : document.getElementById('sec-quiz');
       if (target) {
         target.querySelector('button')?.focus({preventScroll:true});
         target.scrollIntoView({block:'center',behavior:'instant'});
@@ -1160,7 +1169,7 @@
     }
     ensureLeaderboardPolling();
     if (shouldPollLeaderboard()) Actions.loadLeaderboard(true);
-    if (!startRetry && !pendingScrollTarget) {
+    if (!startRetry && !hadPendingTarget && !pendingScrollTarget) {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
   });
@@ -1250,8 +1259,29 @@
 
   function examPool(courseId) {
     return getModules(courseId).flatMap(m => (m.quiz || []).map((q,i) => ({
-      ...q, modCode:m.code, modTitle:m.title, ref:JSON.stringify([m.id,i,q.q,q.opts,q.ans])
+      ...q, modId: m.id, modCode: m.code, modTitle: m.title, ref: JSON.stringify([m.id,i,q.q,q.opts,q.ans])
     })));
+  }
+
+  function focusSectionWithHighlight(secId) {
+    if (!secId) return false;
+    const el = document.getElementById(secId);
+    if (!el) return false;
+    if (typeof el.scrollIntoView === 'function') {
+      el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    }
+    const detailBtn = el.querySelector && el.querySelector('[data-action="toggle-detail-box"]');
+    const collapse = el.querySelector && el.querySelector('.detail-drawer .collapse-wrap');
+    if (detailBtn && collapse && collapse.classList && !collapse.classList.contains('open')) {
+      Actions.toggleDetailBox(detailBtn);
+    }
+    if (el.classList) {
+      el.classList.remove('sec-highlight-pulse');
+      void el.offsetWidth;
+      el.classList.add('sec-highlight-pulse');
+      setTimeout(() => el.classList && el.classList.remove('sec-highlight-pulse'), 2200);
+    }
+    return true;
   }
 
   function rememberExam() {
@@ -1762,8 +1792,23 @@
       pendingScrollTarget = secId || null;
       if (route.view === 'course' && route.courseId === courseId && route.modId === modId) {
         if (secId) {
-          const el = document.getElementById(secId);
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          focusSectionWithHighlight(secId);
+          pendingScrollTarget = null;
+        }
+      } else {
+        go(`#course/${courseId}/${modId}`);
+      }
+    },
+    jumpToSection(secId) {
+      focusSectionWithHighlight(secId);
+    },
+    jumpToModSection(courseId, modId, secId) {
+      if (!courseId || !modId) return;
+      examSession = null;
+      pendingScrollTarget = secId || null;
+      if (route.view === 'course' && route.courseId === courseId && route.modId === modId) {
+        if (secId) {
+          focusSectionWithHighlight(secId);
           pendingScrollTarget = null;
         }
       } else {
@@ -2093,8 +2138,21 @@
         return showToast('Data atau akun berubah. Muat ulang sebelum mengumpulkan.');
       examSession.submitted = true;
       let correct = 0;
+      state.examMistakes = state.examMistakes || {};
+      const modWrong = Object.create(null);
+      const modSeen = Object.create(null);
       examSession.questions.forEach((q, i) => {
-        if (examSession.answers[i] === q.ans) correct++;
+        const mKey = q.modId ? `${examSession.courseId}:${q.modId}` : '';
+        if (mKey) modSeen[mKey] = true;
+        if (examSession.answers[i] === q.ans) {
+          correct++;
+        } else if (mKey) {
+          modWrong[mKey] = (modWrong[mKey] || 0) + 1;
+        }
+      });
+      Object.keys(modSeen).forEach(mKey => {
+        if (modWrong[mKey]) state.examMistakes[mKey] = modWrong[mKey];
+        else delete state.examMistakes[mKey];
       });
       const total = examSession.questions.length;
       const score = total ? Math.round((correct / total) * 100) : 0;
@@ -2887,9 +2945,18 @@
           <span class="resume-arrow" aria-hidden="true">Lanjut baca →</span>
         </a>`;
       const d = state.modulePractice?.[key];
-      if (!d || !m.quiz || d.version !== practiceVersion(m.quiz)) continue;
-      const errors = m.quiz.filter((q,i) => d.answers[i] && d.answers[i] !== '-' && d.answers[i] !== q.ans).length;
-      if (errors) reviews.push({errors,href,title,code});
+      let practiceErrors = 0;
+      if (d && m.quiz && d.version === practiceVersion(m.quiz)) {
+        practiceErrors = m.quiz.filter((q,i) => d.answers[i] && d.answers[i] !== '-' && d.answers[i] !== q.ans).length;
+      }
+      const examErrors = Number(state.examMistakes?.[key] || 0);
+      const errors = practiceErrors + examErrors;
+      if (errors) {
+        const sourceTag = practiceErrors && examErrors
+          ? 'kuis & simulasi'
+          : (examErrors ? 'simulasi' : '');
+        reviews.push({ errors, href, title, code, sourceTag });
+      }
     }
     reviews.sort((a,b)=>b.errors-a.errors);
     return `<section class="study-guide has-hero-art">
@@ -2899,7 +2966,7 @@
       </div>
       ${reviews.length ? `<details open class="study-review">
         <summary>Perlu dipelajari lagi <span>${reviews.length} modul</span></summary>
-        <ul>${reviews.map(r=>`<li><button type="button" class="review-action" data-action="review-module" data-hash="${r.href}"><span><b>${r.code}</b> · ${r.title}<em>Ulang soal →</em></span><small>${r.errors} soal keliru</small></button></li>`).join('')}</ul>
+        <ul>${reviews.map(r=>`<li><button type="button" class="review-action" data-action="review-module" data-hash="${r.href}"><span><b>${r.code}</b> · ${r.title}<em>Ulang soal →</em></span><small>${r.errors} soal keliru${r.sourceTag ? ' · ' + r.sourceTag : ''}</small></button></li>`).join('')}</ul>
       </details>` : `<div class="study-tip"><strong>${recent?'Coba tanpa catatan':'Tips belajar'}</strong><p>Tutup catatan, jelaskan satu konsep dengan kata-katamu sendiri, lalu cek lewat kuis.</p></div>`}
     </section>`;
   }
@@ -3712,12 +3779,18 @@
       version: practiceVersion(quiz),
       answers: quiz.map((_,i) => modQuizState[i]?.choice || (pendingRetry.has(i) ? '?' : '-')).join('')
     };
+    const vals = Object.values(modQuizState);
+    if (vals.length === quiz.length && !pendingRetry.size && vals.every(v => v.choice === v.correct)) {
+      if (state.examMistakes && state.examMistakes[key]) delete state.examMistakes[key];
+    }
     saveState();
   }
 
   function renderModuleQuiz(quiz, num) {
     pendingRetry = new Set();
     modQuizState = {};
+    const activeMod = getModules(route.courseId).find(m => m.id === route.modId);
+    const modSections = activeMod?.sections || [];
     const draft = state.modulePractice?.[route.courseId + ':' + route.modId];
     if (draft?.version === practiceVersion(quiz)) quiz.forEach((q,i) => {
       const choice = draft.answers[i];
@@ -3742,6 +3815,9 @@
         </div>
         ${quiz.map((q, qi) => {
           const st = modQuizState[qi];
+          const secIdx = Number.isInteger(q.sec) && modSections[q.sec] ? q.sec : -1;
+          const secId = secIdx >= 0 ? `sec-${secIdx + 1}` : '';
+          const secHeading = secIdx >= 0 ? (modSections[secIdx].heading || `Bagian ${secIdx + 1}`) : '';
           return `
             <div class="quiz-item" data-mod-q="${qi}">
               <p class="quiz-q">
@@ -3765,6 +3841,7 @@
                 }).join('')}
                 <strong>Jawaban: ${esc(q.ans)}.</strong> ${esc(q.exp)}
                 <p class="think-again" ${!st || st.choice === st.correct ? 'hidden' : ''}>Sebelum mengulang, jelaskan dengan bahasamu sendiri mengapa pilihanmu berbeda dari jawaban yang tepat.</p>
+                ${secId ? `<div class="quiz-mat-link-row"><button type="button" class="btn soft sm quiz-mat-link" data-action="jump-to-section" data-sec-id="${esc(secId)}">📖 Lihat bagian materi: ${esc(secHeading)} ↑</button></div>` : ''}
               </div>
             </div>
           `;
@@ -3933,7 +4010,16 @@
                     return `<button type="button" class="${cls}" data-letter="${esc(letter)}" data-action="pick-exam-opt" data-q-idx="${i}" data-choice="${esc(letter)}">${esc(o)}</button>`;
                   }).join('')}
                 </div>
-                ${examSession.submitted ? `<div class="quiz-exp show">${picked === q.ans ? '✅' : '❌'} ${picked && picked !== q.ans ? '<p>'+explainChoice(q,picked)+'</p>' : ''}<strong>Kunci: ${esc(q.ans)}.</strong> ${esc(q.exp)}</div>` : ''}
+                ${examSession.submitted ? (() => {
+                  const targetMod = getModules(course.id).find(m => m.id === q.modId || m.code === q.modCode);
+                  const secIdx = Number.isInteger(q.sec) && targetMod?.sections?.[q.sec] ? q.sec : 0;
+                  const secId = targetMod?.sections?.[secIdx] ? `sec-${secIdx + 1}` : '';
+                  const secHeading = targetMod?.sections?.[secIdx]?.heading || q.modTitle;
+                  const jumpBtn = targetMod
+                    ? `<div class="quiz-mat-link-row"><button type="button" class="btn soft sm quiz-mat-link" data-action="jump-to-mod-section" data-course-id="${esc(course.id)}" data-mod-id="${esc(targetMod.id)}" data-sec-id="${esc(secId)}">📖 Pelajari di ${esc(q.modCode)}: ${esc(secHeading)} →</button></div>`
+                    : '';
+                  return `<div class="quiz-exp show">${picked === q.ans ? '✅' : '❌'} ${picked && picked !== q.ans ? '<p>'+explainChoice(q,picked)+'</p>' : ''}<strong>Kunci: ${esc(q.ans)}.</strong> ${esc(q.exp)}${jumpBtn}</div>`;
+                })() : ''}
               </div>
             `;
           }).join('')}
@@ -4029,10 +4115,11 @@
         <div class="source-index-grid">
           ${courseSources.map(({ src, count }) => {
             const key = registerSourceForRender(src, course.id);
+            const hasUrl = Boolean(S.safeExternalUrl(src.url || ''));
             return `
-              <button type="button" class="source-index-card" data-action="open-source-drawer" data-src-key="${esc(key)}">
+              <button type="button" class="source-index-card${hasUrl ? '' : ' is-internal'}" data-action="open-source-drawer" data-src-key="${esc(key)}">
                 <strong>${sourceIcon(src.type)} ${esc(src.title)}</strong>
-                <span>${esc(src.type)} • ${count ? `${count} rujukan bagian` : 'Daftar pustaka matkul'}</span>
+                <span>${esc(src.type)} • ${hasUrl ? (count ? `${count} rujukan bagian` : 'Daftar pustaka matkul') : 'Referensi internal'}</span>
               </button>
             `;
           }).join('')}
@@ -4497,14 +4584,21 @@
           newNav.scrollTop = navListScrollTop[route.courseId];
         }
       }
-      if (window.PORTAL_LABS) window.PORTAL_LABS.mountAll(root);
-      if (window.ERDLab) window.ERDLab.mountAll();
+      if (window.PORTAL_LABS) {
+        window.PORTAL_LABS.mountAll(root);
+        if (typeof window.PORTAL_LABS.mountErdAll === 'function') window.PORTAL_LABS.mountErdAll(root);
+        else if (window.ERDLab) window.ERDLab.mountAll();
+      } else if (window.ERDLab) {
+        window.ERDLab.mountAll();
+      }
 
       if (pendingScrollTarget) {
-        const targetEl = document.getElementById(pendingScrollTarget);
+        const targetId = pendingScrollTarget;
         pendingScrollTarget = null;
-        if (targetEl) {
-          requestAnimationFrame(() => targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+        if (typeof requestAnimationFrame === 'function') {
+          requestAnimationFrame(() => focusSectionWithHighlight(targetId));
+        } else {
+          focusSectionWithHighlight(targetId);
         }
       }
     } else if (route.view === 'exam') {
@@ -4711,6 +4805,16 @@
           break;
         case 'jump-source-ref':
           Actions.jumpToSourceRef(
+            el.getAttribute('data-course-id'),
+            el.getAttribute('data-mod-id'),
+            el.getAttribute('data-sec-id')
+          );
+          break;
+        case 'jump-to-section':
+          Actions.jumpToSection(el.getAttribute('data-sec-id'));
+          break;
+        case 'jump-to-mod-section':
+          Actions.jumpToModSection(
             el.getAttribute('data-course-id'),
             el.getAttribute('data-mod-id'),
             el.getAttribute('data-sec-id')

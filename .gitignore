@@ -48,6 +48,7 @@ credentials*.json
 /supabase/.temp/
 # Artefak lokal & dokumen audit internal (tetap disimpan lokal)
 /portal-release/
+/.wrangler/
 /dist/
 /.cache/
 /coverage/

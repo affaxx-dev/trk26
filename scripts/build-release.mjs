@@ -10,7 +10,7 @@ const PORTAL_DIR = process.env.PORTAL_DIR || path.resolve(path.dirname(fileURLTo
 const RELEASE_ROOT = process.env.PORTAL_RELEASE_ROOT || path.join(PORTAL_DIR, 'portal-release');
 const OPENBOT_DIR = path.join(RELEASE_ROOT, 'openbot-site');
 const CF_DIR = path.join(RELEASE_ROOT, 'cloudflare-pages');
-const VERSION = '3.4.0';
+const VERSION = '3.4.1';
 const CF_ZIP_PATH = path.join(RELEASE_ROOT, 'trk26-cf.zip');
 const SUPABASE_URL_RE = /^https:\/\/[a-z0-9-]+\.supabase\.co$/i;
 const ALLOWED_EXTS = new Set(['.html', '.css', '.js', '.json', '.svg', '.webp', '.png', '.jpg', '.jpeg', '.ico', '.woff2', '.txt', '.webmanifest']);
@@ -845,14 +845,15 @@ function buildRootPrivacyHtml({ csp, appSubpath }) {
     .replaceAll('href="./belajar/', `href="./${appSubpath}/`);
 }
 
-function buildBundleHtml(dataScriptTags, { csp, publicUrl = '' } = {}) {
+function buildBundleHtml(dataScriptTags, { csp, publicUrl = '', labsBundle = '' } = {}) {
   const effectiveCsp = csp || buildCsp();
   const cleanPublicUrl = String(publicUrl || '').trim().replace(/\/+$/, '');
+  const labsAttr = labsBundle ? ` data-labs-bundle="${labsBundle}"` : '';
   const ogExtra = cleanPublicUrl
     ? `\n  <meta property="og:url" content="${cleanPublicUrl}/" />\n  <meta property="og:image" content="${cleanPublicUrl}/assets/og-preview.png" />\n  <meta property="og:image:alt" content="TRK26 D4 TRK Polines" />\n  <meta name="twitter:card" content="summary_large_image" />\n  <meta name="twitter:image" content="${cleanPublicUrl}/assets/og-preview.png" />`
     : `\n  <meta name="twitter:card" content="summary" />`;
   return `<!DOCTYPE html>
-<html lang="id" data-theme="light" data-scheme="light">
+<html lang="id" data-theme="light" data-scheme="light"${labsAttr}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -905,7 +906,6 @@ function buildBundleHtml(dataScriptTags, { csp, publicUrl = '' } = {}) {
 
   <script src="assets/core.bundle.js"></script>
   ${dataScriptTags.map(t => `<script src="${t}"></script>`).join('\n  ')}
-  <script src="assets/labs.bundle.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>
@@ -1065,13 +1065,16 @@ function main() {
     dataScripts = ['data/courses-a.bundle.js', 'data/courses-b.bundle.js'];
   }
 
-  // 5. Write index.html & sw.js (openbot-site stays strict without Cloudflare analytics domain)
+  // 5. Write index.html & sw.js (openbot-site stays <=20 files via lazy labs.bundle.js)
   fs.writeFileSync(
     path.join(OPENBOT_DIR, 'index.html'),
-    buildBundleHtml(dataScripts, { csp: buildCsp({ supabaseOrigin, includeCfAnalytics: false, includeFrameAncestors: false }) }),
+    buildBundleHtml(dataScripts, {
+      csp: buildCsp({ supabaseOrigin, includeCfAnalytics: false, includeFrameAncestors: false }),
+      labsBundle: 'assets/labs.bundle.js'
+    }),
     'utf8'
   );
-  const precache = [
+  const openbotPrecache = [
     './',
     './index.html',
     './privacy.html',
@@ -1088,12 +1091,18 @@ function main() {
     './assets/icon-512.png',
     './assets/og-preview.png'
   ];
-  fs.writeFileSync(path.join(OPENBOT_DIR, 'sw.js'), buildBundleSw(precache, OPENBOT_DIR), 'utf8');
+  fs.writeFileSync(path.join(OPENBOT_DIR, 'sw.js'), buildBundleSw(openbotPrecache, OPENBOT_DIR), 'utf8');
 
-  // 6. Build cloudflare-pages/ with expandable root Hub + /belajar/ subpath + root privacy + _headers + POSIX ZIP
+  // 6. Build cloudflare-pages/ with expandable root Hub + /belajar/ subpath + per-lab lazy files + root privacy + _headers + POSIX ZIP
   fs.mkdirSync(CF_DIR, { recursive: true });
   const cfAppDir = appSubpath ? path.join(CF_DIR, appSubpath) : CF_DIR;
   fs.cpSync(OPENBOT_DIR, cfAppDir, { recursive: true });
+  // Replace combined labs.bundle.js in Cloudflare Pages with 9 individual lazy-loaded lab scripts
+  fs.rmSync(path.join(cfAppDir, 'assets', 'labs.bundle.js'), { force: true });
+  fs.mkdirSync(path.join(cfAppDir, 'assets', 'labs'), { recursive: true });
+  for (const rel of LAB_FILES) {
+    fs.copyFileSync(path.join(PORTAL_DIR, rel), path.join(cfAppDir, rel));
+  }
   const cfCsp = buildCsp({ supabaseOrigin, includeCfAnalytics: true, includeFrameAncestors: false });
   fs.writeFileSync(
     path.join(cfAppDir, 'index.html'),
@@ -1112,8 +1121,25 @@ function main() {
       'utf8'
     );
   }
+  const cfPrecache = [
+    './',
+    './index.html',
+    './privacy.html',
+    './manifest.json',
+    './assets/app.css',
+    './assets/theme-init.js',
+    './assets/hub-motion.js',
+    './assets/core.bundle.js',
+    ...dataScripts.map(s => './' + s),
+    ...LAB_FILES.map(s => './' + s),
+    './assets/app.js',
+    './assets/icon.svg',
+    './assets/icon-192.png',
+    './assets/icon-512.png',
+    './assets/og-preview.png'
+  ];
   fs.writeFileSync(path.join(CF_DIR, '_headers'), buildCfHeaders({ supabaseOrigin }), 'utf8');
-  fs.writeFileSync(path.join(cfAppDir, 'sw.js'), buildBundleSw(precache, cfAppDir), 'utf8');
+  fs.writeFileSync(path.join(cfAppDir, 'sw.js'), buildBundleSw(cfPrecache, cfAppDir), 'utf8');
   const zipInfo = writePosixZip(CF_DIR, CF_ZIP_PATH);
 
   // 7. Strict assertions on openbot-site/, cloudflare-pages/, and POSIX ZIP
@@ -1152,10 +1178,14 @@ function main() {
     if (name.includes('\\')) throw new Error(`Backslash found in ZIP entry: ${name}`);
   }
   // Ensure every precache URL exists in both openbot-site/ and cloudflare-pages/<appSubpath>/
-  for (const u of precache) {
+  for (const u of openbotPrecache) {
     if (u === './') continue;
     const relP = u.replace(/^\.\//, '');
     if (!fs.existsSync(path.join(OPENBOT_DIR, relP))) throw new Error(`Missing precache file in openbot-site: ${u}`);
+  }
+  for (const u of cfPrecache) {
+    if (u === './') continue;
+    const relP = u.replace(/^\.\//, '');
     if (!fs.existsSync(path.join(cfAppDir, relP))) throw new Error(`Missing precache file in cloudflare-pages app dir: ${u}`);
   }
 

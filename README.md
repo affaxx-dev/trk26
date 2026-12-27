@@ -10,7 +10,7 @@ Dibangun tanpa *framework* maupun *bundler* berat: cukup HTML, CSS, JavaScript m
 
 <p>
   <a href="https://github.com/affaxx-dev/trk26/actions/workflows/ci.yml"><img src="https://github.com/affaxx-dev/trk26/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
-  <img src="https://img.shields.io/badge/versi-3.4.0-2563eb?style=flat" alt="Versi 3.4.0" />
+  <img src="https://img.shields.io/badge/versi-3.4.1-2563eb?style=flat" alt="Versi 3.4.1" />
   <img src="https://img.shields.io/badge/matkul-9_aktif-0d9488?style=flat" alt="9 Mata Kuliah" />
   <img src="https://img.shields.io/badge/stack-Vanilla_JS_%2B_PWA-1e293b?style=flat" alt="Vanilla JS + PWA" />
   <img src="https://img.shields.io/badge/lisensi-MIT-16a34a?style=flat" alt="Lisensi MIT" />
@@ -35,9 +35,9 @@ Dibangun tanpa *framework* maupun *bundler* berat: cukup HTML, CSS, JavaScript m
 
 ---
 
-## v3.4.0 · Belajar dari jawabanmu dan tampilan baru
+## v3.4.1 · Tautan materi langsung dan 100% pembahasan opsi
 
-Semua **80 modul** kini memiliki contoh bertahap dan tersedia **252 pembahasan khusus pilihan keliru** pada 84 soal di 9 mata kuliah (lihat [evaluasi 343 soal](docs/EVALUASI_3_4.md)). **Ruang Belajar** menampilkan pintasan *Lanjutkan bacaan*, rekomendasi *Perlu dipelajari lagi*, dan *Latih lagi yang keliru* tanpa menghapus jawaban benar. Tampilan beranda, ikon SVG seragam di seluruh menu, pemisah Papan Semangat, latar paralaks + ilustrasi hero tematik unik untuk tiap 9 mata kuliah, serta mikro-animasi ringan turut dihadirkan pada rilis ini.
+Seluruh **343 soal** (1.029 pengecoh) di **80 modul** kini dilengkapi alasan khusus mengapa setiap pilihan salah keliru, serta tombol lompat langsung ke subbab materi terkait dari kuis modul maupun hasil Simulasi Ujian. Kesalahan Simulasi Ujian otomatis masuk ke daftar *Perlu dipelajari lagi* di Ruang Belajar. Seluruh 9 lab interaktif dimuat malas (*lazy-load*) saat dibuka untuk meringankan muat awal ~191 KB sambil tetap tersedia offline, dan kontras seluruh 6 tema warna terverifikasi WCAG AA (`>= 4,5:1`). Lihat [evaluasi 343 soal](docs/EVALUASI_3_4.md).
 
 ## Fitur Utama
 
@@ -125,8 +125,9 @@ Prasyarat: **Node.js 24+** (tidak perlu `npm install` karena repositori ini nol 
 node scripts/preview-uas.mjs 4178
 # Buka http://127.0.0.1:4178/belajar/
 
-# 2. Jalankan seluruh suite uji data & integrasi (55 tes)
+# 2. Jalankan seluruh suite uji data, integrasi & rilis
 node --test tests/data-integrity.test.mjs tests/integration.test.mjs
+node scripts/build-release.mjs && node --test tests/release.test.mjs
 
 # 3. Pemeriksaan sintaks cepat
 node --check assets/app.js
@@ -138,6 +139,7 @@ node --check assets/app.js
 
 ## Status & Rilis Terakhir
 
+- **`v3.4.1`:** 100% pembahasan khusus pilihan salah (343/343 soal, 1.029 distraktor), tautan soal keliru ke subbab materi, integrasi kesalahan Simulasi Ujian ke Ruang Belajar, perbaikan kontras 6 tema, label 13 referensi internal, dan lazy-load 9 lab interaktif.
 - **`v3.4.0`:** Ruang Belajar berbasis kesalahan kuis, contoh bertahap 80/80 modul, 252 pembahasan pilihan keliru, perapihan redaksi 96 soal, beranda baru, ikon SVG seragam, dan latar tematik paralaks 9 mata kuliah.
 - **`v3.3.11`:** identitas TRK26, pencarian lengkap, akses keyboard, dan pemulihan latihan per modul.
 - **v3.3.10** pembaruan DOM parsial untuk menghilangkan kedipan dan lompatan *scroll* saat berpindah modul, mengganti mode baca, atau memfilter Hub.

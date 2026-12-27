@@ -93,7 +93,7 @@
       done: {},
       bestExam: {},
       examHistory: [],
-      lastStudy: "", lastMod: {}, modulePractice: {},
+      lastStudy: "", lastMod: {}, modulePractice: {}, examMistakes: {},
       flashcards: {},
       reviewFlags: {},
       notes: {}, noteVersions: {}, examDrafts: {}, awards: {}
@@ -207,6 +207,11 @@
       if (/^[a-f0-9]{1,8}$/.test(String(draft?.version)) && typeof draft?.answers === 'string' && /^[A-E?-]{0,100}$/.test(draft.answers)) {
         out.modulePractice[key] = { version: String(draft.version), answers: draft.answers };
       }
+    }
+    for (const [key,cnt] of Object.entries(src.examMistakes || {}).slice(0,300)) {
+      if (!/^[a-z0-9_-]{1,40}:[a-z0-9_-]{1,40}$/i.test(key)) continue;
+      const n = Math.round(S.clampNumber(cnt, 1, 100, 0));
+      if (n > 0) out.examMistakes[key] = n;
     }
     if (typeof src.lastStudy === 'string' && /^[a-z0-9_-]{1,40}:[a-z0-9_-]{1,40}$/i.test(src.lastStudy)) out.lastStudy = src.lastStudy;
     if (src.lastMod && typeof src.lastMod === 'object' && !Array.isArray(src.lastMod)) {

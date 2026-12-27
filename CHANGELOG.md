@@ -1,5 +1,12 @@
 # Changelog — TRK26
 
+## `3.4.1` · 2026-12-27 · Tautan materi langsung dan 100 persen pembahasan opsi
+
+- **100% pembahasan khusus pilihan salah:** seluruh **343 soal** di 9 mata kuliah kini memiliki alasan spesifik untuk ketiga pengecohnya (total **1.029** pembahasan distraktor, naik dari 252).
+- **Soal keliru -> subbab materi & Simulasi ke Ruang Belajar:** setiap soal kuis modul dan tinjauan hasil Simulasi Ujian menampilkan tombol lompat langsung ke subbab materi terkait (otomatis membuka laci detail + sorotan singkat), dan kesalahan dari Simulasi Ujian ikut masuk daftar *Perlu dipelajari lagi* di Ruang Belajar hingga diperbaiki.
+- **Audit kontras 6 tema & rujukan internal:** perbaikan kontras WCAG AA (`>= 4,5:1`) pada tema Siang, Paper, Mint, dan Nord; terverifikasi bebas overflow di 375 px dan pembesaran teks 200%; 13 rujukan tanpa tautan Drive diberi label jelas **Referensi internal**.
+- **Lazy-load 9 lab & uji CI paket rilis:** skrip 9 lab interaktif dipisah dan baru dimuat saat tab lab dibuka (menghemat ~191 KB pada muat awal sambil tetap di-cache offline oleh Service Worker), ditambah suite uji otomatis untuk 9 rute lab dan paket rilis Cloudflare Pages.
+
 ## `3.4.0` · 2026-12-27 · Belajar dari jawabanmu dan tampilan baru
 
 - **Ruang Belajar & latihan terarah:** pintasan *Lanjutkan bacaan*, daftar *Perlu dipelajari lagi* otomatis dari kesalahan kuis modul, dan aksi *Latih lagi yang keliru* tanpa menghapus jawaban benar.

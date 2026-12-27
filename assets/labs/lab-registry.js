@@ -4,8 +4,15 @@
   const _registry = Object.create(null);
   const _lazyPaths = Object.create(null);
   const _loadingScripts = Object.create(null);
-  const SAFE_LAB_PATH_RE = /^assets\/labs\/[a-z0-9_-]+\.js$/i;
+  const SAFE_LAB_PATH_RE = /^assets\/(?:labs\/[a-z0-9_-]+|erd-lab|labs\.bundle)\.js$/i;
   const SAFE_LAB_ID_RE = /^[a-z0-9_-]{1,40}$/i;
+
+  function getBundleOverridePath() {
+    const p = document.documentElement && document.documentElement.getAttribute
+      ? document.documentElement.getAttribute('data-labs-bundle')
+      : '';
+    return p && SAFE_LAB_PATH_RE.test(p) ? p : '';
+  }
 
   function esc(s) {
     if (window.PortalSecurity && typeof window.PortalSecurity.esc === 'function') {
@@ -68,7 +75,7 @@
       return;
     }
 
-    const lazyPath = _lazyPaths[labId];
+    const lazyPath = getBundleOverridePath() || _lazyPaths[labId];
     if (lazyPath) {
       el.setAttribute('data-lab-mounted', 'loading');
       el.innerHTML = `<div class="note-bar">⏳ Memuat lab interaktif <strong>${esc(labId)}</strong>...</div>`;
@@ -129,6 +136,32 @@
       const scope = rootEl || document;
       const nodes = scope.querySelectorAll('[data-lab-id]');
       nodes.forEach(mountSingle);
+    },
+    mountErdAll(rootEl) {
+      const scope = rootEl || document;
+      const nodes = scope.querySelectorAll ? scope.querySelectorAll('.erd-lab-mount') : [];
+      if (!nodes.length) return;
+      if (window.ERDLab && typeof window.ERDLab.mountAll === 'function') {
+        window.ERDLab.mountAll();
+        return;
+      }
+      const scriptPath = getBundleOverridePath() || 'assets/erd-lab.js';
+      nodes.forEach(el => {
+        if (el.getAttribute('data-erd-mounted') === '1') return;
+        el.innerHTML = `<div class="note-bar">⏳ Memuat lab interaktif <strong>ERD Studio</strong>...</div>`;
+      });
+      loadScriptOnce(scriptPath)
+        .then(() => {
+          if (window.ERDLab && typeof window.ERDLab.mountAll === 'function') {
+            window.ERDLab.mountAll();
+          }
+        })
+        .catch(err => {
+          console.error('[PORTAL_LABS] ERD load error:', err);
+          nodes.forEach(el => {
+            el.innerHTML = `<div class="note-bar">⚠️ Lab <strong>ERD Studio</strong> gagal diunduh.</div>`;
+          });
+        });
     }
   };
 

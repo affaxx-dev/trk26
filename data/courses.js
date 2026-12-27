@@ -3,7 +3,7 @@ window.PORTAL_DATA = Object.assign(window.PORTAL_DATA || {}, {
     title: "TRK26",
     kelas: "Prodi D4 TRK • Polines",
     semester: "Semester 1 (Ganjil 2026/2027)",
-    version: "3.4.0",
+    version: "3.4.1",
     driveFolderUrl: "https://drive.google.com/drive/folders/19bFx1cS8O_sy-Mh_s7KxZqev5LrDX1fM",
     creator: {
       name: "Akhmad Muwaffaq",
@@ -14,6 +14,20 @@ window.PORTAL_DATA = Object.assign(window.PORTAL_DATA || {}, {
   },
   // Newest first. Keep these notes bundled so they work without a connection.
   releases: [
+    {
+      version: '3.4.1', date: '2026-12-27', title: 'Tautan materi langsung dan 100 persen pembahasan opsi',
+      added: [
+        'Seluruh 343 soal (1.029 pilihan keliru) kini memiliki alasan khusus mengapa tiap pengecoh salah, lengkap dengan tombol lompat langsung ke subbab materi terkait.',
+        'Kesalahan pada Simulasi Ujian kini otomatis muncul di Ruang Belajar (Perlu dipelajari lagi) beserta tautan langsung ke subbab modul asalnya.',
+        'Seluruh 9 lab interaktif kini dimuat malas (lazy-load) saat dibuka sambil tetap di-cache offline oleh Service Worker, meringankan muat awal sekitar 191 KB.'
+      ],
+      changed: [
+        '13 rujukan internal tanpa tautan Drive kini berlabel Referensi internal secara jelas pada chip modul, indeks peta konsep, dan laci sumber.'
+      ],
+      fixed: [
+        'Perbaikan kontras warna WCAG AA (>= 4,5:1) pada tombol lembut, navigasi aktif, dan status jawaban kuis di tema Siang, Paper, Mint, serta Nord.'
+      ]
+    },
     {
       version: '3.4.0', date: '2026-12-27', title: 'Belajar dari jawabanmu dan tampilan baru',
       added: [

@@ -35,5 +35,7 @@ jobs:
       - name: Run data-integrity and integration tests
         run: node --test tests/data-integrity.test.mjs tests/integration.test.mjs
 
-      - name: Verify release package
-        run: node scripts/build-release.mjs
+      - name: Build and verify release package
+        run: |
+          node scripts/build-release.mjs
+          node --test tests/release.test.mjs

@@ -85,6 +85,7 @@
     merged.theme = newer.theme;
     merged.lastStudy = local.lastStudy || remote.lastStudy;
     merged.modulePractice = {...local.modulePractice};
+    merged.examMistakes = {...local.examMistakes};
     merged.readMode = newer.readMode;
     merged.hubFilter = newer.hubFilter;
     merged.sidebarCollapsed = newer.sidebarCollapsed;

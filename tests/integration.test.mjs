@@ -856,8 +856,81 @@ test('TRK26: worked examples and actionable feedback in every course module',()=
     }
   }
   assert.equal(questions,343);
-  assert.ok(detailed>=84);
+  assert.equal(detailed,343);
   assert.ok(eligible>200 && Math.abs(longest/eligible-.25)<.05);
+});
+
+test('TRK26 3.4.1: every question links to a valid section and renders material jump controls',()=>{
+  const p=page();
+  let linked=0;
+  for (const [cid,mods] of Object.entries(p.w.PORTAL_DATA.modules)) {
+    for (const m of mods) {
+      if (!m.quiz?.length) continue;
+      const html=p.navigate('#course/'+cid+'/'+m.id);
+      for (const q of m.quiz) {
+        assert.ok(Number.isInteger(q.sec) && q.sec>=0 && q.sec<m.sections.length, cid+'/'+m.id);
+        assert.ok(html.includes(`data-action="jump-to-section" data-sec-id="sec-${q.sec+1}"`), cid+'/'+m.id);
+        linked++;
+      }
+    }
+  }
+  assert.equal(linked,343);
+});
+
+test('TRK26 3.4.1: exam mistakes feed Ruang Belajar, link to sections, and clear when mastered',()=>{
+  const local=store(), p=page(backend(),local);
+  p.actions.welcomeContinueGuest();
+  p.navigate('#exam/k3');
+  p.actions.startExam('k3','all');
+  // Deliberately pick wrong options on every question in k3:k01
+  const k3Mods=p.w.PORTAL_DATA.modules.k3;
+  const k01=k3Mods.find(m=>m.id==='k01');
+  // Submit with blank/wrong choices via examDrafts inspection after submit
+  p.actions.submitExam();
+  const examHtml=p.navigate('#exam/k3');
+  assert.match(examHtml,/data-action="jump-to-mod-section"/);
+  const hubAfterExam=p.navigate('#hub');
+  assert.match(hubAfterExam,/soal keliru · simulasi/);
+  assert.ok(Object.keys(p.st.loadState().examMistakes).length>=4);
+  // Master k3:k01 in module practice -> clears k3:k01 from examMistakes
+  p.navigate('#course/k3/k01');
+  k01.quiz.forEach((q,i)=>p.actions.answerModQuiz(i,q.ans,q.ans));
+  assert.equal(p.st.loadState().examMistakes['k3:k01'],undefined);
+});
+
+test('TRK26 3.4.1: internal-only sources without Drive URL render clear internal reference status',()=>{
+  const p=page();
+  const overlay=p.w.document.getElementById('portalOverlayRoot');
+  for (const path of ['#course/algopro/ap03','#course/desain/dg06']) {
+    const html=p.navigate(path);
+    assert.match(html,/source-internal-tag">Referensi internal<\/span>/, path);
+    const m=html.match(/class="source-chip is-internal"[^>]*data-src-key="([^"]+)"/);
+    assert.ok(m, 'internal source chip key in ' + path);
+    p.actions.openSourceDrawer(m[1]);
+    assert.match(overlay.innerHTML,/badge warn">Referensi internal<\/span>/, path);
+    assert.doesNotMatch(overlay.innerHTML,/Buka di Drive/, path);
+  }
+});
+
+test('TRK26 3.4.1: all 9 lab routes render mount targets and register lazy loaders',()=>{
+  const p=page();
+  const {courses,modules}=p.w.PORTAL_DATA;
+  let labCount=0;
+  for (const {id} of courses) {
+    const labs=modules[id].filter(m=>m.isLab || m.id==='lab-erd' || /^lab-/.test(m.id||''));
+    assert.equal(labs.length,1,'expected 1 lab in '+id);
+    const html=p.navigate('#course/'+id+'/'+labs[0].id);
+    if (id==='sbd') {
+      assert.match(html,/class="erd-lab-mount"/);
+    } else {
+      const m=html.match(/data-lab-id="([^"]+)"/);
+      assert.ok(m,'lab mount missing in '+id);
+      assert.ok(p.w.PORTAL_LABS.has(m[1]),'lab not registered: '+m[1]);
+    }
+    labCount++;
+  }
+  assert.equal(labCount,9);
+  assert.doesNotMatch(read('index.html'),/assets\/erd-lab\.js/);
 });
 
 test('TRK26: course shelf precedes the class board and preserves study links',()=>{
