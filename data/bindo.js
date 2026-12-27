@@ -63,6 +63,7 @@ window.PORTAL_DATA.modules.bindo = [
     ],
     sections: [
       {
+        workedExample: {"title":"Kenali fungsi bahasa","problem":"Bandingkan “Saya senang kelas dimulai” dengan “Harap matikan mikrofon saat penyaji berbicara.”","steps":["Kalimat pertama menyatakan perasaan penutur.","Kalimat kedua mengarahkan perilaku peserta sehingga fungsi kontrol sosial menonjol.","Tentukan fungsi dominan dengan melihat tujuan penutur dalam situasi itu.","Bagaimana jika kalimat pertama dipakai untuk menyindir peserta yang terlambat?"]},
         heading: "1.1 Empat Fungsi Utama Bahasa",
         type: "cards",
         items: [
@@ -111,9 +112,9 @@ window.PORTAL_DATA.modules.bindo = [
       { front: "Ragam Formal vs Nonformal", back: "Formal: resmi/akademik/EYD/kata baku (pidato, UU, seminar); Nonformal: santai sehari-hari bersama teman/keluarga." }
     ],
     quiz: [
-      { q: "Fungsi bahasa yang membantu mengatur, mengendalikan, dan mengarahkan tingkah laku di masyarakat adalah fungsi...", opts: ["A. Kontrol sosial","B. Ekspresi diri","C. Jurnalistik","D. Sastra"], ans: "A", exp: "Kontrol sosial berperan mengendalikan dan mengarahkan perilaku masyarakat." },
-      { q: "Kedudukan Bahasa Indonesia sebagai 'bahasa pengantar dalam pendidikan' dan 'alat pengembangan iptek' berlandaskan statusnya sebagai...", opts: ["A. Bahasa daerah resmi","B. Bahasa Negara (sejak UUD 1945 disahkan)","C. Bahasa Nasional (Sumpah Pemuda 1928)","D. Ragam nonformal masyarakat"], ans: "B", exp: "Pendidikan, kenegaraan, perhubungan nasional, dan pengembangan iptek adalah 4 fungsi Bahasa Negara." },
-      { q: "Ragam bahasa yang berciri kaku, memakai istilah khusus, dan tidak boleh ambigu (seperti pada undang-undang atau kontrak kerja) adalah ragam...", opts: ["A. Sastra","B. Iklan","C. Hukum","D. Nonformal"], ans: "C", exp: "Ragam hukum harus tepat dan tidak menimbulkan penafsiran ganda." },
+      { q: "Fungsi bahasa yang membantu mengatur, mengendalikan, dan mengarahkan tingkah laku di masyarakat adalah fungsi...", opts: ["A. Kontrol sosial","B. Ekspresi pribadi","C. Jurnalistik","D. Sastra"], ans: "A", exp: "Kontrol sosial berperan mengendalikan dan mengarahkan perilaku masyarakat." },
+      { q: "Kedudukan Bahasa Indonesia sebagai 'bahasa pengantar dalam pendidikan' dan 'alat pengembangan iptek' berlandaskan statusnya sebagai...", opts: ["A. Bahasa daerah resmi","B. Bahasa negara dalam UUD 1945","C. Bahasa Nasional (Sumpah Pemuda 1928)","D. Ragam nonformal masyarakat"], ans: "B", exp: "Pendidikan, kenegaraan, perhubungan nasional, dan pengembangan iptek adalah 4 fungsi Bahasa Negara." },
+      { q: "Ragam bahasa yang berciri kaku, memakai istilah khusus, dan tidak boleh ambigu (seperti pada undang-undang atau kontrak kerja) adalah ragam...", opts: ["A. Sastra","B. Iklan","C. Hukum","D. Nonformal"], ans: "C", why: ["Bahasa sastra memberi ruang untuk penafsiran dan gaya kiasan.","Bahasa iklan menekankan daya bujuk terhadap pembaca.","","Ragam nonformal lebih luwes daripada rumusan yang mengikat."], exp: "Ragam hukum harus tepat dan tidak menimbulkan penafsiran ganda." },
       { q: "Manakah yang termasuk 4 fungsi Bahasa Indonesia sebagai Bahasa Nasional sejak Sumpah Pemuda 28 Oktober 1928?", opts: ["A. Bahasa resmi upacara kenegaraan","B. Bahasa pengantar tunggal pendidikan dasar","C. Alat perhubungan tingkat pemerintahan nasional","D. Alat pemersatu masyarakat yang berbeda budaya"], ans: "D", exp: "Ketiga opsi lain merupakan fungsi Bahasa Negara (UUD 1945)." }
     ],
     essays: [
@@ -139,6 +140,7 @@ window.PORTAL_DATA.modules.bindo = [
     ],
     sections: [
       {
+        workedExample: {"title":"Sesuaikan ragam bahasa","problem":"Pesan “Besok kumpul jam berapa?” akan dikirim kepada dosen untuk menanyakan batas tugas.","steps":["Kenali hubungan penutur dan pembaca serta bagian yang ambigu, yaitu kata kumpul.","Perjelas tindakan dan objek. “Pukul berapa batas pengumpulan tugas besok, Bu?”","Baca kembali dan pastikan penerima dapat menjawab tanpa menebak tugas yang dimaksud. Tambahkan nama tugas bila perlu.","Apakah kalimat baku selalu paling sesuai untuk percakapan akrab?"]},
         heading: "2.1 Empat Periode Pengetahuan & Pemetaan Ragam",
         type: "flow",
         steps: [
@@ -209,9 +211,9 @@ window.PORTAL_DATA.modules.bindo = [
       { front: "4 Periode Perkembangan Pengetahuan", back: "1) Kebetulan tanpa proses → 2) Tradisi/penguasa tanpa uji → 3) Mengagungkan penutur → 4) Metodologi penelitian." }
     ],
     quiz: [
-      { q: "Fungsi bahasa baku yang bersifat objektif (bukan simbolis) adalah...", opts: ["A. Pemersatu","B. Pemberi kekhasan","C. Pembawa kewibawaan","D. Kerangka acuan"], ans: "D", exp: "Tiga fungsi pertama bersifat simbolis, sedangkan kerangka acuan bersifat objektif." },
-      { q: "Ciri khas utama ragam TULIS dibandingkan ragam lisan adalah...", opts: ["A. Wajib bertemu tatap muka","B. Unsur SPOK dinyatakan eksplisit dan ditandai tanda baca","C. Dasar hukumnya lemah","D. Bergantung pada gerak tubuh"], ans: "B", exp: "Ragam tulis tidak terikat situasi fisik sehingga wajib eksplisit secara gramatikal." },
-      { q: "Menggunakan kalimat baku superformal saat menawar sayur di pasar merupakan contoh bahasa yang...", opts: ["A. Wajib dilakukan","B. Baik tetapi tidak benar","C. Tidak baik dan tidak benar","D. Benar secara kaidah tetapi kurang baik menurut situasi"], ans: "D", exp: "Kesesuaian situasi menentukan 'baik', sedangkan kaidah menentukan 'benar'." },
+      { q: "Fungsi bahasa baku yang bersifat objektif (bukan simbolis) adalah...", opts: ["A. Pemersatu","B. Pemberi kekhasan","C. Pembawa kewibawaan","D. Kerangka acuan"], ans: "D", why: ["Pemersatu berkaitan dengan ikatan sosial antarpengguna.","Pemberi kekhasan membedakan identitas kelompok pengguna.","Kewibawaan berkaitan dengan prestise sosial, bukan tolok ukur ketepatan bahasa.",""], exp: "Tiga fungsi pertama bersifat simbolis, sedangkan kerangka acuan bersifat objektif." },
+      { q: "Ciri khas utama ragam TULIS dibandingkan ragam lisan adalah...", opts: ["A. Wajib bertemu tatap muka","B. Mengandalkan tanda baca","C. Dasar hukumnya lemah","D. Bergantung pada gerak tubuh"], ans: "B", exp: "Ragam tulis tidak terikat situasi fisik sehingga wajib eksplisit secara gramatikal." },
+      { q: "Menggunakan kalimat baku superformal saat menawar sayur di pasar merupakan contoh bahasa yang...", opts: ["A. Wajib dilakukan","B. Baik tetapi tidak benar","C. Tidak baik dan tidak benar","D. Benar tetapi kurang baik"], ans: "D", exp: "Kesesuaian situasi menentukan 'baik', sedangkan kaidah menentukan 'benar'." },
       { q: "Manakah yang termasuk tiga sifat bahasa baku menurut catatan kuliah?", opts: ["A. Statis, santai, ambigu","B. Kemantapan dinamis, kecendekiaan, penyeragaman","C. Singkat, gaul, tertutup","D. Bebas aturan, puitis, kedaerahan"], ans: "B", exp: "Ketiga sifat tersebut menjadikan ragam baku mantap sekaligus mengikuti perkembangan ilmu." }
     ],
     essays: [
@@ -238,6 +240,7 @@ window.PORTAL_DATA.modules.bindo = [
     ],
     sections: [
       {
+        workedExample: {"title":"Bedakan di sebagai kata depan dan imbuhan","problem":"Sunting “Berkas itu di simpan difolder kelas.”","steps":["Tentukan tindakan pasif. Bentuk aktif menyimpan berpasangan dengan disimpan.","Folder kelas menunjukkan tempat, jadi kata depan di ditulis terpisah.","Hasilnya “Berkas itu disimpan di folder kelas.”","Bagaimana menulis di pada kalimat “Laporan ...periksa ...lab”?"]},
         heading: "3.1 Kemampuan Berbahasa & 3.2 Sejarah Ejaan (1901–2022)",
         type: "flow",
         steps: [
@@ -308,9 +311,9 @@ window.PORTAL_DATA.modules.bindo = [
       { front: "4 Aspek EYD pada Tugas Medsos", back: "Penulisan huruf, Penulisan kata, Pemakaian tanda baca, dan Pemakaian unsur serapan." }
     ],
     quiz: [
-      { q: "Pedoman ejaan resmi terbaru Bahasa Indonesia yang ditetapkan pada tahun 2022 adalah...", opts: ["A. Ejaan Soewandi","B. Ejaan Malindo","C. Ejaan Van Ophuijsen","D. EYD Edisi V"], ans: "D", exp: "Setelah EBI (2015), pemerintah merilis EYD Edisi V pada 2022." },
+      { q: "Pedoman ejaan resmi terbaru Bahasa Indonesia yang ditetapkan pada tahun 2022 adalah...", opts: ["A. Ejaan Soewandi","B. Ejaan Malindo","C. Ejaan Van Ophuijsen","D. EYD Edisi V"], ans: "D", why: ["Ejaan Soewandi merupakan pedoman terdahulu yang dikenal sebagai Ejaan Republik.","Malindo adalah rancangan penyatuan ejaan, bukan pedoman edisi terkini pada modul.","Ejaan Van Ophuijsen mendahului Ejaan Republik.",""], exp: "Setelah EBI (2015), pemerintah merilis EYD Edisi V pada 2022." },
       { q: "Penulisan pasangan awalan dan kata depan yang BENAR sesuai EYD V adalah...", opts: ["A. dijual dan kesana","B. di jual dan kesana","C. dijual dan ke sana","D. di jual dan ke sana"], ans: "C", exp: "Awalan pasif 'dijual' serangkai; kata depan arah 'ke sana' dipisah." },
-      { q: "Mengapa ungkapan 'serabut optik' dan 'antarwajah' ditolak meski bersinonim secara kamus?", opts: ["A. Kurang panjang","B. Tidak memakai huruf kapital","C. Hanya dipakai di lisan","D. Tidak sesuai kaidah kelaziman pemakaian (diksi)"], ans: "D", exp: "Diksi menuntut ketepatan pasangan kata sekaligus kelaziman." },
+      { q: "Mengapa ungkapan 'serabut optik' dan 'antarwajah' ditolak meski bersinonim secara kamus?", opts: ["A. Kurang panjang","B. Tidak memakai huruf kapital","C. Hanya dipakai di lisan","D. Diksinya tidak lazim"], ans: "D", exp: "Diksi menuntut ketepatan pasangan kata sekaligus kelaziman." },
       { q: "Manakah bentuk baku kata ulang dan serapan yang tepat dari analisis komentar TikTok?", opts: ["A. ibu-ibu memakai sweter","B. ibu2 memakai sweter","C. ibu-ibu memakai switer","D. ibu2 memakai switer"], ans: "A", exp: "Kata ulang memakai tanda hubung (-) dan serapan baku KBBI adalah 'sweter'." }
     ],
     essays: [
@@ -410,8 +413,8 @@ window.PORTAL_DATA.modules.bindo = [
     ],
     quiz: [
       { q: "Kalimat 'Pekerjaannya meliputi pembelian buku, membuat katalog, dan mengaturnya' melanggar kriteria...", opts: ["A. Penekanan","B. Paralelisme","C. Penalaran","D. Variasi"], ans: "B", exp: "Mencampur bentuk nomina ('pembelian') dengan verba ('membuat', 'mengaturnya')." },
-      { q: "Kalimat 'Banyak para korban yang kehilangan rumah' tidak efektif karena...", opts: ["A. Pemakaian penanda jamak tumpang tindih (banyak + para)","B. Kurang tanda tanya","C. Tidak ada subjek","D. Terlalu pendek"], ans: "A", exp: "Cukup 'Banyak korban' atau 'Para korban'." },
-      { q: "Penggunaan partikel -lah, pun, dan -kah ('Pilihlah a, b, atau c!') merupakan teknik...", opts: ["A. Redundansi","B. Penekanan","C. Diksi","D. Penalaran"], ans: "B", exp: "Partikel penekanan menonjolkan unsur penting kalimat." },
+      { q: "Kalimat 'Banyak para korban yang kehilangan rumah' tidak efektif karena...", opts: ["A. Dua penanda jamak","B. Kurang tanda tanya","C. Tidak ada subjek","D. Terlalu pendek"], ans: "A", exp: "Cukup 'Banyak korban' atau 'Para korban'." },
+      { q: "Penggunaan partikel -lah, pun, dan -kah ('Pilihlah a, b, atau c!') merupakan teknik...", opts: ["A. Redundansi","B. Penekanan","C. Diksi","D. Penalaran"], ans: "B", why: ["Partikel pada contoh memberi tekanan, bukan mengulang makna secara sia-sia.","","Diksi menyangkut pilihan kata secara luas. Pertanyaan menyorot fungsi khusus partikel.","Penalaran menghubungkan premis dengan simpulan, bukan menonjolkan kata perintah."], exp: "Partikel penekanan menonjolkan unsur penting kalimat." },
       { q: "Manakah perbaikan yang TEPAT untuk 'Saya sudah baca modul itu'?", opts: ["A. Sudah saya baca modul itu (atau: Saya sudah membaca modul itu)","B. Saya telah baca modul itu","C. Saya baca sudah modul itu","D. Sudah baca saya modul itu"], ans: "A", exp: "Keterangan aspek harus serasi dengan bentuk aktif (me-) atau pola pasif terikat (sudah saya baca)." }
     ],
     essays: [
@@ -437,6 +440,7 @@ window.PORTAL_DATA.modules.bindo = [
     ],
     sections: [
       {
+        workedExample: {"title":"Bedakan tujuan dua teks","problem":"Dua teks membahas printer. Satu menjelaskan cara kerjanya, satu memandu pengguna mencetak.","steps":["Tentukan keluaran yang diharapkan dari pembaca, memahami mekanisme atau melakukan tindakan.","Teks pertama menjelaskan hubungan sebab dan akibat. Teks kedua mengurutkan tindakan pengguna.","Klasifikasikan teks pertama sebagai eksplanasi dan kedua sebagai prosedur berdasarkan tujuan dominannya.","Apakah adanya urutan waktu saja cukup untuk menyebut teks sebagai prosedur?"]},
         heading: "5.1 Konsep Genre, Perkembangan Klasifikasi & Unsur Wacana",
         type: "cards",
         items: [
@@ -481,8 +485,8 @@ window.PORTAL_DATA.modules.bindo = [
     ],
     quiz: [
       { q: "Teks yang bertujuan meyakinkan pembaca melalui opini SEPIHAK dengan struktur Tesis–Argumentasi–Rekomendasi adalah...", opts: ["A. Prosedur","B. Eksposisi","C. Narasi","D. Rekon"], ans: "B", exp: "Eksposisi menyajikan posisi sepihak disertai alasan dan saran." },
-      { q: "Teks yang membahas 'semua gajah secara umum' (bukan satu gajah di tempat tertentu) tergolong...", opts: ["A. Laporan (Report)","B. Anekdot","C. Prosedur","D. Deskripsi"], ans: "A", exp: "Generalisasi membedakan teks Laporan dari teks Deskripsi." },
-      { q: "Struktur Issue – Argument for / against – Conclusion merupakan ciri khas teks...", opts: ["A. Narasi","B. Rekon","C. Diskusi","D. Prosedur"], ans: "C", exp: "Teks diskusi menimbang dua sudut pandang berbeda sebelum menyimpulkan." },
+      { q: "Teks yang membahas 'semua gajah secara umum' (bukan satu gajah di tempat tertentu) tergolong...", opts: ["A. Laporan","B. Anekdot","C. Prosedur","D. Deskripsi"], ans: "A", exp: "Generalisasi membedakan teks Laporan dari teks Deskripsi." },
+      { q: "Struktur Issue – Argument for / against – Conclusion merupakan ciri khas teks...", opts: ["A. Narasi","B. Rekon","C. Diskusi","D. Prosedur"], ans: "C", why: ["Narasi menggerakkan cerita melalui rangkaian peristiwa.","Rekon menceritakan kembali kejadian menurut waktu, bukan dua sisi isu.","","Prosedur mengurutkan tindakan untuk mencapai tujuan."], exp: "Teks diskusi menimbang dua sudut pandang berbeda sebelum menyimpulkan." },
       { q: "Tiga bagian pokok dalam struktur teks Prosedur adalah...", opts: ["A. Tujuan, Bahan, Langkah-langkah","B. Orientasi, Komplikasi, Resolusi","C. Tesis, Kontra, Saran","D. Issue, Event, Moral"], ans: "A", exp: "Prosedur menjelaskan target, alat/bahan, dan urutan step." }
     ],
     essays: [
@@ -508,6 +512,7 @@ window.PORTAL_DATA.modules.bindo = [
     ],
     sections: [
       {
+        workedExample: {"title":"Bangun kerangka dari pertanyaan","problem":"Makalah membahas penyebab keterlambatan pengumpulan tugas pada satu kelas.","steps":["Di pendahuluan, batasi kelas, periode dan rumusan masalah.","Di pembahasan, kelompokkan bukti menurut faktor, misalnya kendala akses dan perencanaan waktu. Pisahkan data dari dugaan.","Di penutup, jawab rumusan masalah berdasarkan bukti yang telah disajikan tanpa menambah penyebab baru.","Bagian mana yang harus diperbaiki jika simpulan menyebut faktor yang belum dibahas?"]},
         heading: "6.1 Menulis Akademik: 5 Langkah & Bagan Kerangka",
         type: "flow",
         steps: [
@@ -541,9 +546,9 @@ window.PORTAL_DATA.modules.bindo = [
     ],
     quiz: [
       { q: "Perbedaan mendasar antara 'menulis' dan 'mengarang' menurut catatan kuliah adalah...", opts: ["A. Mengarang khusus dosen","B. Menulis berbasis fakta, mengarang berbasis fiksi/imajinasi","C. Keduanya identik","D. Menulis memakai pena, mengarang memakai laptop"], ans: "B", exp: "Tulisan akademik berpijak pada fakta & data." },
-      { q: "Jenis makalah yang mengambil sikap kritis atau kajian teoretis terhadap suatu kebijakan disebut...", opts: ["A. Prakata","B. Makalah biasa","C. Makalah posisi","D. Anekdot"], ans: "C", exp: "Makalah posisi menguraikan argumen teoretis dan keberpihakan akademik." },
-      { q: "Urutan sistematika makalah yang BENAR adalah...", opts: ["A. Judul -> Abstrak -> Pendahuluan -> Tubuh Utama -> Penutup -> Daftar Pustaka","B. Judul -> Penutup -> Abstrak -> Tubuh Utama -> Daftar Pustaka","C. Abstrak -> Judul -> Daftar Pustaka -> Pendahuluan","D. Pendahuluan -> Judul -> Penutup"], ans: "A", exp: "Alur baku bergerak dari judul dan abstrak hingga penutup dan pustaka." },
-      { q: "Kegiatan memeriksa ketepatan bahasa, kesesuaian data, dan konsistensi argumen terjadi pada tahap...", opts: ["A. Mencetak sampul","B. Mereview / merevisi","C. Mengisi absensi","D. Menentukan tema"], ans: "B", exp: "Revisi menyempurnakan draf sebelum menjadi naskah akhir." }
+      { q: "Jenis makalah yang mengambil sikap kritis atau kajian teoretis terhadap suatu kebijakan disebut...", opts: ["A. Prakata","B. Makalah biasa","C. Makalah posisi","D. Anekdot"], ans: "C", why: ["Prakata adalah bagian pengantar karya, bukan jenis makalah berdasarkan sikap penulis.","Makalah biasa dapat memaparkan topik tanpa membela posisi tertentu.","","Anekdot menyampaikan peristiwa singkat, bukan pembelaan akademik atas kebijakan."], exp: "Makalah posisi menguraikan argumen teoretis dan keberpihakan akademik." },
+      { q: "Urutan sistematika makalah yang BENAR adalah...", opts: ["A. Judul → Abstrak → Pendahuluan → Isi → Penutup → Referensi","B. Judul -> Penutup -> Abstrak -> Tubuh Utama -> Daftar Pustaka","C. Abstrak -> Judul -> Daftar Pustaka -> Pendahuluan","D. Pendahuluan -> Judul -> Penutup"], ans: "A", exp: "Alur baku bergerak dari judul dan abstrak hingga penutup dan pustaka." },
+      { q: "Kegiatan memeriksa ketepatan bahasa, kesesuaian data, dan konsistensi argumen terjadi pada tahap...", opts: ["A. Mencetak sampul","B. Revisi naskah","C. Mengisi absensi","D. Menentukan tema"], ans: "B", exp: "Revisi menyempurnakan draf sebelum menjadi naskah akhir." }
     ],
     essays: [
       {
@@ -624,7 +629,7 @@ window.PORTAL_DATA.modules.bindo = [
     ],
     quiz: [
       { q: "Menurut kaidah baku KBBI, tulisan pengantar di awal laporan yang ditulis langsung oleh PENULISNYA sendiri disebut...", opts: ["A. Prakata","B. Bibliografi","C. Kata Pengantar","D. Indeks"], ans: "A", exp: "Menurut KBBI, Prakata (Preface) ditulis penulis; Kata Pengantar (Foreword) ditulis pihak ketiga. Catatan: pada salah satu berkas rujukan kuliah (Sumber 1), kedua istilah ini sempat tertukar — acuan baku tetap mengikuti KBBI." },
-      { q: "Bagian yang umumnya memadatkan karya ilmiah ke dalam 150–250 kata mengikuti pola IMRaD disertai kata kunci adalah...", opts: ["A. Ringkasan bab","B. Daftar isi","C. Prakata","D. Abstrak"], ans: "D", exp: "Abstrak bersifat standalone untuk penelusuran ilmiah (IEEE/SINTA/Scopus)." },
+      { q: "Bagian yang umumnya memadatkan karya ilmiah ke dalam 150–250 kata mengikuti pola IMRaD disertai kata kunci adalah...", opts: ["A. Ringkasan bab","B. Daftar isi","C. Prakata","D. Abstrak"], ans: "D", why: ["Ringkasan bab hanya mencakup satu bagian, sedangkan soal meminta gambaran seluruh karya.","Daftar isi menunjukkan letak bagian tanpa merangkum temuan.","Prakata menjelaskan latar penyusunan dan ucapan pengantar, bukan inti metode dan hasil.",""], exp: "Abstrak bersifat standalone untuk penelusuran ilmiah (IEEE/SINTA/Scopus)." },
       { q: "Manakah judul karya ilmiah yang PALING baik dan denotatif?", opts: ["A. Faktor yang Memengaruhi","B. Pengaman Pintu dari Tamu Tak Diundang","C. Fungsi Dioda Sebagai Penguat Arus","D. Badai Pasti Berlalu di Server Kampus"], ans: "C", exp: "Judul C lugas, spesifik, jelas, dan denotatif." },
       { q: "Berikut yang merupakan komponen WAJIB (selalu ada) dalam karya ilmiah adalah...", opts: ["A. Lampiran foto","B. Indeks","C. Glosarium","D. Judul, Pendahuluan, Tubuh Utama, Penutup"], ans: "D", exp: "Keempat bagian itu selalu ada, sedangkan daftar isi/abstrak/pustaka menyesuaikan jenis naskah." }
     ],
@@ -651,6 +656,7 @@ window.PORTAL_DATA.modules.bindo = [
     ],
     sections: [
       {
+        workedExample: {"title":"Hubungkan tujuan dan metode proposal","problem":"Tim ingin menilai kemudahan penggunaan formulir pendaftaran.","steps":["Ubah tujuan umum menjadi tugas terukur, misalnya mengirim formulir tanpa bantuan.","Rancang pengamatan dengan instruksi seragam dan catat waktu, kesalahan serta keberhasilan.","Usulkan tabel hasil berisi jumlah peserta yang berhasil dari seluruh peserta. Jangan menulis hasil seolah penelitian sudah selesai.","Apakah jumlah kunjungan saja dapat menunjukkan keberhasilan mengisi formulir?"]},
         heading: "8.1 Jenis Usulan & 8.2 Pemetaan 7 Unsur ke Sistematika Proposal",
         type: "table",
         headers: ["No", "Unsur Usulan Kegiatan Ilmiah", "Posisi Bab", "Fokus"],
@@ -684,7 +690,7 @@ window.PORTAL_DATA.modules.bindo = [
       { front: "Software Pengelola Referensi (Sumber 2)", back: "Mendeley Reference Manager dan Zotero." }
     ],
     quiz: [
-      { q: "Unsur 'Tinjauan pustaka dan landasan teoretis' dalam sistematika proposal ilmiah ditempatkan pada...", opts: ["A. BAB I","B. BAB III","C. BAB II","D. RAB"], ans: "C", exp: "BAB I = Pendahuluan, BAB II = Tinjauan Pustaka/Landasan Teori, BAB III = Metodologi." },
+      { q: "Unsur 'Tinjauan pustaka dan landasan teoretis' dalam sistematika proposal ilmiah ditempatkan pada...", opts: ["A. BAB I","B. BAB III","C. BAB II","D. RAB"], ans: "C", why: ["Dalam susunan di modul, Bab I memperkenalkan masalah dan tujuan.","Bab III menjelaskan cara penelitian dilakukan setelah kajian teori.","","RAB menguraikan biaya, bukan pustaka pendukung."], exp: "BAB I = Pendahuluan, BAB II = Tinjauan Pustaka/Landasan Teori, BAB III = Metodologi." },
       { q: "Manakah kata kerja KONKRET yang tepat untuk menuliskan tujuan penelitian rancang bangun?", opts: ["A. Merancang dan menguji","B. Merasakan","C. Mengira-ngira","D. Mengetahui saja"], ans: "A", exp: "Tujuan harus terukur dengan verba tindakan konkret." },
       { q: "Bagian yang disebut 'mutlak harus ada' pada akhir usulan agar sumber teori dapat ditelusuri pembaca adalah...", opts: ["A. Iklan sponsor","B. Kata mutiara","C. Sampul berwarna","D. Daftar Pustaka"], ans: "D", exp: "Daftar pustaka membuktikan keterlacakan dan etika akademik." },
       { q: "Proposal untuk menyelenggarakan seminar nasional kampus tergolong jenis usulan...", opts: ["A. Ilmiah murni","B. Teknis","C. Fiksi","D. Anekdot"], ans: "B", exp: "Proposal teknis berhubungan dengan penyelenggaraan kegiatan/seremonial." }
@@ -763,10 +769,10 @@ window.PORTAL_DATA.modules.bindo = [
       { front: "3 Tujuan Diskusi", back: "Logis → Konsultasi; Manusiawi → Pengakuan; Diskusi → Informasi." }
     ],
     quiz: [
-      { q: "Manakah yang BUKAN merupakan tugas moderator dalam forum diskusi?", opts: ["A. Menjaga jalannya diskusi agar tertib","B. Menyimpulkan & menyiapkan laporan","C. Memihak salah satu peserta yang paling vokal","D. Menjelaskan tujuan diskusi"], ans: "C", exp: "Moderator wajib bersikap netral dan tidak memihak." },
-      { q: "Kalimat penyampaian keberatan yang paling santun dan akademik adalah...", opts: ["A. \"Tidak masuk akal.\"","B. \"Saran kamu salah total!\"","C. \"Saya kira mungkin ada pilihan lain yang minim hambatan.\"","D. \"Diam dulu, saya yang benar.\""], ans: "C", exp: "Keberatan disampaikan santun disertai alasan atau bukti." },
-      { q: "Salah satu saran penyaji di Bab 9 agar kredibilitas tetap terjaga saat membuka presentasi adalah...", opts: ["A. Membaca seluruh teks slide tanpa melihat audiens","B. Mengeluarkan humor berlebihan","C. Tidak merendahkan diri dengan ungkapan 'saya baru belajar'","D. Mengabaikan fasilitas ruangan"], ans: "C", exp: "Presentasi memerlukan rasa percaya diri dan persiapan matang." },
-      { q: "Hal pertama yang wajib dipelajari penyaji sebelum menentukan gaya dan kedalaman materi presentasi adalah...", opts: ["A. Merk sepatu panitia","B. Warna dinding koridor","C. Harga meja","D. Latar belakang audiens"], ans: "D", exp: "Mengenali audiens memastikan pesan tepat sasaran dan tidak membosankan." }
+      { q: "Manakah yang BUKAN merupakan tugas moderator dalam forum diskusi?", opts: ["A. Menjaga jalannya diskusi agar tertib","B. Menyimpulkan & menyiapkan laporan","C. Memihak peserta paling vokal","D. Menjelaskan tujuan diskusi"], ans: "C", exp: "Moderator wajib bersikap netral dan tidak memihak." },
+      { q: "Kalimat penyampaian keberatan yang paling santun dan akademik adalah...", opts: ["A. \"Tidak masuk akal.\"","B. \"Saran kamu salah total!\"","C. \"Bolehkah saya mengusulkan alternatif yang lebih mudah diterapkan?\"","D. \"Diam dulu, saya yang benar.\""], ans: "C", exp: "Keberatan disampaikan santun disertai alasan atau bukti." },
+      { q: "Salah satu saran penyaji di Bab 9 agar kredibilitas tetap terjaga saat membuka presentasi adalah...", opts: ["A. Membaca seluruh teks slide tanpa melihat audiens","B. Mengeluarkan humor berlebihan","C. Menghindari ucapan yang merendahkan diri","D. Mengabaikan fasilitas ruangan"], ans: "C", exp: "Presentasi memerlukan rasa percaya diri dan persiapan matang." },
+      { q: "Hal pertama yang wajib dipelajari penyaji sebelum menentukan gaya dan kedalaman materi presentasi adalah...", opts: ["A. Merk sepatu panitia","B. Warna dinding koridor","C. Harga meja","D. Latar audiens"], ans: "D", why: ["Merek sepatu panitia tidak menunjukkan pengetahuan awal peserta.","Warna koridor tidak memberi informasi tentang kedalaman materi yang diperlukan.","Biaya meja berkaitan dengan logistik dan tidak menentukan kebutuhan peserta.",""], exp: "Mengenali audiens memastikan pesan tepat sasaran dan tidak membosankan." }
     ],
     essays: [
       {

@@ -64,6 +64,7 @@ window.PORTAL_DATA.modules.arkom = [
     ],
     sections: [
       {
+        workedExample: {"title":"Dua CPU dengan instruksi sama","problem":"CPU A dan B menjalankan instruksi ADD yang sama tetapi waktu eksekusinya berbeda.","steps":["Tentukan hal yang dilihat pemrogram, yaitu operasi, operand dan hasil ADD.","Bandingkan cara mewujudkannya, misalnya susunan unit eksekusi dan pipeline.","Instruksi yang sama menunjukkan kesamaan pada aspek arsitektur ini. Susunan unit merupakan aspek organisasi.","Apakah perbedaan waktu saja membuktikan set instruksinya berbeda?"]},
         heading: "Organisasi vs Arsitektur Komputer",
         type: "table",
         headers: ["Aspek", "Arsitektur Komputer (Stallings)", "Organisasi Komputer (Tanenbaum)"],
@@ -93,10 +94,10 @@ window.PORTAL_DATA.modules.arkom = [
       { front: "4 Fungsi Dasar Komputer", back: "Pengolahan data, penyimpanan data, pemindahan data, dan kendali (control)." }
     ],
     quiz: [
-      { q: "Contoh atribut yang termasuk dalam kajian ARSITEKTUR komputer (bukan sekadar organisasi) adalah...", opts: ["A. Set instruksi dan jumlah bit representasi data","B. Jenis kabel sinyal kontrol","C. Teknologi kapasitor RAM","D. Warna PCB motherboard"], ans: "A", exp: "Arsitektur mencakup atribut yang berdampak langsung bagi programmer." },
+      { q: "Contoh atribut yang termasuk dalam kajian ARSITEKTUR komputer (bukan sekadar organisasi) adalah...", opts: ["A. Set instruksi CPU","B. Jenis kabel sinyal kontrol","C. Teknologi kapasitor RAM","D. Warna PCB motherboard"], ans: "A", exp: "Arsitektur mencakup atribut yang berdampak langsung bagi programmer." },
       { q: "Pabrik CPU membuat dua seri prosesor dengan set instruksi sama tetapi teknologi cache berbeda. Hal ini menunjukkan...", opts: ["A. Keduanya berbeda total","B. Bukan komputer multi-level","C. Arsitektur berbeda, organisasi sama","D. Arsitektur sama, organisasi berbeda"], ans: "D", exp: "Arsitektur x86 bertahan sama sementara organisasi internal berkembang." },
-      { q: "Tujuan utama memandang komputer sebagai mesin multi-level adalah...", opts: ["A. Mengatasi kompleksitas melalui lapisan abstraksi berjenjang","B. Menghindari penggunaan biner","C. Menambah konsumsi listrik","D. Menghapus kebutuhan memori"], ans: "A", exp: "Abstraksi membuat tiap lapisan fokus pada tugasnya sendiri." },
-      { q: "Manakah yang BUKAN termasuk 4 fungsi pokok komputer?", opts: ["A. Pengolahan data","B. Penyimpanan data","C. Pencetakan warna","D. Pemindahan data"], ans: "C", exp: "Empat fungsi dasar adalah data processing, storage, movement, dan control." }
+      { q: "Tujuan utama memandang komputer sebagai mesin multi-level adalah...", opts: ["A. Memecah kerumitan per lapis","B. Menghindari penggunaan biner","C. Menambah konsumsi listrik","D. Menghapus kebutuhan memori"], ans: "A", exp: "Abstraksi membuat tiap lapisan fokus pada tugasnya sendiri." },
+      { q: "Manakah yang BUKAN termasuk 4 fungsi pokok komputer?", opts: ["A. Pengolahan data","B. Penyimpanan data","C. Pencetakan warna","D. Pemindahan data"], ans: "C", why: ["Pengolahan mengubah masukan menjadi hasil, jadi termasuk fungsi pokok.","Penyimpanan mempertahankan data untuk digunakan kembali, termasuk fungsi pokok.","","Pemindahan data menghubungkan komputer dengan lingkungannya, termasuk fungsi pokok."], exp: "Empat fungsi dasar adalah data processing, storage, movement, dan control." }
     ],
     essays: [
       {
@@ -121,6 +122,7 @@ window.PORTAL_DATA.modules.arkom = [
     ],
     sections: [
       {
+        workedExample: {"title":"Bandingkan waktu CPU","problem":"Dua mesin menjalankan satu juta instruksi. A memakai 2 siklus per instruksi pada 1 GHz, B memakai 3 pada 2 GHz.","steps":["Kalikan jumlah instruksi dengan siklus rata-rata. A memerlukan 2 juta siklus dan B 3 juta.","Bagi dengan frekuensi masing-masing. A membutuhkan 2 ms dan B 1,5 ms.","B menyelesaikan tugas dalam waktu 25% lebih singkat, meskipun memakai lebih banyak siklus.","Mengapa frekuensi dua kali lipat tidak langsung membagi dua waktu?"]},
         heading: "Ringkasan Generasi Teknologi Komputer Elektronik",
         type: "table",
         headers: ["Generasi", "Komponen Utama", "Ciri Khas"],
@@ -151,10 +153,10 @@ window.PORTAL_DATA.modules.arkom = [
       { front: "Asal istilah 'computer' awal", back: "Profesi manusia yang pekerjaannya menghitung tabel navigasi, kalender, dan astronomi secara manual." }
     ],
     quiz: [
-      { q: "Komponen elektronik utama yang menggantikan tabung vakum pada komputer generasi kedua adalah...", opts: ["A. Vacuum diode","B. Disk optik","C. Sempoa","D. Transistor"], ans: "D", exp: "Transistor memangkas ukuran, panas, dan daya secara drastis dibanding tabung vakum." },
+      { q: "Komponen elektronik utama yang menggantikan tabung vakum pada komputer generasi kedua adalah...", opts: ["A. Vacuum diode","B. Disk optik","C. Sempoa","D. Transistor"], ans: "D", why: ["Dioda vakum masih menggunakan teknologi tabung yang digantikan.","Disk optik adalah media penyimpanan, bukan komponen sakelar elektronik.","Sempoa merupakan alat hitung mekanis yang mendahului komputer elektronik.",""], exp: "Transistor memangkas ukuran, panas, dan daya secara drastis dibanding tabung vakum." },
       { q: "Prinsip utama arsitektur IAS (Von Neumann) adalah...", opts: ["A. Unit kendali beroperasi tanpa memerlukan unit aritmetika dan register","B. Memori instruksi dan memori data selalu terpisah secara fisik","C. Data dan program disimpan di memori utama bersama (stored-program)","D. Instruksi dibaca langsung dari kartu berlubang tanpa memori utama"], ans: "C", exp: "Stored-program memungkinkan komputer diprogram ulang lewat memori." },
       { q: "Teknik CPU yang mengeksekusi tahap instruksi berbeda secara tumpang tindih layaknya jalur perakitan disebut...", opts: ["A. Defragmenting","B. Polling","C. Spooling","D. Pipelining"], ans: "D", exp: "Pipelining meningkatkan jumlah instruksi selesai per satuan waktu." },
-      { q: "Teknologi memori cepat yang menjembatani kesenjangan kecepatan antara CPU dan RAM utama adalah...", opts: ["A. DVD-ROM","B. Flashdisk USB","C. Cache Memory (SRAM)","D. Pita magnetik"], ans: "C", exp: "Cache L1/L2/L3 menyimpan data yang sering diakses tepat di dekat core CPU." }
+      { q: "Teknologi memori cepat yang menjembatani kesenjangan kecepatan antara CPU dan RAM utama adalah...", opts: ["A. DVD-ROM","B. Flashdisk USB","C. Cache","D. Pita magnetik"], ans: "C", exp: "Cache L1/L2/L3 menyimpan data yang sering diakses tepat di dekat core CPU." }
     ],
     essays: [
       {
@@ -179,6 +181,7 @@ window.PORTAL_DATA.modules.arkom = [
     ],
     sections: [
       {
+        workedExample: {"title":"Telusuri keluaran komputer","problem":"Dokumen tampil pada monitor lalu dicetak di kertas.","steps":["Kenali masukan berupa isi dokumen dan perintah cetak.","Monitor mengubah sinyal menjadi tampilan visual sementara. Printer menghasilkan salinan fisik.","Keduanya perangkat keluaran, tetapi media hasilnya berbeda. POST berlangsung saat awal mesin dinyalakan.","Mengapa berhasil melewati POST tidak menjamin dokumen bisa dicetak?"]},
         heading: "Golongan Perangkat Output & Subsistem",
         type: "cards",
         items: [
@@ -200,10 +203,10 @@ window.PORTAL_DATA.modules.arkom = [
       { front: "Peran Teknisi vs Programmer", back: "Teknisi merawat/memperbaiki hardware; programmer/analis merancang dan menulis perangkat lunak." }
     ],
     quiz: [
-      { q: "Manakah yang termasuk contoh perangkat output golongan HARDCOPY?", opts: ["A. Proyektor","B. Monitor IPS","C. Speaker Bluetooth","D. Printer Laser & Plotter"], ans: "D", exp: "Hardcopy menghasilkan keluaran fisik permanen di atas media cetak." },
+      { q: "Manakah yang termasuk contoh perangkat output golongan HARDCOPY?", opts: ["A. Proyektor","B. Monitor IPS","C. Speaker Bluetooth","D. Printer Laser & Plotter"], ans: "D", why: ["Proyektor menampilkan cahaya pada layar tanpa meninggalkan cetakan.","Monitor IPS memperlihatkan gambar digital yang berubah mengikuti sinyal.","Speaker menghasilkan suara tanpa menghasilkan media cetak.",""], exp: "Hardcopy menghasilkan keluaran fisik permanen di atas media cetak." },
       { q: "Pengecekan awal yang dijalankan ROM BIOS tepat saat tombol power ditekan disebut...", opts: ["A. Power-On Self-Test (POST)","B. Direct Memory Access (DMA)","C. Basic Input/Output Sync (BIOS)","D. Interrupt Request Check (IRQ)"], ans: "A", exp: "POST memastikan komponen inti berfungsi normal sebelum menyerahkan boot ke OS." },
       { q: "Berikut ini yang merupakan subsistem Brainware dalam sistem komputer adalah...", opts: ["A. Kernel sistem operasi dan driver periferal","B. Kabel data SATA, konektor ATX, dan kipas casing","C. Operator, teknisi, programmer, dan analis sistem","D. Motherboard, prosesor, dan catu daya (PSU)"], ans: "C", exp: "Brainware adalah manusia pengoperasi, pengelola, dan pengembang sistem." },
-      { q: "Jika PC menyala (kipas berputar) tetapi layar gelap dan BIOS berbunyi beep berulang, langkah cek paling awal adalah...", opts: ["A. Bersihkan mouse","B. Pasang ulang RAM dan cek koneksi kartu grafis/monitor","C. Ganti wallpaper","D. Install ulang browser"], ans: "B", exp: "Kode beep POST biasanya mengindikasikan kegagalan deteksi RAM atau display adapter." }
+      { q: "Jika PC menyala (kipas berputar) tetapi layar gelap dan BIOS berbunyi beep berulang, langkah cek paling awal adalah...", opts: ["A. Bersihkan mouse","B. Periksa RAM dan video","C. Ganti wallpaper","D. Install ulang browser"], ans: "B", exp: "Kode beep POST biasanya mengindikasikan kegagalan deteksi RAM atau display adapter." }
     ],
     essays: [
       {
@@ -265,7 +268,7 @@ window.PORTAL_DATA.modules.arkom = [
       { front: "Fungsi Interupsi (Interrupt)", back: "Memungkinkan perangkat I/O atau kondisi khusus menghentikan sementara CPU agar efisien tanpa menunggu terus-menerus." }
     ],
     quiz: [
-      { q: "Register CPU yang bertugas menyimpan ALAMAT instruksi berikutnya yang akan diambil dari memori adalah...", opts: ["A. AC","B. IR","C. PC (Program Counter)","D. MBR"], ans: "C", exp: "PC (Program Counter) melacak alamat instruksi selanjutnya." },
+      { q: "Register CPU yang bertugas menyimpan ALAMAT instruksi berikutnya yang akan diambil dari memori adalah...", opts: ["A. AC","B. IR","C. PC","D. MBR"], ans: "C", why: ["Akumulator menyimpan hasil pengolahan sementara, bukan alamat instruksi selanjutnya.","IR menyimpan instruksi yang sedang diproses, bukan alamat instruksi berikutnya.","","MBR menampung isi transfer dari atau menuju memori, bukan penunjuk urutan eksekusi."], exp: "PC (Program Counter) melacak alamat instruksi selanjutnya." },
       { q: "Register yang menampung data sementara yang sedang dibaca dari atau ditulis ke memori utama adalah...", opts: ["A. PC (Program Counter Register)","B. MBR (Memory Buffer Register)","C. IR (Instruction Register)","D. MAR (Memory Address Register)"], ans: "B", exp: "MAR berisi alamat, sedangkan MBR berisi datanya." },
       { q: "Jika instruksi 1560 berarti opcode 1 (Load Mem -> AC) pada alamat 560 yang berisi 0003, maka isi AC menjadi...", opts: ["A. 0001","B. 0560","C. 0003","D. 1560"], ans: "C", exp: "Instruksi menyalin DATA di alamat 560, bukan angka alamatnya." },
       { q: "Pada contoh soal UTS TI (453: 1562 lalu 454: 5563 dengan Mem[562]=2, Mem[563]=2), nilai akhir AC adalah...", opts: ["A. 0002","B. 0004","C. 0003","D. 0005"], ans: "B", exp: "Load 2 ke AC lalu Add 2 ke AC menghasilkan 0004." }
@@ -293,6 +296,7 @@ window.PORTAL_DATA.modules.arkom = [
     ],
     sections: [
       {
+        workedExample: {"title":"Bedakan tiga jalur bus","problem":"CPU membaca nilai 42 dari alamat 12 dalam model bus sederhana.","steps":["Alamat 12 menunjukkan lokasi tujuan dan dikirim melalui jalur alamat.","Sinyal baca pada jalur kontrol memberi tahu memori arah operasi.","Nilai 42 dikirim ke CPU melalui jalur data.","Jika CPU menulis 42 ke alamat yang sama, bagian mana yang berubah?"]},
         heading: "3 Kelompok Saluran Sistem Bus",
         type: "cards",
         items: [
@@ -324,7 +328,7 @@ window.PORTAL_DATA.modules.arkom = [
       { front: "Data Bus vs Address Bus", back: "Data Bus dua arah (read/write); Address Bus satu arah dari CPU/master menuju memori/I/O." }
     ],
     quiz: [
-      { q: "Saluran bus yang berfungsi menentukan lokasi alamat memori yang akan dibaca atau ditulis CPU adalah...", opts: ["A. Address Bus","B. Power Bus","C. USB","D. Data Bus"], ans: "A", exp: "Address Bus membawa kode alamat tujuan." },
+      { q: "Saluran bus yang berfungsi menentukan lokasi alamat memori yang akan dibaca atau ditulis CPU adalah...", opts: ["A. Address Bus","B. Power Bus","C. USB","D. Data Bus"], ans: "A", why: ["","Jalur daya memasok energi, bukan lokasi tujuan.","USB adalah antarmuka periferal, bukan nama jalur alamat dalam model bus sistem.","Data bus membawa isi yang dipindahkan. Alamat menjawab ke mana isi itu dikirim."], exp: "Address Bus membawa kode alamat tujuan." },
       { q: "Lebar Data Bus sebesar 64-bit dibandingkan 32-bit berpengaruh langsung pada...", opts: ["A. Jumlah register kendali sinyal interupsi di modul I/O utama","B. Jumlah maksimal bit yang dikirim dalam satu siklus transfer","C. Kapasitas maksimal alamat memori fisik yang dapat ditunjuk CPU","D. Frekuensi clock dasar osilator internal pada chip prosesor"], ans: "B", exp: "Semakin lebar Data Bus, semakin banyak bit per siklus transfer. Total throughput transfer data juga dipengaruhi oleh frekuensi clock serta jumlah transfer per siklus." },
       { q: "Sinyal Memory Write, Interrupt Request, dan Clock dikirim melalui saluran...", opts: ["A. Address Bus","B. DisplayPort","C. Control Bus","D. Data Bus"], ans: "C", exp: "Control Bus mengatur sinyal kendali dan sinkronisasi waktu." },
       { q: "Komponen internal motherboard yang menjadi hub penghubung antara CPU, memori, dan antarmuka I/O adalah...", opts: ["A. Fan belakang","B. Printer","C. Casing","D. Chipset"], ans: "D", exp: "Chipset mencakup memory/bus/I/O controller." }
@@ -352,6 +356,7 @@ window.PORTAL_DATA.modules.arkom = [
     ],
     sections: [
       {
+        workedExample: {"title":"Hitung waktu akses rata-rata","problem":"Pemeriksaan cache memerlukan 2 ns. Saat gagal, akses memori menambah 50 ns. Tingkat hit 90%.","steps":["Dari 100 akses, 90 hit dan 10 miss.","Semua akses menghabiskan 100 × 2 ns. Sepuluh miss menambah 500 ns.","Total 700 ns dibagi 100 menghasilkan rata-rata 7 ns per akses.","Apa yang berubah jika angka 50 ns sudah termasuk pemeriksaan cache?"]},
         heading: "Hirarki Memori (Cepat & Mahal → Besar & Murah)",
         type: "flow",
         steps: [
@@ -383,8 +388,8 @@ window.PORTAL_DATA.modules.arkom = [
     quiz: [
       { q: "Tingkat memori yang memiliki kecepatan akses PALING tinggi namun kapasitas paling kecil adalah...", opts: ["A. Optical Disk","B. Register CPU","C. SSD NVMe","D. RAM DDR5"], ans: "B", exp: "Register berada langsung di inti prosesor." },
       { q: "Alasan utama Cache Memory memakai teknologi SRAM dibanding DRAM adalah...", opts: ["A. SRAM jauh lebih cepat dan tidak memerlukan siklus refresh terus-menerus","B. SRAM jauh lebih murah","C. SRAM bersifat permanen tanpa listrik","D. SRAM kapasitasnya terabyte"], ans: "A", exp: "Kecepatan akses SRAM sangat ideal mendampingi core CPU." },
-      { q: "Memori yang bersifat volatile adalah...", opts: ["A. Hard Disk","B. DVD-ROM","C. ROM BIOS","D. RAM utama"], ans: "D", exp: "Data RAM terhapus ketika listrik dimatikan." },
-      { q: "Mengapa kita tidak langsung mengganti seluruh RAM dengan Cache SRAM?", opts: ["A. SRAM lebih lambat dari HDD","B. SRAM tidak bisa menyimpan angka","C. Biaya per bit jauh lebih mahal, lebih panas, dan kepadatan lebih rendah","D. CPU melarang SRAM > 1 KB"], ans: "C", exp: "Hirarki menyeimbangkan biaya, kapasitas, dan kecepatan." }
+      { q: "Memori yang bersifat volatile adalah...", opts: ["A. Hard Disk","B. DVD-ROM","C. ROM BIOS","D. RAM utama"], ans: "D", why: ["Pola magnetik pada hard disk tetap ada setelah daya dimatikan.","DVD menyimpan pola yang dapat dibaca kembali tanpa mempertahankan daya.","Firmware di ROM tetap tersedia ketika komputer dinyalakan kembali.",""], exp: "Data RAM terhapus ketika listrik dimatikan." },
+      { q: "Mengapa kita tidak langsung mengganti seluruh RAM dengan Cache SRAM?", opts: ["A. SRAM lebih lambat dari HDD","B. SRAM tidak bisa menyimpan angka","C. Mahal dan kurang padat","D. CPU melarang SRAM > 1 KB"], ans: "C", exp: "Hirarki menyeimbangkan biaya, kapasitas, dan kecepatan." }
     ],
     essays: [
       {
@@ -440,9 +445,9 @@ window.PORTAL_DATA.modules.arkom = [
     ],
     quiz: [
       { q: "Manakah alasan UTAMA periferal tidak dihubungkan langsung ke system bus CPU?", opts: ["A. Jumlah pin konektor periferal terlalu sedikit untuk dipasang paralel","B. Beda metode operasi, kecepatan (~20 ns vs >100 ns), format, dan tegangan","C. Semua perangkat keluaran wajib melewati kartu grafis sebelum ke CPU","D. System bus CPU hanya dirancang membawa sinyal arus listrik bolak-balik"], ans: "B", exp: "Modul I/O menstandarkan komunikasi CPU dengan aneka ragam periferal." },
-      { q: "Teknik transfer I/O yang memungkinkan pemindahan blok data langsung antara periferal dan RAM tanpa melibatkan CPU di tiap byte adalah...", opts: ["A. Interrupt-Driven I/O","B. Power-On Self-Test (POST)","C. Programmed I/O (Polling)","D. Direct Memory Access (DMA)"], ans: "D", exp: "DMA membebaskan CPU saat menyalin blok data besar." },
-      { q: "Proses ketika CPU berhenti sejenak dari tugas utama untuk melayani periferal hanya setelah periferal mengirim sinyal siap disebut...", opts: ["A. Formatting","B. Interrupt-Driven I/O","C. Busy waiting","D. Pipelining"], ans: "B", exp: "Interupsi menghilangkan waktu tunggu sia-sia CPU (polling/busy waiting) karena periferal memberi sinyal saat siap dilayani." },
-      { q: "Fungsi data buffering pada modul I/O bertujuan mengatasi masalah...", opts: ["A. Perbedaan kecepatan CPU/memori dengan periferal","B. Kapasitas casing","C. Resolusi layar","D. Virus komputer"], ans: "A", exp: "Buffer menyeimbangkan laju kirim data yang tidak sama." }
+      { q: "Teknik transfer I/O yang memungkinkan pemindahan blok data langsung antara periferal dan RAM tanpa melibatkan CPU di tiap byte adalah...", opts: ["A. Interrupt-Driven I/O","B. Power-On Self-Test (POST)","C. Programmed I/O (Polling)","D. DMA"], ans: "D", exp: "DMA membebaskan CPU saat menyalin blok data besar." },
+      { q: "Proses ketika CPU berhenti sejenak dari tugas utama untuk melayani periferal hanya setelah periferal mengirim sinyal siap disebut...", opts: ["A. Formatting","B. Interupsi","C. Busy waiting","D. Pipelining"], ans: "B", why: ["Formatting menyiapkan media penyimpanan dan tidak menjelaskan respons CPU terhadap sinyal.","","Pada busy waiting, CPU terus memeriksa status alih-alih mengerjakan tugas lain.","Pipelining menumpangtindihkan tahap instruksi, bukan menangani permintaan perangkat."], exp: "Interupsi menghilangkan waktu tunggu sia-sia CPU (polling/busy waiting) karena periferal memberi sinyal saat siap dilayani." },
+      { q: "Fungsi data buffering pada modul I/O bertujuan mengatasi masalah...", opts: ["A. Selisih laju I/O","B. Kapasitas casing","C. Resolusi layar","D. Virus komputer"], ans: "A", exp: "Buffer menyeimbangkan laju kirim data yang tidak sama." }
     ],
     essays: [
       {
@@ -504,7 +509,7 @@ window.PORTAL_DATA.modules.arkom = [
     quiz: [
       { q: "Hasil konversi pecahan desimal 5,625₁₀ ke bilangan biner adalah...", opts: ["A. 110,101₂","B. 101,110₂","C. 101,101₂","D. 101,011₂"], ans: "C", exp: "5 = 101₂; 0,625 = 0,5 + 0,125 = 0,101₂." },
       { q: "Hasil konversi 110001111₂ ke heksadesimal (pengelompokan 4 bit dari kanan) adalah...", opts: ["A. 18F₁₆","B. 17F₁₆","C. 19E₁₆","D. C71₁₆"], ans: "A", exp: "0001=1, 1000=8, 1111=F → 18F₁₆." },
-      { q: "Hasil konversi EF₁₆ ke bilangan oktal adalah...", opts: ["A. 347₈","B. 367₈","C. 357₈","D. 257₈"], ans: "C", exp: "EF₁₆ = 11101111₂ → 011 101 111 = 357₈." },
+      { q: "Hasil konversi EF₁₆ ke bilangan oktal adalah...", opts: ["A. 347₈","B. 367₈","C. 357₈","D. 257₈"], ans: "C", why: ["347 oktal bernilai 231. Kelompok tengah seharusnya 101 biner, bukan 100.","367 oktal bernilai 247. Kelompok tengah 110 terlalu besar satu tingkat.","","257 oktal bernilai 175. Dua bit terdepan EF adalah 11, bukan 10."], exp: "EF₁₆ = 11101111₂ → 011 101 111 = 357₈." },
       { q: "Saat mengonversi pecahan 0,1011₂ ke desimal, nilai bobot bit paling kanan (ke-4 di belakang koma) adalah...", opts: ["A. 1/16 (0,0625)","B. 1/8 (0,125)","C. 1/32 (0,03125)","D. 1/4 (0,25)"], ans: "A", exp: "2⁻⁴ = 1/16 = 0,0625." }
     ],
     essays: [
@@ -563,7 +568,7 @@ window.PORTAL_DATA.modules.arkom = [
     quiz: [
       { q: "Gerbang logika yang menghasilkan output 1 HANYA ketika kedua inputnya bernilai BERBEDA adalah...", opts: ["A. XNOR","B. XOR","C. AND","D. OR"], ans: "B", exp: "XOR (Exclusive OR) aktif saat A ≠ B." },
       { q: "Output gerbang NAND untuk input A = 1 dan B = 1 adalah...", opts: ["A. 1","B. A","C. Tidak tentu","D. 0"], ans: "D", exp: "AND(1,1)=1, lalu dinegasikan menjadi 0." },
-      { q: "Bentuk paling sederhana dari fungsi Boolean f(x, y) = xy + x'y adalah...", opts: ["A. y","B. 1","C. 0","D. x"], ans: "A", exp: "y(x + x') = y(1) = y." },
+      { q: "Bentuk paling sederhana dari fungsi Boolean f(x, y) = xy + x'y adalah...", opts: ["A. y","B. 1","C. 0","D. x"], ans: "A", why: ["","Saat y nol, kedua suku nol. Hasil tidak selalu satu.","Saat y satu, salah satu dari x dan komplemennya pasti satu sehingga hasil tidak selalu nol.","Ambil x nol dan y satu. Suku kedua bernilai satu walau x nol."], exp: "y(x + x') = y(1) = y." },
       { q: "Gerbang yang hanya memiliki tepat satu saluran input (inverter) adalah...", opts: ["A. NOR","B. NOT","C. AND","D. XOR"], ans: "B", exp: "NOT membalik satu sinyal logika 0↔1." }
     ],
     essays: [
@@ -590,6 +595,7 @@ window.PORTAL_DATA.modules.arkom = [
     ],
     sections: [
       {
+        workedExample: {"title":"Kenali tahap kegagalan","problem":"Komputer menampilkan menu firmware dan daftar penyimpanan tetapi tidak memuat OS.","steps":["Catat apa yang sudah berhasil. Layar berfungsi dan firmware dapat dijalankan.","Bedakan drive yang terdeteksi dari entri boot yang valid. Keduanya tidak identik.","Bandingkan urutan boot dan keberadaan entri OS sebelum menyimpulkan drive rusak.","Mengapa langsung memasang ulang OS terlalu dini?"]},
         heading: "Alur Perakitan PC & Diagnosis Gangguan",
         type: "flow",
         steps: [
@@ -610,8 +616,8 @@ window.PORTAL_DATA.modules.arkom = [
       { front: "Langkah awal troubleshooting printer", back: "Cek daya/kabel, status antrean cetak (print spooler), kertas/tinta, lalu uji driver/test page." }
     ],
     quiz: [
-      { q: "Tujuan utama memasang standoff sebelum mengencangkan motherboard ke casing PC adalah...", opts: ["A. Mencegah korsleting jalur belakang PCB dengan pelat casing","B. Mempercepat Wi-Fi","C. Menambah kapasitas RAM","D. Memperindah lampu RGB"], ans: "A", exp: "Standoff memberi jarak aman antara solder bawah motherboard dan bodi logam casing." },
-      { q: "Driver perangkat keras yang sebaiknya diinstal paling awal setelah sistem operasi selesai dipasang adalah...", opts: ["A. Tema desktop","B. Webcam eksternal","C. Game","D. Driver Chipset motherboard"], ans: "D", exp: "Driver chipset membuat kontroler PCIe, USB, dan bus dikenali optimal." },
+      { q: "Tujuan utama memasang standoff sebelum mengencangkan motherboard ke casing PC adalah...", opts: ["A. Mencegah korsleting","B. Mempercepat Wi-Fi","C. Menambah kapasitas RAM","D. Memperindah lampu RGB"], ans: "A", exp: "Standoff memberi jarak aman antara solder bawah motherboard dan bodi logam casing." },
+      { q: "Driver perangkat keras yang sebaiknya diinstal paling awal setelah sistem operasi selesai dipasang adalah...", opts: ["A. Tema desktop","B. Webcam eksternal","C. Game","D. Chipset"], ans: "D", why: ["Tema mengubah tampilan, bukan cara sistem mengenali pengendali perangkat.","Webcam hanya satu periferal yang bergantung pada dukungan bus seperti USB.","Game adalah aplikasi, bukan driver untuk pengendali utama.",""], exp: "Driver chipset membuat kontroler PCIe, USB, dan bus dikenali optimal." },
       { q: "Jika PC baru dirakit mati total tanpa lampu indikator atau bunyi kipas, pemeriksaan pertama adalah...", opts: ["A. Kecepatan profil XMP RAM dan suhu pasta termal pada pendingin CPU","B. Pembaruan driver audio, versi BIOS, dan pengaturan resolusi monitor","C. Urutan boot pada UEFI serta kondisi partisi sistem di SSD NVMe","D. Sakelar PSU, kabel power, konektor 24-pin, dan front panel PWR_SW"], ans: "D", exp: "Tidak ada daya masuk umumnya bersumber dari jalur suplai listrik atau pin PWR_SW terpasang salah." },
       { q: "Gejala umum prosesor kepanasan akibat lupa melepas plastik pelindung heatsink (berlanjut dari thermal throttling hingga proteksi termal) adalah...", opts: ["A. Frekuensi clock naik otomatis agar panas cepat berpindah ke udara","B. PC melambat drastis (throttling) lalu mati mendadak (thermal shutdown)","C. Penggunaan kapasitas RAM berkurang setengah tanpa pesan peringatan","D. Kecepatan baca SSD turun tetapi suhu inti prosesor tetap stabil"], ans: "B", exp: "Thermal throttling memperlambat clock CPU saat suhu mendekati ambang batas. Bila panas tetap memuncak, CPU melakukan thermal shutdown (mati mendadak) untuk mencegah kerusakan." }
     ],

@@ -15,7 +15,7 @@
     title: 'TRK26',
     kelas: 'Prodi D4 TRK • Polines',
     semester: 'Semester 1 (Ganjil 2026/2027)',
-    version: '3.4.0-rc.1',
+    version: '3.4.0',
     creator: { name: 'Akhmad Muwaffaq', role: 'D4 TRK Polines', githubUrl: '', linkedinUrl: '' }
   }, DATA.portal);
 
@@ -1213,6 +1213,15 @@
 
   // ================= GLOBAL ACTIONS =================
   // Restore against the current bank only. Never use an imported answer key for grading.
+  function explainChoice(q, letter) {
+    const j = q.opts.findIndex(o => o.trim()[0] === letter);
+    if (j < 0 || letter === q.ans) return '';
+    const reason = q.why?.[j];
+    return reason
+      ? '<strong>Mengapa '+esc(letter)+' keliru?</strong> '+esc(reason)
+      : '<strong>Pilihanmu</strong> '+esc(q.opts[j])+'<br><strong>Bandingkan dengan</strong> '+esc(q.opts.find(o => o.trim()[0] === q.ans));
+  }
+
   function examPool(courseId) {
     return getModules(courseId).flatMap(m => (m.quiz || []).map((q,i) => ({
       ...q, modCode:m.code, modTitle:m.title, ref:JSON.stringify([m.id,i,q.q,q.opts,q.ans])
@@ -3305,9 +3314,10 @@
                 }).join('')}
               </div>
               <div class="quiz-exp ${st ? 'show' : ''}" aria-live="polite">
-                ${(q.why || []).map((reason,j) => {
-                  const letter = String.fromCharCode(65+j);
-                  return reason ? '<p data-reason="'+letter+'" '+(st?.choice===letter?'':'hidden')+'><strong>Mengapa '+letter+' keliru?</strong> '+esc(reason)+'</p>' : '';
+                ${q.opts.map(option => {
+                  const letter = option.trim()[0];
+                  const reason = explainChoice(q,letter);
+                  return reason ? '<p data-reason="'+letter+'" '+(st?.choice===letter?'':'hidden')+'>'+reason+'</p>' : '';
                 }).join('')}
                 <strong>Jawaban: ${esc(q.ans)}.</strong> ${esc(q.exp)}
                 <p class="think-again" ${!st || st.choice === st.correct ? 'hidden' : ''}>Sebelum mengulang, jelaskan dengan bahasamu sendiri mengapa pilihanmu berbeda dari jawaban yang tepat.</p>
@@ -3478,7 +3488,7 @@
                     return `<button type="button" class="${cls}" data-letter="${esc(letter)}" data-action="pick-exam-opt" data-q-idx="${i}" data-choice="${esc(letter)}">${esc(o)}</button>`;
                   }).join('')}
                 </div>
-                ${examSession.submitted ? `<div class="quiz-exp show">${picked === q.ans ? '✅' : '❌'} <strong>Kunci: ${esc(q.ans)}.</strong> ${esc(q.exp)}</div>` : ''}
+                ${examSession.submitted ? `<div class="quiz-exp show">${picked === q.ans ? '✅' : '❌'} ${picked && picked !== q.ans ? '<p>'+explainChoice(q,picked)+'</p>' : ''}<strong>Kunci: ${esc(q.ans)}.</strong> ${esc(q.exp)}</div>` : ''}
               </div>
             `;
           }).join('')}

@@ -127,9 +127,9 @@ window.PORTAL_DATA.modules.so = [
       { front: "ren vs mv", back: "ren hanya mengganti nama di Windows CMD; mv di Linux bisa mengganti nama sekaligus memindahkan file." }
     ],
     quiz: [
-      { q: "Program yang bertugas membaca teks perintah pengguna, memeriksa sintaks, lalu meneruskannya ke sistem operasi disebut...", opts: ["A. Command Interpreter / Shell","B. BIOS","C. Compiler Grafis","D. Motherboard"], ans: "A", exp: "Shell atau command interpreter menjadi jembatan antara teks perintah pengguna dengan layanan OS." },
-      { q: "Pernyataan yang paling tepat mengenai DOS dan Command Prompt Windows adalah...", opts: ["A. Command Prompt identik dengan kernel MS-DOS","B. DOS hanya ada di server Linux","C. DOS adalah keluarga OS teks historis, sedangkan CMD adalah interpreter di Windows","D. Keduanya sistem operasi yang berbeda vendor"], ans: "C", exp: "Praktikum 1 menegaskan bahwa DOS tidak sama dengan CMD Windows." },
-      { q: "Perintah Windows CMD untuk menampilkan isi file teks langsung di layar terminal adalah...", opts: ["A. list","B. type","C. show","D. printdir"], ans: "B", exp: "Perintah type <nama_file> menampilkan isi file teks (padanan cat di Linux)." },
+      { q: "Program yang bertugas membaca teks perintah pengguna, memeriksa sintaks, lalu meneruskannya ke sistem operasi disebut...", opts: ["A. Shell","B. BIOS","C. Compiler Grafis","D. Motherboard"], ans: "A", exp: "Shell atau command interpreter menjadi jembatan antara teks perintah pengguna dengan layanan OS." },
+      { q: "Pernyataan yang paling tepat mengenai DOS dan Command Prompt Windows adalah...", opts: ["A. Command Prompt identik dengan kernel MS-DOS","B. DOS hanya ada di server Linux","C. DOS adalah OS, CMD penerjemah perintah","D. Keduanya sistem operasi yang berbeda vendor"], ans: "C", exp: "Praktikum 1 menegaskan bahwa DOS tidak sama dengan CMD Windows." },
+      { q: "Perintah Windows CMD untuk menampilkan isi file teks langsung di layar terminal adalah...", opts: ["A. list","B. type","C. show","D. printdir"], ans: "B", why: ["list bukan perintah bawaan CMD untuk mencetak isi berkas teks.","","show tidak berperan sebagai pembaca teks pada CMD standar.","printdir tidak menampilkan isi berkas teks di CMD standar."], exp: "Perintah type <nama_file> menampilkan isi file teks (padanan cat di Linux)." },
       { q: "Untuk menyalin file A.txt menjadi B.txt lalu mengganti nama B.txt menjadi C.txt di CMD, urutan perintah yang tepat adalah...", opts: ["A. cp A.txt B.txt lalu mv B.txt C.txt","B. type A.txt B.txt lalu del B.txt","C. dir A.txt B.txt lalu cd C.txt","D. copy A.txt B.txt lalu ren B.txt C.txt"], ans: "D", exp: "CMD menggunakan copy untuk menyalin dan ren untuk mengganti nama dalam folder yang sama." }
     ],
     essays: [
@@ -203,9 +203,9 @@ window.PORTAL_DATA.modules.so = [
       { front: "Fungsi File ISO", back: "Citra media instalasi OS yang di-mount ke drive virtual untuk melakukan booting awal installer." }
     ],
     quiz: [
-      { q: "Bagian inti sistem operasi Linux yang langsung mengelola hardware, proses, dan memori disebut...", opts: ["A. Browser","B. Package Manager","C. Kernel","D. Desktop Environment"], ans: "C", exp: "Kernel adalah inti OS; komponen lain seperti aplikasi GNU dan GUI berjalan di atasnya." },
-      { q: "Mengapa Lubuntu cocok dijalankan di dalam VirtualBox untuk praktikum mahasiswa?", opts: ["A. Mengganti BIOS Windows otomatis","B. Desktopnya ringan dan tetap kompatibel penuh dengan ekosistem Ubuntu","C. Tidak membutuhkan RAM sama sekali","D. Hanya bisa berjalan tanpa hard disk"], ans: "B", exp: "Lubuntu berbasis Ubuntu namun memakai desktop ringan sehingga ramah resource VM." },
-      { q: "Jika VM kembali masuk ke menu installer terus-menerus setelah instalasi selesai, langkah perbaikan utamanya adalah...", opts: ["A. Menggandakan RAM hingga 100%","B. Menghapus seluruh hard disk virtual","C. Mengganti monitor host","D. Melepas (eject/unmount) file ISO dari drive optik virtual"], ans: "D", exp: "Jika ISO masih terpasang di urutan boot teratas, VM akan terus booting ke installer." },
+      { q: "Bagian inti sistem operasi Linux yang langsung mengelola hardware, proses, dan memori disebut...", opts: ["A. Browser","B. Package Manager","C. Kernel","D. Desktop Environment"], ans: "C", why: ["Browser adalah aplikasi pengguna yang memanfaatkan layanan OS.","Pengelola paket mengurus instalasi dan pembaruan perangkat lunak.","","Lingkungan desktop menyediakan antarmuka visual di atas layanan inti."], exp: "Kernel adalah inti OS; komponen lain seperti aplikasi GNU dan GUI berjalan di atasnya." },
+      { q: "Mengapa Lubuntu cocok dijalankan di dalam VirtualBox untuk praktikum mahasiswa?", opts: ["A. Mengganti BIOS Windows otomatis","B. Desktop ringan berbasis Ubuntu","C. Tidak membutuhkan RAM sama sekali","D. Hanya bisa berjalan tanpa hard disk"], ans: "B", exp: "Lubuntu berbasis Ubuntu namun memakai desktop ringan sehingga ramah resource VM." },
+      { q: "Jika VM kembali masuk ke menu installer terus-menerus setelah instalasi selesai, langkah perbaikan utamanya adalah...", opts: ["A. Menggandakan RAM hingga 100%","B. Menghapus seluruh hard disk virtual","C. Mengganti monitor host","D. Lepaskan ISO dari drive virtual"], ans: "D", exp: "Jika ISO masih terpasang di urutan boot teratas, VM akan terus booting ke installer." },
       { q: "Mode jaringan VirtualBox yang paling tepat untuk menghubungkan Windows host ke Ubuntu VM via SSH secara terisolasi adalah...", opts: ["A. USB 3.0","B. Audio Passthrough","C. Host-Only Adapter","D. Not Attached"], ans: "C", exp: "Host-Only membentuk LAN privat langsung antara komputer host dan VM tamu." }
     ],
     essays: [
@@ -282,7 +282,7 @@ window.PORTAL_DATA.modules.so = [
     ],
     quiz: [
       { q: "Perintah untuk menampilkan file tersembunyi (diawali titik) sekaligus hak akses dan pemiliknya adalah...", opts: ["A. dir /p","B. ls -r","C. pwd -a","D. ls -la"], ans: "D", exp: "Flag -a menampilkan hidden file dan -l menampilkan format panjang (long listing)." },
-      { q: "Flag apa yang wajib ditambahkan pada perintah cp untuk menyalin sebuah direktori beserta seluruh isinya?", opts: ["A. -f","B. -r","C. -d","D. -x"], ans: "B", exp: "Flag -r (recursive) menyuruh cp menyalin isi direktori secara bertingkat." },
+      { q: "Flag apa yang wajib ditambahkan pada perintah cp untuk menyalin sebuah direktori beserta seluruh isinya?", opts: ["A. -f","B. -r","C. -d","D. -x"], ans: "B", why: ["Opsi -f berkaitan dengan penanganan berkas tujuan dan tidak menelusuri isi direktori.","","Opsi -d mengatur perlakuan tautan, bukan penyalinan rekursif.","Opsi -x membatasi penelusuran ke sistem berkas yang sama, bukan mengaktifkan rekursi."], exp: "Flag -r (recursive) menyuruh cp menyalin isi direktori secara bertingkat." },
       { q: "Manakah contoh path absolut di Linux?", opts: ["A. ../tugas.txt","B. ./tugas.txt","C. /var/public/tugas.txt","D. dokumen/tugas.txt"], ans: "C", exp: "Path absolut selalu berawal dari root filesystem (/)." },
       { q: "Jika kamu berada di /home/ti/tugas, ke mana perintah cd .. membawamu?", opts: ["A. /home/ti","B. /var","C. /","D. /home/tugas"], ans: "A", exp: "Simbol .. merujuk satu tingkat direktori induk di atas lokasi aktif (/home/ti/tugas -> /home/ti)." }
     ],
@@ -311,6 +311,7 @@ window.PORTAL_DATA.modules.so = [
     ],
     sections: [
       {
+        workedExample: {"title":"Pisahkan peran komputer dan mesin virtual","problem":"Satu laptop menjalankan Windows dan Ubuntu virtual untuk praktikum. Siapa klien dan siapa server?","steps":["Identifikasi aplikasi yang memulai sesi. Dalam contoh ini terminal Windows bertindak sebagai klien.","Ubuntu menjalankan layanan penerima dan bertindak sebagai server.","Gambarkan alur permintaan dari klien ke layanan lalu balasan kembali ke klien. Lokasi fisik yang sama tidak menyatukan kedua OS.","Apakah peran klien selalu ditentukan oleh jenis OS?"]},
         heading: "Arsitektur Koneksi SSH (Host Windows ↔ Ubuntu VM)",
         type: "flow",
         steps: [
@@ -340,8 +341,8 @@ window.PORTAL_DATA.modules.so = [
       { front: "Perintah scp", back: "Secure Copy: menyalin berkas antar komputer melewati koneksi terenkripsi SSH." }
     ],
     quiz: [
-      { q: "Nomor port TCP standar yang digunakan oleh layanan OpenSSH adalah...", opts: ["A. 21","B. 80","C. 443","D. 22"], ans: "D", exp: "FTP memakai port 21, SSH memakai port 22, HTTP port 80, dan HTTPS port 443." },
-      { q: "Saat menjalankan ssh user@192.168.56.101 muncul pesan 'Connection refused'. Penyebab paling mungkin adalah...", opts: ["A. Hard disk host penuh","B. Layanan OpenSSH Server belum berjalan di VM","C. Monitor VM belum dinyalakan","D. Keyboard Windows rusak"], ans: "B", exp: "Refused artinya mesin target merespons namun tidak ada proses yang mendengarkan di port 22." },
+      { q: "Nomor port TCP standar yang digunakan oleh layanan OpenSSH adalah...", opts: ["A. 21","B. 80","C. 443","D. 22"], ans: "D", why: ["21 lazim dipakai untuk saluran kontrol FTP.","80 adalah port bawaan HTTP.","443 lazim dipakai oleh HTTPS.",""], exp: "FTP memakai port 21, SSH memakai port 22, HTTP port 80, dan HTTPS port 443." },
+      { q: "Saat menjalankan ssh user@192.168.56.101 muncul pesan 'Connection refused'. Penyebab paling mungkin adalah...", opts: ["A. Hard disk host penuh","B. Layanan SSH tidak aktif","C. Monitor VM belum dinyalakan","D. Keyboard Windows rusak"], ans: "B", exp: "Refused artinya mesin target merespons namun tidak ada proses yang mendengarkan di port 22." },
       { q: "Sintaks yang benar untuk login SSH ke server 192.168.56.105 dengan akun mahasiswa adalah...", opts: ["A. ssh mahasiswa@192.168.56.105","B. telnet -s mahasiswa@192.168.56.105","C. login 192.168.56.105:mahasiswa","D. connect mahasiswa/192.168.56.105"], ans: "A", exp: "Format standar OpenSSH adalah ssh <user>@<host_atau_ip>." },
       { q: "Perintah Linux modern untuk memeriksa alamat IP pada antarmuka jaringan VM adalah...", opts: ["A. ipconfig /all","B. ls -ip","C. netdir","D. ip a"], ans: "D", exp: "Linux memakai ip a (ip addr) sebagai standar modern (pengganti ifconfig)." }
     ],
@@ -415,9 +416,9 @@ window.PORTAL_DATA.modules.so = [
     ],
     quiz: [
       { q: "Direktori Linux yang umumnya menyimpan file konfigurasi sistem seperti /etc/hosts adalah...", opts: ["A. /tmp","B. /home","C. /etc","D. /bin"], ans: "C", exp: "Folder /etc adalah pusat konfigurasi sistem dan layanan di Linux." },
-      { q: "Angka oktal untuk permission -rwxr-x--- adalah...", opts: ["A. 744","B. 755","C. 640","D. 750"], ans: "D", exp: "Owner rwx = 7, Group r-x = 5, Others --- = 0 sehingga menjadi 750." },
+      { q: "Angka oktal untuk permission -rwxr-x--- adalah...", opts: ["A. 744","B. 755","C. 640","D. 750"], ans: "D", why: ["Digit kedua 4 kehilangan izin eksekusi grup. Digit terakhir 4 justru memberi izin baca ke pengguna lain.","Digit terakhir 5 memberi hak baca dan eksekusi kepada pengguna lain, padahal tiga tanda terakhir kosong.","Pemilik dan grup pada contoh sama-sama memiliki izin eksekusi. Angka 6 dan 4 tidak memuat bit tersebut.",""], exp: "Owner rwx = 7, Group r-x = 5, Others --- = 0 sehingga menjadi 750." },
       { q: "Perintah yang benar untuk mengubah pemilik file app.sh menjadi user001 dan grup employee adalah...", opts: ["A. chmod user001:employee app.sh","B. chown user001:employee app.sh","C. usermod user001 employee app.sh","D. mv user001:employee app.sh"], ans: "B", exp: "Perintah chown mengatur kepemilikan user:group pada file/direktori." },
-      { q: "Apa risiko jika menjalankan chmod 777 pada file konfigurasi penting di server multi-user?", opts: ["A. File otomatis terkompresi","B. Koneksi jaringan terputus","C. Semua user dapat membaca, mengubah, bahkan merusak/menyisipkan perintah berbahaya","D. File tidak bisa dibaca siapa pun"], ans: "C", exp: "777 memberi akses read, write, dan execute penuh bagi Owner, Group, maupun Others." }
+      { q: "Apa risiko jika menjalankan chmod 777 pada file konfigurasi penting di server multi-user?", opts: ["A. File otomatis terkompresi","B. Koneksi jaringan terputus","C. Semua pengguna bisa menulis","D. File tidak bisa dibaca siapa pun"], ans: "C", exp: "777 memberi akses read, write, dan execute penuh bagi Owner, Group, maupun Others." }
     ],
     essays: [
       {
@@ -490,10 +491,10 @@ window.PORTAL_DATA.modules.so = [
       { front: "Fungsi 2> error.log", back: "Mengalihkan saluran stderr (pesan error saja) ke error.log tanpa mencampuri stdout." }
     ],
     quiz: [
-      { q: "Operator yang digunakan untuk menambahkan output ke akhir file tanpa menghapus isi sebelumnya adalah...", opts: ["A. |","B. >>","C. >","D. <"], ans: "B", exp: "Operator >> melakukan append ke akhir berkas." },
+      { q: "Operator yang digunakan untuk menambahkan output ke akhir file tanpa menghapus isi sebelumnya adalah...", opts: ["A. |","B. >>","C. >","D. <"], ans: "B", why: ["Pipa menyalurkan keluaran ke perintah berikutnya.","","Satu tanda lebih besar mengganti isi berkas tujuan, bukan menambahkan di akhir.","Tanda kurang dari mengarahkan masukan ke perintah."], exp: "Operator >> melakukan append ke akhir berkas." },
       { q: "Untuk menangkap pesan error dari perintah mkdir yang gagal ke file err.txt, gunakan...", opts: ["A. mkdir folder 2> err.txt","B. mkdir folder 0> err.txt","C. mkdir folder | err.txt","D. mkdir folder < err.txt"], ans: "A", exp: "Descriptor 2 mewakili standard error (stderr)." },
       { q: "Perintah paling tepat untuk menghitung berapa baris yang memuat kata 'Lulus' di nilai.txt adalah...", opts: ["A. uniq Lulus | cat","B. grep Lulus nilai.txt | wc -l","C. tail Lulus nilai.txt","D. sort nilai.txt > Lulus"], ans: "B", exp: "grep menyaring baris berisi 'Lulus', lalu wc -l menghitung jumlah barisnya." },
-      { q: "Mengapa uniq gagal menghapus duplikat yang terpisah beberapa baris?", opts: ["A. uniq hanya membaca 10 baris","B. uniq hanya bekerja pada angka","C. uniq butuh hak root","D. uniq hanya membandingkan baris yang saling berurutan"], ans: "D", exp: "Jalankan sort terlebih dahulu sebelum uniq agar baris kembar berdampingan." }
+      { q: "Mengapa uniq gagal menghapus duplikat yang terpisah beberapa baris?", opts: ["A. uniq hanya membaca 10 baris","B. uniq hanya bekerja pada angka","C. uniq butuh hak root","D. uniq membandingkan baris berurutan"], ans: "D", exp: "Jalankan sort terlebih dahulu sebelum uniq agar baris kembar berdampingan." }
     ],
     essays: [
       {
@@ -519,6 +520,7 @@ window.PORTAL_DATA.modules.so = [
     ],
     sections: [
       {
+        workedExample: {"title":"Satu program, dua proses","problem":"Dua jendela editor dibuka sebagai dua proses mandiri.","steps":["Berkas program di penyimpanan dapat sama untuk keduanya.","Beri label proses contoh PID 210 dan 211. Masing-masing memiliki keadaan eksekusi sendiri.","Jika 210 menunggu masukan, 211 masih mungkin berjalan. Status milik proses, bukan berkas program.","Apakah menutup satu proses selalu menghapus berkas program?"]},
         heading: "Program vs Proses & Siklus Hidupnya",
         type: "flow",
         steps: [
@@ -557,8 +559,8 @@ window.PORTAL_DATA.modules.so = [
     quiz: [
       { q: "Nomor identitas proses induk yang melahirkan sebuah proses baru di Linux disebut...", opts: ["A. PPID","B. UID","C. GID","D. TTY"], ans: "A", exp: "PPID (Parent Process ID) menyimpan PID milik proses induk." },
       { q: "Perintah paling sesuai untuk menampilkan hubungan hierarkis antar proses (parent dan child) adalah...", opts: ["A. cat /proc","B. chmod","C. ls -t","D. pstree"], ans: "D", exp: "pstree menampilkan pohon relasi induk-anak antar proses aktif." },
-      { q: "Sinyal kill yang aman digunakan pertama kali agar aplikasi sempat menutup file dan menyimpan data dengan rapi adalah...", opts: ["A. kill -15 (SIGTERM)","B. shutdown -h","C. kill -9 (SIGKILL)","D. rm -r"], ans: "A", exp: "SIGTERM (default perintah kill) meminta terminasi secara halus." },
-      { q: "Untuk langsung menjalankan skrip berat di background agar terminal tetap bisa mengetik perintah lain, akhiri perintah dengan...", opts: ["A. #","B. !","C. &","D. ?"], ans: "C", exp: "Simbol & menempatkan job ke mode background sejak dijalankan." }
+      { q: "Sinyal kill yang aman digunakan pertama kali agar aplikasi sempat menutup file dan menyimpan data dengan rapi adalah...", opts: ["A. SIGTERM (15)","B. shutdown -h","C. kill -9 (SIGKILL)","D. rm -r"], ans: "A", exp: "SIGTERM (default perintah kill) meminta terminasi secara halus." },
+      { q: "Untuk langsung menjalankan skrip berat di background agar terminal tetap bisa mengetik perintah lain, akhiri perintah dengan...", opts: ["A. #","B. !","C. &","D. ?"], ans: "C", why: ["Dalam posisi awal kata, pagar dapat menandai komentar pada skrip.","Tanda seru di awal pipeline dapat membalik status keberhasilan.","","Tanda tanya merupakan pola untuk satu karakter dalam ekspansi nama berkas."], exp: "Simbol & menempatkan job ke mode background sejak dijalankan." }
     ],
     essays: [
       {
@@ -584,6 +586,7 @@ window.PORTAL_DATA.modules.so = [
     ],
     sections: [
       {
+        workedExample: {"title":"Jaga spasi pada argumen","problem":"Sebuah skrip menerima nama kelas “TRK Pagi” sebagai satu argumen.","steps":["Tulis pemanggilan dengan tanda kutip agar nama tidak terpisah menjadi dua argumen.","Parameter $1 kini memuat TRK Pagi. Parameter $# bernilai 1.","Gunakan \"$1\" ketika meneruskan nilai tersebut agar spasi tetap utuh.","Bagaimana nilai $# berubah jika dua kata diberikan tanpa kutip?"]},
         heading: "Anatomi Skrip Shell Pertama",
         type: "code",
         lang: "BASH",
@@ -614,9 +617,9 @@ window.PORTAL_DATA.modules.so = [
       { front: "chmod +x nama.sh", back: "Menambahkan hak execute (x) agar skrip bisa dijalankan langsung dengan ./nama.sh." }
     ],
     quiz: [
-      { q: "Baris pertama #!/bin/bash pada file skrip Bash dikenal sebagai...", opts: ["A. Pipeline","B. Compiler","C. Footer","D. Shebang"], ans: "D", exp: "Shebang (#!) menunjuk lokasi interpreter penjalan skrip." },
+      { q: "Baris pertama #!/bin/bash pada file skrip Bash dikenal sebagai...", opts: ["A. Pipeline","B. Compiler","C. Footer","D. Shebang"], ans: "D", why: ["Pipeline menghubungkan keluaran dan masukan antarkomando.","Compiler adalah program penerjemah, bukan nama baris penentu interpreter.","Footer berada di bagian akhir. Petunjuk interpreter harus berada di awal.",""], exp: "Shebang (#!) menunjuk lokasi interpreter penjalan skrip." },
       { q: "Manakah penulisan variabel Bash yang BENAR?", opts: ["A. let KELAS == \"TI\"","B. KELAS = \"TI\"","C. KELAS=\"TI\"","D. $KELAS=\"TI\""], ans: "C", exp: "Assignment di Bash wajib rapat tanpa spasi di sekitar = dan tanpa tanda $ di sisi kiri." },
-      { q: "Mengapa ./skrip.sh memunculkan 'Permission denied' walau filenya sudah dibuat?", opts: ["A. File belum memiliki izin execute (x)","B. Nama file kurang panjang","C. Tidak memakai koneksi internet","D. Kurang RAM"], ans: "A", exp: "Dengan asumsi baris shebang valid dan partisi tidak dipasang sebagai noexec, beri izin eksekusi terlebih dahulu dengan chmod +x skrip.sh." },
+      { q: "Mengapa ./skrip.sh memunculkan 'Permission denied' walau filenya sudah dibuat?", opts: ["A. Izin eksekusi belum ada","B. Nama file kurang panjang","C. Tidak memakai koneksi internet","D. Kurang RAM"], ans: "A", exp: "Dengan asumsi baris shebang valid dan partisi tidak dipasang sebagai noexec, beri izin eksekusi terlebih dahulu dengan chmod +x skrip.sh." },
       { q: "Opsi berguna untuk melacak (debug) setiap baris skrip Bash saat dijalankan adalah...", opts: ["A. chmod -x skrip.sh","B. bash -x skrip.sh","C. echo -x skrip.sh","D. ls -x skrip.sh"], ans: "B", exp: "Flag -x mencetak tiap perintah yang dieksekusi beserta hasil substitusi variabelnya." }
     ],
     essays: [
@@ -687,7 +690,7 @@ window.PORTAL_DATA.modules.so = [
       { q: "Manakah nama variabel shell Bash yang TIDAK valid sesuai aturan Praktikum 9?", opts: ["A. 2_VAR","B. VAR_1","C. _ALI","D. TOKEN_A"], ans: "A", exp: "Nama variabel dilarang diawali angka atau mengandung tanda minus/tanda seru." },
       { q: "Pada perbandingan angka [ $a -ge 75 ], arti operator -ge adalah...", opts: ["A. Lebih kecil dari","B. Tidak sama dengan","C. Lebih besar atau sama dengan","D. Sama persis"], ans: "C", exp: "-ge = greater than or equal (>=)." },
       { q: "Penulisan perkalian yang benar menggunakan perintah expr di Bash adalah...", opts: ["A. expr $a x $b","B. expr ($a * $b)","C. expr $a * $b","D. expr $a \\* $b"], ans: "D", exp: "Tanda bintang * wajib di-escape dengan \\ agar tidak dianggap wildcard daftar file oleh shell. Pada Bash modern, aritmetika umumnya juga ditulis memakai $((a * b))." },
-      { q: "Kata kunci penutup blok percabangan if di dalam skrip shell Bash adalah...", opts: ["A. fi","B. end","C. endif","D. done"], ans: "A", exp: "Blok if diakhiri fi, sedangkan loop for/while diakhiri done." }
+      { q: "Kata kunci penutup blok percabangan if di dalam skrip shell Bash adalah...", opts: ["A. fi","B. end","C. endif","D. done"], ans: "A", why: ["","end bukan penutup sintaks if pada Bash.","endif dipakai pada sintaks lain. Bash memakai bentuk terbalik dari if.","done menutup badan perulangan seperti for atau while."], exp: "Blok if diakhiri fi, sedangkan loop for/while diakhiri done." }
     ],
     essays: [
       {
@@ -714,6 +717,7 @@ window.PORTAL_DATA.modules.so = [
     ],
     sections: [
       {
+        workedExample: {"title":"Dari alamat ke berkas","problem":"Situs praktikum memetakan / ke direktori /srv/kelas dan tidak memakai aturan pengalihan.","steps":["Pisahkan nama host dari jalur /materi/bab1.html.","Gabungkan akar dokumen dengan jalur. Kandidat berkasnya /srv/kelas/materi/bab1.html.","Jika berkas ada dan dapat dibaca, server dapat mengirim isi HTML. Jika tidak ditemukan, respons yang lazim adalah 404.","Mengapa alamat web tidak perlu memuat /srv/kelas?"]},
         heading: "Arsitektur Web Server Linux",
         type: "cards",
         items: [
@@ -748,9 +752,9 @@ window.PORTAL_DATA.modules.so = [
     ],
     quiz: [
       { q: "Direktori default tempat Apache2 di Ubuntu menyimpan file halaman utama index.html adalah...", opts: ["A. /etc/apache","B. /var/www/html","C. /home/web","D. /bin/www"], ans: "B", exp: "Ubuntu/Debian memakai /var/www/html sebagai document root bawaan Apache2." },
-      { q: "Contoh aplikasi FTP Client populer yang disebut dalam modul Praktikum 12 adalah...", opts: ["A. FileZilla dan WinSCP","B. LibreOffice","C. VirtualBox","D. Wireshark"], ans: "A", exp: "FileZilla Client dan WinSCP umum dipakai untuk upload/download ke server FTP/SFTP." },
-      { q: "Keunggulan utama NFS dibandingkan FTP saat digunakan antar server Linux di LAN adalah...", opts: ["A. Berjalan otomatis tanpa konfigurasi","B. Bisa menggantikan sistem operasi","C. Folder server dapat di-mount dan diakses langsung seperti direktori lokal","D. Tidak membutuhkan alamat IP"], ans: "C", exp: "NFS memungkinkan sistem file jarak jauh dipasang langsung ke hierarki direktori klien." },
-      { q: "Untuk mengamankan transfer file FTP yang masih mengirim teks polos, protokol pengganti berbasis SSH adalah...", opts: ["A. HTTP","B. SFTP","C. Telnet","D. ICMP"], ans: "B", exp: "SFTP mengenkripsi login dan seluruh isi transfer melewati saluran SSH (port 22)." }
+      { q: "Contoh aplikasi FTP Client populer yang disebut dalam modul Praktikum 12 adalah...", opts: ["A. FileZilla","B. LibreOffice","C. VirtualBox","D. Wireshark"], ans: "A", exp: "FileZilla Client dan WinSCP umum dipakai untuk upload/download ke server FTP/SFTP." },
+      { q: "Keunggulan utama NFS dibandingkan FTP saat digunakan antar server Linux di LAN adalah...", opts: ["A. Berjalan otomatis tanpa konfigurasi","B. Bisa menggantikan sistem operasi","C. Direktori jaringan dapat di-mount","D. Tidak membutuhkan alamat IP"], ans: "C", exp: "NFS memungkinkan sistem file jarak jauh dipasang langsung ke hierarki direktori klien." },
+      { q: "Untuk mengamankan transfer file FTP yang masih mengirim teks polos, protokol pengganti berbasis SSH adalah...", opts: ["A. HTTP","B. SFTP","C. Telnet","D. ICMP"], ans: "B", why: ["HTTP adalah protokol web, bukan subsistem transfer berkas melalui SSH.","","Telnet menyediakan sesi terminal dan tidak memakai SSH.","ICMP mengirim pesan kendali jaringan, bukan berkas pengguna."], exp: "SFTP mengenkripsi login dan seluruh isi transfer melewati saluran SSH (port 22)." }
     ],
     essays: [
       {

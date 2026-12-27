@@ -10,7 +10,7 @@ Dibangun tanpa *framework* maupun *bundler* berat: cukup HTML, CSS, JavaScript m
 
 <p>
   <a href="https://github.com/affaxx-dev/trk26/actions/workflows/ci.yml"><img src="https://github.com/affaxx-dev/trk26/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
-  <img src="https://img.shields.io/badge/versi-3.4.0--rc.1-2563eb?style=flat" alt="Versi 3.4.0-rc.1" />
+  <img src="https://img.shields.io/badge/versi-3.4.0-2563eb?style=flat" alt="Versi 3.4.0" />
   <img src="https://img.shields.io/badge/matkul-9_aktif-0d9488?style=flat" alt="9 Mata Kuliah" />
   <img src="https://img.shields.io/badge/stack-Vanilla_JS_%2B_PWA-1e293b?style=flat" alt="Vanilla JS + PWA" />
   <img src="https://img.shields.io/badge/lisensi-MIT-16a34a?style=flat" alt="Lisensi MIT" />
@@ -35,9 +35,9 @@ Dibangun tanpa *framework* maupun *bundler* berat: cukup HTML, CSS, JavaScript m
 
 ---
 
-## Kandidat v3.4.0-rc.1
+## v3.4.0 · Pemahaman materi
 
-Fokus rilis adalah pemahaman materi. Coba jawab SBD 09, pilih jawaban keliru, baca alasan, lalu gunakan Latih lagi yang keliru. Hub menampilkan rekomendasi dari kuis modul pada perangkat ini. Simulasi ujian tetap terpisah.
+Semua 80 modul memiliki contoh bertahap. Tersedia 252 alasan khusus pada 84 soal di sembilan mata kuliah. Lihat [evaluasi 343 soal](docs/EVALUASI_3_4.md). Coba jawab SBD 09, pilih jawaban keliru, baca alasan, lalu gunakan Latih lagi yang keliru. Hub menampilkan rekomendasi dari kuis modul pada perangkat ini. Simulasi ujian tetap terpisah.
 
 ## Fitur Utama
 

@@ -72,6 +72,7 @@ window.PORTAL_DATA.modules.matdis = [
     ],
     sections: [
       {
+        workedExample: {"title":"Uji implikasi","problem":"Jika tugas dikumpulkan, sistem mengirim tanda terima. Kapan pernyataan ini salah?","steps":["Tetapkan p sebagai tugas dikumpulkan dan q sebagai tanda terima dikirim.","Periksa kejadian p benar dan q salah. Janji sistem dilanggar.","Pada tiga kombinasi lainnya p → q bernilai benar dalam logika proposisional.","Apakah q benar selalu membuktikan p benar?"]},
         heading: "6 Operator Logika Wajib Hafal",
         type: "table",
         headers: ["Operator", "Simbol", "Kapan Bernilai True (T)?", "Contoh Konteks TI"],
@@ -106,7 +107,7 @@ window.PORTAL_DATA.modules.matdis = [
     quiz: [
       { q: "Manakah kalimat berikut yang merupakan proposisi dalam logika matematika?", opts: ["A. Tutup pintu laboratorium!","B. Apakah server sedang aktif?","C. 1 byte terdiri dari 8 bit.","D. Semoga ujian hari ini mudah."], ans: "C", exp: "Proposisi adalah kalimat berita bernilai benar atau salah secara tegas." },
       { q: "Jika P = True dan Q = True, nilai kebenaran dari P ⊕ Q (XOR) adalah...", opts: ["A. Tidak terdefinisi","B. Tergantung R","C. True","D. False"], ans: "D", exp: "XOR hanya True jika tepat salah satu operand bernilai True." },
-      { q: "Kombinasi nilai P dan Q yang membuat implikasi P → Q bernilai False adalah...", opts: ["A. P=T, Q=F","B. P=T, Q=T","C. P=F, Q=F","D. P=F, Q=T"], ans: "A", exp: "Janji 'Jika P maka Q' hanya diingkari saat P terpenuhi tetapi Q gagal." },
+      { q: "Kombinasi nilai P dan Q yang membuat implikasi P → Q bernilai False adalah...", opts: ["A. P=T, Q=F","B. P=T, Q=T","C. P=F, Q=F","D. P=F, Q=T"], ans: "A", why: ["","Saat keduanya benar, konsekuen terpenuhi.","Saat P salah, implikasi tidak dilanggar sekalipun Q salah.","P salah tidak memunculkan kasus pelanggaran. Q pun benar."], exp: "Janji 'Jika P maka Q' hanya diingkari saat P terpenuhi tetapi Q gagal." },
       { q: "Pada kasus 'Mahasiswa memilih tepat satu metode kirim: Reguler atau Instan', operator yang tepat adalah...", opts: ["A. AND (∧)","B. XOR (⊕)","C. OR inklusif (∨)","D. NOT (¬)"], ans: "B", exp: "XOR melarang keduanya dipilih bersamaan sekaligus mewajibkan salah satu." }
     ],
     essays: [
@@ -174,7 +175,7 @@ window.PORTAL_DATA.modules.matdis = [
     ],
     quiz: [
       { q: "Berapa banyak baris tabel kebenaran untuk ekspresi dengan 3 variabel proposisi (P, Q, R)?", opts: ["A. 8 baris","B. 6 baris","C. 16 baris","D. 4 baris"], ans: "A", exp: "2³ = 8 kombinasi nilai kebenaran." },
-      { q: "Bentuk ekuivalen dari ¬(P ∨ Q) menurut Hukum De Morgan adalah...", opts: ["A. P → Q","B. ¬P ∨ ¬Q","C. P ∧ Q","D. ¬P ∧ ¬Q"], ans: "D", exp: "Negasi masuk ke dalam kurung dan membalik ∨ menjadi ∧." },
+      { q: "Bentuk ekuivalen dari ¬(P ∨ Q) menurut Hukum De Morgan adalah...", opts: ["A. P → Q","B. ¬P ∨ ¬Q","C. P ∧ Q","D. ¬P ∧ ¬Q"], ans: "D", why: ["Jika P dan Q benar, implikasi benar sementara negasi disjungsi salah.","Menegasikan kedua operand saja belum cukup. Operator penghubung juga harus berubah.","Konjungsi ini benar saat keduanya benar, justru kebalikan dari kondisi yang dicari.",""], exp: "Negasi masuk ke dalam kurung dan membalik ∨ menjadi ∧." },
       { q: "Premis: 'Jika password benar maka user masuk. User gagal masuk.' Kesimpulan valid menurut Modus Tollens adalah...", opts: ["A. Password benar","B. Password salah","C. User sudah logout","D. Server mati"], ans: "B", exp: "P→Q dan ¬Q menghasilkan kesimpulan ¬P." },
       { q: "Ekspresi majemuk yang SELALU bernilai True untuk setiap baris tabel kebenaran disebut...", opts: ["A. Tautologi","B. Kontingensi","C. Disjungsi","D. Kontradiksi"], ans: "A", exp: "Tautologi bernilai T di seluruh baris." }
     ],
@@ -233,7 +234,7 @@ window.PORTAL_DATA.modules.matdis = [
       { q: "Jika A = {1, 2, 3} dan B = {3, 4, 5}, maka hasil A ∩ B adalah...", opts: ["A. ∅","B. {3}","C. {1, 2, 3, 4, 5}","D. {1, 2}"], ans: "B", exp: "Irisan memuat elemen yang sama di kedua himpunan." },
       { q: "Simbol untuk himpunan produk yang termasuk Electronics TETAPI bukan Official Store adalah...", opts: ["A. A ∪ B","B. A ∩ B","C. Bᶜ","D. A − B"], ans: "D", exp: "Selisih A − B mengambil anggota A di luar B." },
       { q: "Pada studi kasus M5 Marketplace, hasil (A ∩ B ∩ C ∩ D) adalah...", opts: ["A. ∅","B. {Smartphone}","C. {Backpack}","D. {Tablet, SSD}"], ans: "B", exp: "Hanya Smartphone yang masuk keempat himpunan kriteria." },
-      { q: "Dalam pemrograman Python, tipe data bawaan yang langsung merepresentasikan himpunan tanpa duplikat adalah...", opts: ["A. int","B. list","C. set","D. tuple"], ans: "C", exp: "set mendukung operator &, |, dan - persis seperti operasi himpunan." }
+      { q: "Dalam pemrograman Python, tipe data bawaan yang langsung merepresentasikan himpunan tanpa duplikat adalah...", opts: ["A. int","B. list","C. set","D. tuple"], ans: "C", why: ["int mewakili satu bilangan bulat, bukan kumpulan anggota.","List menyimpan urutan dan mengizinkan duplikasi.","","Tuple tidak dapat diubah, tetapi dua elemennya boleh sama."], exp: "set mendukung operator &, |, dan - persis seperti operasi himpunan." }
     ],
     essays: [
       {
@@ -258,6 +259,7 @@ window.PORTAL_DATA.modules.matdis = [
     ],
     sections: [
       {
+        workedExample: {"title":"Dari pasangan ke matriks","problem":"A = {a,b}, B = {1,2,3}, R = {(a,2),(b,1),(b,3)}.","steps":["Urutkan baris a,b dan kolom 1,2,3.","Baris a menjadi [0,1,0]. Baris b menjadi [1,0,1].","Jumlah tiga angka 1 sesuai tiga pasangan di R. Baca setiap posisi kembali untuk memeriksa urutannya.","Apa arti angka 0 pada baris b kolom 2?"]},
         heading: "4 Cara Menyajikan Relasi R ⊆ A × B",
         type: "cards",
         items: [
@@ -276,9 +278,9 @@ window.PORTAL_DATA.modules.matdis = [
       { front: "Contoh relasi 1-ke-banyak di M6", back: "Seller → Produk: satu toko menjual beberapa produk berbeda." }
     ],
     quiz: [
-      { q: "Jika |A| = 3 dan |B| = 4, berapakah jumlah maksimum pasangan berurutan pada relasi A × B?", opts: ["A. 7","B. 9","C. 64","D. 12"], ans: "D", exp: "Hasil kali Kartesian memiliki |A| × |B| = 3 × 4 = 12 pasangan." },
-      { q: "Dalam matriks relasi biner, nilai 0 pada baris i dan kolom j berarti...", opts: ["A. Nilai tak terhingga","B. Elemen ke-i tidak berelasi dengan elemen ke-j","C. Matriks rusak","D. Terdapat 2 panah"], ans: "B", exp: "1 menandakan ada relasi, 0 menandakan tidak ada relasi." },
-      { q: "Pada studi kasus M6 Marketplace, mengapa relasi Seller → Produk boleh memuat (Samsung, Smartphone) sekaligus (Samsung, Tablet)?", opts: ["A. Karena matriks wajib persegi","B. Karena itu wajib fungsi bijektif","C. Karena tidak ada himpunan B","D. Karena relasi umum membolehkan satu asal punya banyak pasangan"], ans: "D", exp: "Relasi umum tidak membatasi satu asal harus tepat satu tujuan." },
+      { q: "Jika |A| = 3 dan |B| = 4, berapakah jumlah maksimum pasangan berurutan pada relasi A × B?", opts: ["A. 7","B. 9","C. 64","D. 12"], ans: "D", why: ["Penjumlahan menghitung total ukuran dua himpunan, bukan pasangan yang mungkin.","Sembilan memakai tiga pilihan untuk kedua komponen. Komponen kedua punya empat pilihan.","Enam puluh empat melampaui banyak posisi dalam matriks tiga kali empat.",""], exp: "Hasil kali Kartesian memiliki |A| × |B| = 3 × 4 = 12 pasangan." },
+      { q: "Dalam matriks relasi biner, nilai 0 pada baris i dan kolom j berarti...", opts: ["A. Nilai tak terhingga","B. Pasangan tidak ada","C. Matriks rusak","D. Terdapat 2 panah"], ans: "B", exp: "1 menandakan ada relasi, 0 menandakan tidak ada relasi." },
+      { q: "Pada studi kasus M6 Marketplace, mengapa relasi Seller → Produk boleh memuat (Samsung, Smartphone) sekaligus (Samsung, Tablet)?", opts: ["A. Karena matriks wajib persegi","B. Karena itu wajib fungsi bijektif","C. Karena tidak ada himpunan B","D. Satu asal boleh ke banyak tujuan"], ans: "D", exp: "Relasi umum tidak membatasi satu asal harus tepat satu tujuan." },
       { q: "Bentuk penyajian relasi yang paling langsung mencerminkan struktur baris-kolom pada basis data relasional adalah...", opts: ["A. Kalimat puisi","B. Diagram venn","C. Tabel Relasi","D. Flowchart"], ans: "C", exp: "Tabel relasi memetakan setiap pasangan (x, y) sebagai satu baris record." }
     ],
     essays: [
@@ -304,6 +306,7 @@ window.PORTAL_DATA.modules.matdis = [
     ],
     sections: [
       {
+        workedExample: {"title":"Uji fungsi ke kategori","problem":"A={1,2,3}, B={x,y}. Fungsi mengirim 1 ke x, 2 ke x dan 3 ke y.","steps":["Setiap anggota A mempunyai tepat satu tujuan, jadi pemetaan ini fungsi.","Dua anggota berbeda menuju x. Fungsi tidak injektif.","Semua anggota B mendapat pasangan, jadi fungsi surjektif tetapi tidak bijektif.","Jika z ditambahkan ke kodomain tanpa mengubah pemetaan, sifat mana yang hilang?"]},
         heading: "Klasifikasi 3 Jenis Fungsi (Kasus Marketplace M7)",
         type: "table",
         headers: ["Jenis Fungsi", "Syarat Utama", "Contoh Marketplace M7", "Kodomain Tersisa?"],
@@ -332,8 +335,8 @@ window.PORTAL_DATA.modules.matdis = [
     ],
     quiz: [
       { q: "Relasi f: A→B dari 4 Produk ke 3 Kategori (semua kategori terisi produk, ada 2 produk di Electronics) bersifat...", opts: ["A. Injektif saja","B. Bijektif","C. Bukan fungsi","D. Surjektif (Onto), tidak injektif"], ans: "D", exp: "Semua kodomain terpetakan (surjektif), tetapi 2 input berbagi 1 output (bukan injektif)." },
-      { q: "Syarat wajib agar sebuah fungsi memiliki sifat Injektif (satu-ke-satu) adalah...", opts: ["A. Tidak ada dua anggota domain berbeda yang menuju output yang sama","B. Jumlah panah bebas","C. Semua kodomain harus terpakai","D. Domain harus kosong"], ans: "A", exp: "Pada fungsi injektif, input berbeda wajib menghasilkan output berbeda." },
-      { q: "Himpunan semua anggota kodomain yang benar-benar mendapatkan panah pasangan disebut...", opts: ["A. Domain","B. Kartesian","C. Matriks","D. Range (daerah hasil)"], ans: "D", exp: "Range ⊆ Kodomain berisi output aktual hasil pemetaan." },
+      { q: "Syarat wajib agar sebuah fungsi memiliki sifat Injektif (satu-ke-satu) adalah...", opts: ["A. Input berbeda, hasil berbeda","B. Jumlah panah bebas","C. Semua kodomain harus terpakai","D. Domain harus kosong"], ans: "A", exp: "Pada fungsi injektif, input berbeda wajib menghasilkan output berbeda." },
+      { q: "Himpunan semua anggota kodomain yang benar-benar mendapatkan panah pasangan disebut...", opts: ["A. Domain","B. Kartesian","C. Matriks","D. Range (daerah hasil)"], ans: "D", why: ["Domain berisi asal panah, bukan tujuan yang mendapat pasangan.","Produk Kartesius berisi pasangan terurut, bukan hanya nilai keluaran.","Matriks adalah cara menyajikan relasi, bukan himpunan keluaran aktual.",""], exp: "Range ⊆ Kodomain berisi output aktual hasil pemetaan." },
       { q: "Jika |A| = 4 dan |B| = 4 serta f memetakan tiap metode bayar ke tepat satu kode unik tanpa sisa, f adalah...", opts: ["A. Relasi kosong","B. Bijektif","C. Tidak terpetakan","D. Bukan fungsi"], ans: "B", exp: "Injektif sekaligus surjektif = bijektif." }
     ],
     essays: [
@@ -359,6 +362,7 @@ window.PORTAL_DATA.modules.matdis = [
     ],
     sections: [
       {
+        workedExample: {"title":"Tentukan tujuan perlindungan","problem":"Nilai kuliah hanya boleh dibaca pemiliknya, tetap akurat dan tersedia saat dibutuhkan.","steps":["Pembatasan siapa yang boleh membaca berkaitan dengan kerahasiaan.","Pencegahan perubahan nilai tanpa izin berkaitan dengan integritas.","Akses saat dibutuhkan berkaitan dengan ketersediaan. Ketiganya perlu dinilai terpisah.","Jika layanan mati tetapi nilai tetap utuh, tujuan mana yang terganggu?"]},
         heading: "4 Pilar Keamanan Informasi (M8 Hal. 1)",
         type: "cards",
         items: [
@@ -390,10 +394,10 @@ window.PORTAL_DATA.modules.matdis = [
       { front: "Contoh ancaman M8", back: "Peretasan akun, phishing, malware/virus, kebocoran data pribadi, penyadapan jaringan, akses ilegal." }
     ],
     quiz: [
-      { q: "Pilar keamanan yang memastikan data tidak diubah tanpa izin selama pengiriman adalah...", opts: ["A. Usability","B. Availability","C. Integrity (Integritas)","D. Scalability"], ans: "C", exp: "Integrity menjaga keutuhan data dari modifikasi tidak sah." },
-      { q: "Manakah yang termasuk bagian dari cybersecurity tetapi BUKAN merupakan kriptografi?", opts: ["A. Firewall & edukasi phishing","B. Enkripsi AES","C. Tanda tangan digital","D. Fungsi hash SHA-256"], ans: "A", exp: "Firewall dan edukasi bukan teknik matematis kriptografi." },
+      { q: "Pilar keamanan yang memastikan data tidak diubah tanpa izin selama pengiriman adalah...", opts: ["A. Usability","B. Availability","C. Integrity","D. Scalability"], ans: "C", why: ["Usability menilai kemudahan penggunaan.","Availability menilai apakah layanan tersedia saat diperlukan.","","Scalability berkaitan dengan kemampuan melayani pertumbuhan beban."], exp: "Integrity menjaga keutuhan data dari modifikasi tidak sah." },
+      { q: "Manakah yang termasuk bagian dari cybersecurity tetapi BUKAN merupakan kriptografi?", opts: ["A. Edukasi antiphishing","B. Enkripsi AES","C. Tanda tangan digital","D. Fungsi hash SHA-256"], ans: "A", exp: "Firewall dan edukasi bukan teknik matematis kriptografi." },
       { q: "Melindungi pengguna dengan password kuat dan autentikasi dua faktor (2FA) termasuk lingkup...", opts: ["A. Graphics Security","B. Storage Layout","C. Power Supply","D. User Security"], ans: "D", exp: "User Security fokus pada perilaku, akun, dan kesadaran pengguna." },
-      { q: "Mengapa kriptografi saja tidak cukup untuk melindungi sebuah sistem kampus?", opts: ["A. Pengguna tetap bisa tertipu phishing atau server tumbang tanpa backup & kontrol akses","B. Hanya bekerja di Linux","C. Kriptografi selalu lambat","D. Tidak bisa dipakai di internet"], ans: "A", exp: "Keamanan butuh pertahanan berlapis (teknologi, kebijakan, dan perilaku)." }
+      { q: "Mengapa kriptografi saja tidak cukup untuk melindungi sebuah sistem kampus?", opts: ["A. Phishing masih mungkin","B. Hanya bekerja di Linux","C. Kriptografi selalu lambat","D. Tidak bisa dipakai di internet"], ans: "A", exp: "Keamanan butuh pertahanan berlapis (teknologi, kebijakan, dan perilaku)." }
     ],
     essays: [
       {
@@ -462,7 +466,7 @@ window.PORTAL_DATA.modules.matdis = [
     ],
     quiz: [
       { q: "Hasil enkripsi huruf 'Y' (indeks 24) dengan Caesar Cipher pergeseran k = 3 adalah...", opts: ["A. A","B. C","C. B","D. Z"], ans: "C", exp: "(24 + 3) mod 26 = 27 mod 26 = 1, yaitu huruf B." },
-      { q: "Manakah cipher klasik yang termasuk teknik TRANSPOSISI (bukan substitusi)?", opts: ["A. Atbash Cipher","B. Rail Fence Cipher","C. Vigenère Cipher","D. Caesar Cipher"], ans: "B", exp: "Rail Fence mempertahankan huruf asli namun mengacak urutannya secara zigzag." },
+      { q: "Manakah cipher klasik yang termasuk teknik TRANSPOSISI (bukan substitusi)?", opts: ["A. Atbash Cipher","B. Rail Fence Cipher","C. Vigenère Cipher","D. Caesar Cipher"], ans: "B", why: ["Atbash mengganti identitas huruf, sedangkan transposisi mempertahankan hurufnya.","","Vigenère termasuk substitusi polialfabetik. Yang berubah adalah simbol pada posisi itu.","Caesar menggeser nilai huruf di alfabet, bukan memindahkan posisinya di dalam teks."], exp: "Rail Fence mempertahankan huruf asli namun mengacak urutannya secara zigzag." },
       { q: "Pada Atbash Cipher (C = 25 − P), enkripsi huruf 'A' (0) dan 'C' (2) menghasilkan...", opts: ["A. Y dan W","B. B dan D","C. Z dan X","D. M dan N"], ans: "C", exp: "25−0 = 25 (Z) dan 25−2 = 23 (X)." },
       { q: "Alasan utama Vigenère lebih tahan daripada Caesar terhadap analisis frekuensi sederhana adalah...", opts: ["A. Huruf yang sama bisa terenkripsi jadi huruf berbeda sesuai posisi kunci","B. Tidak memakai matematika","C. Hanya memakai angka","D. Panjang pesan dipotong"], ans: "A", exp: "Vigenère memakai kunci kata berulang (polialfabet)." }
     ],
@@ -491,6 +495,7 @@ window.PORTAL_DATA.modules.matdis = [
     ],
     sections: [
       {
+        workedExample: {"title":"Bandingkan dua rute","problem":"Graf contoh memiliki bobot A–B 4, A–C 1 dan C–B 2. Cari jalur termurah dari A ke B.","steps":["Jarak awal dari A ke B adalah 4 dan ke C adalah 1.","Melalui C, biaya menuju B menjadi 1 + 2 = 3. Perbarui jarak B dari 4 ke 3.","Jalur A–C–B lebih murah walaupun melewati lebih banyak sisi.","Jika bobot C–B dinaikkan menjadi 5, rute mana yang dipilih?"]},
         heading: "7 Algoritma Graf pada Proyek Semarang (V=7, E=11)",
         type: "table",
         headers: ["Algoritma", "Tujuan Utama", "Kompleksitas / Catatan"],
@@ -524,7 +529,7 @@ window.PORTAL_DATA.modules.matdis = [
     ],
     quiz: [
       { q: "Pada graf Semarang berbobot jarak km, algoritma yang PALING tepat untuk rute terpendek dari Tembalang (A) ke Lawang Sewu (G) adalah...", opts: ["A. DFS","B. Dijkstra / A*","C. Atbash","D. BFS"], ans: "B", exp: "Dijkstra dan A* memperhitungkan bobot sisi (km) secara akurat, dengan syarat seluruh bobot sisi bernilai non-negatif." },
-      { q: "Berapa jumlah sisi dalam sebuah Minimum Spanning Tree (MST) untuk graf terhubung dengan V = 7 simpul?", opts: ["A. 11","B. 5","C. 6","D. 7"], ans: "C", exp: "Setiap pohon dengan V simpul selalu memiliki tepat V − 1 sisi (7 − 1 = 6)." },
+      { q: "Berapa jumlah sisi dalam sebuah Minimum Spanning Tree (MST) untuk graf terhubung dengan V = 7 simpul?", opts: ["A. 11","B. 5","C. 6","D. 7"], ans: "C", why: ["Sebelas dapat mencakup sisi tambahan graf asal. Pohon merentang harus bebas siklus.","Lima sisi hanya cukup untuk menghubungkan enam simpul dalam satu pohon.","","Tujuh sisi dalam graf terhubung dengan tujuh simpul akan membentuk siklus."], exp: "Setiap pohon dengan V simpul selalu memiliki tepat V − 1 sisi (7 − 1 = 6)." },
       { q: "Pada Huffman Coding, karakter yang paling sering muncul di dalam teks akan memperoleh...", opts: ["A. Kode biner paling pendek","B. Kode biner paling panjang","C. Dihapus permanen","D. Kode acak tetap 8 bit"], ans: "A", exp: "Menempatkan karakter berfrekuensi lebih tinggi dekat akar pohon meminimalkan total bit (berlaku selama frekuensinya unik / tidak seri dengan karakter lain)." },
       { q: "Struktur data bantu utama yang dipakai algoritma BFS adalah...", opts: ["A. Dictionary kosong","B. Tuple","C. Queue (FIFO)","D. Stack (LIFO)"], ans: "C", exp: "BFS menjelajah lapis demi lapis menggunakan antrean Queue (First-In First-Out)." }
     ],

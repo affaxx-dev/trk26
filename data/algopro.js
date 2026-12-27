@@ -75,6 +75,7 @@ window.PORTAL_DATA.modules.algopro = [
     ],
     sections: [
       {
+        workedExample: {"title":"Uji batas kelulusan","problem":"Nilai minimal 70. Bagaimana membuktikan alur keputusan tidak melewatkan nilai batas?","steps":["Baca satu nilai lalu bandingkan dengan 70 menggunakan ≥.","Telusuri 69, 70, dan 71. Hasilnya harus gagal, lulus, lulus.","Pastikan kedua cabang menampilkan hasil dan mencapai titik selesai.","Jika operatornya >, nilai 70 akan masuk cabang mana?"]},
         heading: "5 Ciri Algoritma Menurut Donald Knuth",
         type: "chips",
         chips: [
@@ -114,10 +115,10 @@ window.PORTAL_DATA.modules.algopro = [
       { front: "Simbol Decision di Flowchart", back: "Belah ketupat (diamond), memiliki minimal dua cabang keluar (True/False atau Ya/Tidak)." }
     ],
     quiz: [
-      { q: "Manakah yang BUKAN termasuk ciri algoritma menurut Donald Knuth?", opts: ["A. Berhenti (finite)","B. Berjalan tanpa henti selamanya","C. Jelas/tidak ambigu (definite)","D. Menghasilkan output"], ans: "B", exp: "Algoritma wajib berhenti setelah sejumlah langkah terbatas." },
-      { q: "Simbol flowchart berbentuk belah ketupat digunakan untuk menyatakan...", opts: ["A. Input data","B. Proses hitung","C. Keputusan / percabangan kondisi","D. Mulai/Selesai"], ans: "C", exp: "Diamond (belah ketupat) merepresentasikan selection/decision." },
-      { q: "Pendekatan memecah masalah besar yang kompleks menjadi bagian-bagian kecil yang teratur disebut...", opts: ["A. GOTO","B. Brute-Force","C. Random","D. Top-Down"], ans: "D", exp: "Top-Down mengurai masalah dari gambaran besar menuju sub-masalah kecil." },
-      { q: "Urutan tahapan penyelesaian masalah yang benar adalah...", opts: ["A. Coding -> Logika -> Algoritma -> Testing","B. Testing -> Coding -> Evaluasi -> Logika","C. Logika -> Algoritma -> Coding -> Testing -> Evaluasi","D. Evaluasi -> Algoritma -> Coding"], ans: "C", exp: "Rancangan logika dan algoritma dibuat terlebih dahulu sebelum menulis kode." }
+      { q: "Manakah yang BUKAN termasuk ciri algoritma menurut Donald Knuth?", opts: ["A. Berhenti (finite)","B. Tidak pernah berhenti","C. Jelas/tidak ambigu (definite)","D. Menghasilkan output"], ans: "B", exp: "Algoritma wajib berhenti setelah sejumlah langkah terbatas." },
+      { q: "Simbol flowchart berbentuk belah ketupat digunakan untuk menyatakan...", opts: ["A. Input data","B. Proses hitung","C. Keputusan","D. Mulai/Selesai"], ans: "C", exp: "Diamond (belah ketupat) merepresentasikan selection/decision." },
+      { q: "Pendekatan memecah masalah besar yang kompleks menjadi bagian-bagian kecil yang teratur disebut...", opts: ["A. GOTO","B. Brute-Force","C. Random","D. Top-Down"], ans: "D", why: ["GOTO memindahkan alur eksekusi, bukan membentuk hierarki submasalah.","Brute force mencoba kandidat solusi. Soal membahas pembagian pekerjaan.","Pemilihan acak tidak memberi struktur penyelesaian bertingkat.",""], exp: "Top-Down mengurai masalah dari gambaran besar menuju sub-masalah kecil." },
+      { q: "Urutan tahapan penyelesaian masalah yang benar adalah...", opts: ["A. Coding -> Logika -> Algoritma -> Evaluasi -> Testing","B. Testing -> Coding -> Evaluasi -> Algoritma -> Logika","C. Logika -> Algoritma -> Coding -> Testing -> Evaluasi","D. Evaluasi -> Algoritma -> Coding -> Testing -> Logika"], ans: "C", exp: "Rancangan logika dan algoritma dibuat terlebih dahulu sebelum menulis kode." }
     ],
     essays: [
       {
@@ -186,9 +187,9 @@ window.PORTAL_DATA.modules.algopro = [
     ],
     quiz: [
       { q: "Berapakah hasil evaluasi ekspresi Python 17 // 5 dan 17 % 5?", opts: ["A. 2 dan 3","B. 3 dan 2","C. 4 dan 3","D. 3.4 dan 2"], ans: "B", exp: "17 dibagi 5 adalah 3 (floor division) dengan sisa 2 (modulo)." },
-      { q: "Jika a = input('Angka: ') dan user mengetik 10, hasil dari a + a adalah...", opts: ["A. 100","B. 20","C. Error","D. '1010'"], ans: "D", exp: "Karena input() menghasilkan string, operator + menggabungkan teks '10' + '10' menjadi '1010'." },
+      { q: "Jika a = input('Angka: ') dan user mengetik 10, hasil dari a + a adalah...", opts: ["A. 100","B. 20","C. Error","D. '1010'"], ans: "D", why: ["100 menyerupai hasil perkalian angka 10 dengan 10. Operator di sini adalah penjumlahan string.","20 memerlukan konversi masukan ke bilangan lebih dahulu.","Dua string dapat digabung dengan operator + sehingga tipe operand sesuai.",""], exp: "Karena input() menghasilkan string, operator + menggabungkan teks '10' + '10' menjadi '1010'." },
       { q: "Operator yang digunakan untuk menghitung 2 pangkat 4 di Python adalah...", opts: ["A. 2 ^ 4","B. 2 // 4","C. 2 ** 4","D. 2 % 4"], ans: "C", exp: "Di Python, ** adalah pangkat sedangkan ^ adalah bitwise XOR." },
-      { q: "Di Python, blok kode di dalam if, for, atau def ditandai oleh...", opts: ["A. Titik koma ;","B. Kata kunci end","C. Kurung kurawal { }","D. Indentasi (spasi/tab konsisten)"], ans: "D", exp: "Indentasi merupakan bagian wajib sintaks Python." }
+      { q: "Di Python, blok kode di dalam if, for, atau def ditandai oleh...", opts: ["A. Titik koma ;","B. Kata kunci end","C. Kurung kurawal { }","D. Indentasi"], ans: "D", exp: "Indentasi merupakan bagian wajib sintaks Python." }
     ],
     essays: [
       {
@@ -255,8 +256,8 @@ window.PORTAL_DATA.modules.algopro = [
     quiz: [
       { q: "Jika kondisi nilai >= 60 diletakkan SEBELUM nilai >= 85 dalam blok if-elif, apa output untuk nilai = 92?", opts: ["A. Cabang >= 60","B. SyntaxError","C. Cabang >= 85","D. Keduanya dijalankan"], ans: "A", exp: "if-elif berhenti pada kondisi True pertama yang ditemui." },
       { q: "Metode string Python untuk menghapus semua spasi pada nama lalu mengubahnya menjadi huruf kecil adalah...", opts: ["A. nama.split().upper()","B. nama.strip().int()","C. nama.replace(' ', '').lower()","D. nama.cut(' ')"], ans: "C", exp: "replace(' ', '') membuang spasi dalam teks, dan lower() mengubah ke huruf kecil." },
-      { q: "Jika nim = '43326099', hasil ekspresi 'parkir' + nim[-3:] adalah...", opts: ["A. 'parkir6099'","B. Error","C. 'parkir433'","D. 'parkir099'"], ans: "D", exp: "Indeks -3: mengambil tiga karakter terakhir dari string." },
-      { q: "Mengapa program perlu memeriksa if jenis not in (1, 2) sebelum menghitung tarif?", opts: ["A. Mencegah perhitungan memakai nilai tak valid (input validation)","B. Menghapus variabel jenis","C. Supaya kode lebih panjang","D. Agar float berubah ke int"], ans: "A", exp: "Validasi input menjaga keandalan program saat user salah mengetik." }
+      { q: "Jika nim = '43326099', hasil ekspresi 'parkir' + nim[-3:] adalah...", opts: ["A. 'parkir6099'","B. Error","C. 'parkir433'","D. 'parkir099'"], ans: "D", why: ["6099 mengambil empat karakter terakhir. Batas -3 memulai tiga karakter dari akhir.","Kedua operand berupa string sehingga penggabungan sah.","433 berasal dari awal string, sedangkan indeks negatif dihitung dari ujung.",""], exp: "Indeks -3: mengambil tiga karakter terakhir dari string." },
+      { q: "Mengapa program perlu memeriksa if jenis not in (1, 2) sebelum menghitung tarif?", opts: ["A. Menolak input tak valid","B. Menghapus variabel jenis","C. Supaya kode lebih panjang","D. Agar float berubah ke int"], ans: "A", exp: "Validasi input menjaga keandalan program saat user salah mengetik." }
     ],
     essays: [
       {
@@ -282,6 +283,7 @@ window.PORTAL_DATA.modules.algopro = [
     ],
     sections: [
       {
+        workedExample: {"title":"Telusuri loop bersarang","problem":"Berapa kali perintah cetak dijalankan untuk dua baris dan tiga kolom?","steps":["Indeks baris dari range(2) adalah 0 dan 1.","Pada baris 0, range(3) menghasilkan pasangan (0,0), (0,1), (0,2).","Pada baris 1, indeks kolom kembali ke 0. Total ada enam cetakan.","Jika panjang baris kedua hanya dua, apakah rumus 2 × 3 masih berlaku?"]},
         heading: "Kapan Pakai for vs while?",
         type: "table",
         headers: ["Aspek", "for Loop", "while Loop"],
@@ -312,8 +314,8 @@ window.PORTAL_DATA.modules.algopro = [
     ],
     quiz: [
       { q: "Angka apa saja yang dihasilkan oleh range(2, 10, 3)?", opts: ["A. 2, 5, 8, 11","B. 2, 3, 10","C. 3, 6, 9","D. 2, 5, 8"], ans: "D", exp: "Mulai 2, melangkah +3, berhenti sebelum 10 -> 2, 5, 8." },
-      { q: "Mengapa variabel hasil untuk menghitung faktorial wajib dimulai dari 1, bukan 0?", opts: ["A. Perkalian dengan 0 akan selalu menghasilkan 0","B. Agar loop lebih cepat","C. Agar bertipe float","D. Python melarang angka 0"], ans: "A", exp: "1 adalah elemen identitas perkalian." },
-      { q: "Pernyataan untuk langsung menghentikan perulangan saat kata kunci pencarian sudah ditemukan adalah...", opts: ["A. next","B. skip","C. break","D. continue"], ans: "C", exp: "break keluar segera dari perulangan terdekat." },
+      { q: "Mengapa variabel hasil untuk menghitung faktorial wajib dimulai dari 1, bukan 0?", opts: ["A. Hasil kali selalu nol","B. Agar loop lebih cepat","C. Agar bertipe float","D. Python melarang angka 0"], ans: "A", exp: "1 adalah elemen identitas perkalian." },
+      { q: "Pernyataan untuk langsung menghentikan perulangan saat kata kunci pencarian sudah ditemukan adalah...", opts: ["A. next","B. skip","C. break","D. continue"], ans: "C", why: ["next mengambil nilai berikutnya dari iterator dan bukan perintah keluar dari loop.","skip bukan kata kunci kontrol perulangan Python.","","continue hanya melewati sisa iterasi saat ini lalu melanjutkan perulangan."], exp: "break keluar segera dari perulangan terdekat." },
       { q: "Untuk meminta input angka terus-menerus hingga user mengetik '0', struktur paling tepat adalah...", opts: ["A. while","B. if tunggal","C. tuple","D. import"], ans: "A", exp: "while ideal ketika jumlah pengulangan bergantung pada kondisi dinamis." }
     ],
     essays: [
@@ -339,6 +341,7 @@ window.PORTAL_DATA.modules.algopro = [
     ],
     sections: [
       {
+        workedExample: {"title":"Memilih struktur data","problem":"Tiga pemindaian kartu menghasilkan A, B, A. Kita perlu urutan dan jumlah peserta unik.","steps":["Simpan ['A','B','A'] sebagai list agar urutan dan pengulangan terjaga.","Bentuk set dari list tersebut. Anggotanya A dan B sehingga ada dua peserta.","Untuk menghitung frekuensi, gunakan dict dengan A bernilai 2 dan B bernilai 1.","Informasi apa yang hilang jika hanya set yang disimpan?"]},
         heading: "Perbandingan 4 Struktur Data Inti Python",
         type: "table",
         headers: ["Tipe", "Sintaks", "Urut?", "Mutable?", "Duplikat?", "Cocok Untuk"],
@@ -368,7 +371,7 @@ window.PORTAL_DATA.modules.algopro = [
       { front: "d.get(k, default)", back: "Membaca nilai dictionary secara aman tanpa memicu KeyError jika key belum tersedia." }
     ],
     quiz: [
-      { q: "Struktur data Python yang paling cocok untuk menghilangkan duplikasi nama mahasiswa dari daftar presensi adalah...", opts: ["A. tuple","B. int","C. set","D. list"], ans: "C", exp: "set otomatis hanya menyimpan elemen unik." },
+      { q: "Struktur data Python yang paling cocok untuk menghilangkan duplikasi nama mahasiswa dari daftar presensi adalah...", opts: ["A. tuple","B. int","C. set","D. list"], ans: "C", why: ["Tuple dapat berisi nilai berulang meskipun isinya tidak dapat diubah.","int menyimpan satu bilangan, bukan koleksi anggota unik.","","List tetap menyimpan kemunculan ganda ketika elemen yang sama ditambahkan."], exp: "set otomatis hanya menyimpan elemen unik." },
       { q: "Tipe data koleksi yang bersifat immutable (tidak dapat diubah isinya setelah dibuat) adalah...", opts: ["A. set","B. list","C. dict","D. tuple"], ans: "D", exp: "tuple bersifat immutable sehingga cocok untuk data konstan." },
       { q: "Jika data = {'nama': 'Raka'}, cara aman mengambil key 'ipk' tanpa memicu KeyError adalah...", opts: ["A. data['ipk']","B. data.pop('ipk')","C. data.get('ipk', 0.0)","D. data.find('ipk')"], ans: "C", exp: "Metode .get() mengembalikan nilai default bila key tidak ada." },
       { q: "Hasil evaluasi type({}) di Python adalah...", opts: ["A. <class 'dict'>","B. <class 'set'>","C. <class 'list'>","D. <class 'tuple'>"], ans: "A", exp: "Kurung kurawal kosong {} membentuk dictionary; gunakan set() untuk set kosong." }
@@ -396,6 +399,7 @@ window.PORTAL_DATA.modules.algopro = [
     ],
     sections: [
       {
+        workedExample: {"title":"Bedakan hasil dan tampilan","problem":"Fungsi luas(p,l) dipakai untuk menghitung ongkos ubin.","steps":["Tetapkan keluaran fungsi sebagai return p*l.","Panggilan luas(4,3) menghasilkan 12. Simpan ke variabel ukuran.","Kalikan ukuran dengan tarif 50.000 per meter persegi. Totalnya Rp600.000.","Jika fungsi hanya memanggil print tanpa return, nilai apa yang diterima pemanggil?"]},
         heading: "Konsep Inti Fungsi & Modularitas",
         type: "cards",
         items: [
@@ -423,10 +427,10 @@ window.PORTAL_DATA.modules.algopro = [
       { front: "Base Case pada Rekursi", back: "Kondisi penghenti wajib agar fungsi rekursif tidak terjebak pemanggilan tak terbatas." }
     ],
     quiz: [
-      { q: "Nilai apa yang dikembalikan sebuah fungsi Python jika tidak memiliki pernyataan return?", opts: ["A. '' (string kosong)","B. False","C. 0","D. None"], ans: "D", exp: "Secara default fungsi tanpa return mengembalikan objek None." },
-      { q: "Pada kode def hitung(a, b=10):, b=10 disebut sebagai...", opts: ["A. Exception","B. Default argument / parameter","C. Global variable","D. Lambda"], ans: "B", exp: "Jika pemanggil tidak mengisi argumen b, Python otomatis memakai 10." },
-      { q: "Manakah definisi fungsi lambda satu baris untuk mengalikan x dengan 2?", opts: ["A. f = lambda x: x * 2","B. def lambda x: x*2","C. f = (x) => x * 2","D. lambda(x) = x * 2"], ans: "A", exp: "Sintaks fungsi anonim Python adalah lambda argumen: ekspresi." },
-      { q: "Keuntungan utama memisahkan kumpulan fungsi ke file modul_akademik.py lalu memanggilnya via import adalah...", opts: ["A. Menghindari penggunaan variabel","B. Mempercepat kecepatan Wi-Fi","C. Kode lebih rapi, mudah diuji, dan reusable lintas file","D. Memperbesar ukuran RAM"], ans: "C", exp: "Modularitas menjaga pemisahan tanggung jawab dan memudahkan perawatan." }
+      { q: "Nilai apa yang dikembalikan sebuah fungsi Python jika tidak memiliki pernyataan return?", opts: ["A. '' (string kosong)","B. False","C. 0","D. None"], ans: "D", why: ["String kosong hanya diperoleh jika dikembalikan secara eksplisit atau dari ekspresi string.","False dan None sama-sama dapat dianggap salah dalam kondisi, tetapi keduanya berbeda.","Angka 0 adalah nilai numerik, bukan hasil implisit fungsi tanpa return.",""], exp: "Secara default fungsi tanpa return mengembalikan objek None." },
+      { q: "Pada kode def hitung(a, b=10):, b=10 disebut sebagai...", opts: ["A. Exception","B. Parameter baku","C. Global variable","D. Lambda"], ans: "B", exp: "Jika pemanggil tidak mengisi argumen b, Python otomatis memakai 10." },
+      { q: "Manakah definisi fungsi lambda satu baris untuk mengalikan x dengan 2?", opts: ["A. f = lambda x: 2*x","B. def lambda x: x*2","C. f = (x) => x * 2","D. lambda(x) = x * 2"], ans: "A", exp: "Sintaks fungsi anonim Python adalah lambda argumen: ekspresi." },
+      { q: "Keuntungan utama memisahkan kumpulan fungsi ke file modul_akademik.py lalu memanggilnya via import adalah...", opts: ["A. Menghindari penggunaan variabel","B. Mempercepat kecepatan Wi-Fi","C. Memudahkan uji dan pakai ulang","D. Memperbesar ukuran RAM"], ans: "C", exp: "Modularitas menjaga pemisahan tanggung jawab dan memudahkan perawatan." }
     ],
     essays: [
       {
@@ -451,6 +455,7 @@ window.PORTAL_DATA.modules.algopro = [
     ],
     sections: [
       {
+        workedExample: {"title":"Membaca data pesanan","problem":"Berkas JSON berisi {\"jumlah\":3}. Harga satuan Rp8.000.","steps":["Buka berkas dalam mode baca. Tangani berkas hilang secara terpisah dari JSON rusak.","Setelah parsing, pastikan kunci jumlah ada dan nilainya bilangan bulat positif.","Hitung 3 × Rp8.000 = Rp24.000. Tampilkan pesan khusus jika jumlah tidak valid.","Mengapa nilai yang hilang tidak boleh langsung dianggap nol?"]},
         heading: "Mode Berkas & Struktur Exception Handling",
         type: "table",
         headers: ["Mode / Blok", "Perilaku", "Kasus Penggunaan"],
@@ -480,7 +485,7 @@ window.PORTAL_DATA.modules.algopro = [
       { front: "ValueError vs FileNotFoundError", back: "ValueError saat nilai tak cocok (mis. int('abc')); FileNotFoundError saat berkas tidak ditemukan." }
     ],
     quiz: [
-      { q: "Mode open() yang menghapus seluruh isi file lama saat dibuka adalah...", opts: ["A. 'rt'","B. 'r'","C. 'a'","D. 'w'"], ans: "D", exp: "Mode 'w' membuat file baru bila belum ada, atau mengosongkan (truncate) total isi file lama bila file sudah ada." },
+      { q: "Mode open() yang menghapus seluruh isi file lama saat dibuka adalah...", opts: ["A. 'rt'","B. 'r'","C. 'a'","D. 'w'"], ans: "D", why: ["rt membuka teks untuk dibaca, bukan untuk mengganti isi.","r memilih pembacaan dan tidak memotong isi lama.","a menambahkan tulisan di akhir sambil mempertahankan isi terdahulu.",""], exp: "Mode 'w' membuat file baru bila belum ada, atau mengosongkan (truncate) total isi file lama bila file sudah ada." },
       { q: "Error yang muncul saat menjalankan int('Polines') di Python adalah...", opts: ["A. ValueError","B. FileNotFoundError","C. ZeroDivisionError","D. KeyError"], ans: "A", exp: "String huruf tidak bisa dikonversi ke integer sehingga memicu ValueError." },
       { q: "Fungsi dari modul json untuk mengubah objek list/dict Python langsung ke dalam file adalah...", opts: ["A. json.parse()","B. json.dump()","C. json.open()","D. json.load()"], ans: "B", exp: "json.dump(obj, file) melakukan serialisasi langsung ke objek berkas." },
       { q: "Pada blok try-except-else-finally, blok yang SELALU dieksekusi baik terjadi error maupun tidak adalah...", opts: ["A. finally","B. else","C. try","D. except"], ans: "A", exp: "Blok finally selalu berjalan di akhir untuk pembersihan sumber daya." }
@@ -540,8 +545,8 @@ window.PORTAL_DATA.modules.algopro = [
       { front: "Kapan Linear Search tetap dipilih?", back: "Saat data berukuran kecil, belum terurut, atau pencarian hanya dilakukan sekali saja." }
     ],
     quiz: [
-      { q: "Syarat wajib sebelum algoritma Binary Search dapat digunakan dengan benar adalah...", opts: ["A. Data harus bertipe string","B. Data harus sudah terurut (sorted)","C. Jumlah data wajib ganjil","D. Data disimpan di file TXT"], ans: "B", exp: "Binary Search hanya valid pada koleksi terurut yang mendukung akses acak berbasis indeks (seperti list/array)." },
-      { q: "Kira-kira berapa jumlah perbandingan maksimal Binary Search pada 1.024 data terurut?", opts: ["A. 512","B. ~10–11","C. 100","D. 1.024"], ans: "B", exp: "Rumus iterasi maksimum Binary Search: floor(log2(1024)) + 1 = 10 + 1 = 11 langkah (~10–11 perbandingan)." },
+      { q: "Syarat wajib sebelum algoritma Binary Search dapat digunakan dengan benar adalah...", opts: ["A. Data harus bertipe string","B. Data sudah terurut","C. Jumlah data wajib ganjil","D. Data disimpan di file TXT"], ans: "B", exp: "Binary Search hanya valid pada koleksi terurut yang mendukung akses acak berbasis indeks (seperti list/array)." },
+      { q: "Kira-kira berapa jumlah perbandingan maksimal Binary Search pada 1.024 data terurut?", opts: ["A. 512","B. 11","C. 100","D. 1.024"], ans: "B", why: ["512 adalah ukuran sisa setelah satu pembagian, bukan jumlah langkah.","","100 tidak mengikuti penyusutan ruang pencarian menjadi separuh tiap langkah.","1024 merupakan banyak elemen. Pencarian biner tidak memeriksa satu demi satu."], exp: "Rumus iterasi maksimum Binary Search: floor(log2(1024)) + 1 = 10 + 1 = 11 langkah (~10–11 perbandingan)." },
       { q: "Jika target < data[mid] pada data ascending, pembaruan batas yang benar adalah...", opts: ["A. high = mid + 1","B. low = mid + 1","C. high = mid - 1","D. low = 0"], ans: "C", exp: "Target berada di belahan kiri sehingga batas kanan digeser ke mid - 1." },
       { q: "Kompleksitas waktu kasus terburuk dari Linear Search adalah...", opts: ["A. O(1)","B. O(n)","C. O(log n)","D. O(n^2)"], ans: "B", exp: "Pada kasus terburuk semua n elemen harus diperiksa." }
     ],
@@ -568,6 +573,7 @@ window.PORTAL_DATA.modules.algopro = [
     ],
     sections: [
       {
+        workedExample: {"title":"Hitung ukuran citra RGB","problem":"Berapa banyak data warna pada gambar 100 × 80 piksel dengan 8 bit per kanal tanpa alfa?","steps":["Luas gambar adalah 8.000 piksel.","Setiap piksel memiliki tiga kanal, masing-masing satu byte.","Data warna mentah berukuran 24.000 byte. Ukuran berkas PNG dapat berbeda akibat kompresi dan metadata.","Jika kanal alfa 8 bit ditambahkan, berapa byte per piksel?"]},
         heading: "4 Konsep Inti di Balik StegoVault",
         type: "table",
         headers: ["Konsep", "Analogi", "Detail Teknis"],
@@ -599,7 +605,7 @@ window.PORTAL_DATA.modules.algopro = [
     quiz: [
       { q: "Berapa banyak channel warna (R/G/B) yang dibutuhkan untuk menyembunyikan 1 karakter ASCII (8 bit) memakai LSB 1-bit?", opts: ["A. 3 channel","B. 255 channel","C. 1 channel","D. 8 channel"], ans: "D", exp: "1 byte = 8 bit sehingga membutuhkan 8 channel warna (~3 pixel)." },
       { q: "Mengapa hasil gambar steganografi LSB wajib disimpan dalam format PNG?", opts: ["A. Python hanya bisa membuka PNG","B. PNG bersifat lossless sehingga nilai bit pixel tidak diubah kompresi","C. File PNG lebih kecil dari semua format","D. JPG tidak mendukung warna merah"], ans: "B", exp: "Kompresi lossy pada JPG menghancurkan bit paling belakang yang membawa pesan." },
-      { q: "Jika pixel_r = 101 dan bit pesan = 0, hasil dari (pixel_r & 0xFE) | 0 adalah...", opts: ["A. 101","B. 100","C. 102","D. 0"], ans: "B", exp: "0xFE mengosongkan bit terakhir (101 menjadi 100)." },
+      { q: "Jika pixel_r = 101 dan bit pesan = 0, hasil dari (pixel_r & 0xFE) | 0 adalah...", opts: ["A. 101","B. 100","C. 102","D. 0"], ans: "B", why: ["101 masih ganjil sehingga bit satuan belum menjadi nol.","","102 memang genap, tetapi bit lain juga berubah. Operasi ini hanya mengosongkan bit satuan.","Yang disetel nol hanya satu bit, bukan seluruh nilai kanal."], exp: "0xFE mengosongkan bit terakhir (101 menjadi 100)." },
       { q: "Peran SHA-256 + XOR di StegoVault adalah...", opts: ["A. Mengenkripsi pesan dengan password agar tak terbaca walau LSB dibongkar","B. Mengganti format PNG ke JPG","C. Mempercepat GUI","D. Memperbesar resolusi gambar"], ans: "A", exp: "Steganografi menyembunyikan keberadaan pesan; SHA-256 + XOR melindungi isinya secara konseptual. Catatan keamanan: skema XOR ini untuk tujuan pembelajaran, bukan pengganti enkripsi produksi terautentikasi (seperti AES-GCM)." }
     ],
     essays: [

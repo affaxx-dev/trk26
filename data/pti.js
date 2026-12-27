@@ -157,10 +157,10 @@ window.PORTAL_DATA.modules.pti = [
       { front: "Porter Cost Leadership", back: "Strategi bersaing dengan menekan biaya produksi/operasional serendah mungkin." }
     ],
     quiz: [
-      { q: "Nilai rata-rata kelas yang dihitung dari daftar nilai mentah siswa merupakan contoh dari...", opts: ["A. Raw Data","B. Hardware","C. Information","D. Procedures"], ans: "C", exp: "Data mentah yang telah diproses menjadi bermakna disebut Information." },
+      { q: "Nilai rata-rata kelas yang dihitung dari daftar nilai mentah siswa merupakan contoh dari...", opts: ["A. Raw Data","B. Hardware","C. Information","D. Procedures (prosedur)"], ans: "C", exp: "Data mentah yang telah diproses menjadi bermakna disebut Information." },
       { q: "Karakteristik informasi bernilai yang memastikan informasi bebas dari kesalahan adalah...", opts: ["A. Accessibility","B. Accuracy","C. Simplicity","D. Flexibility"], ans: "B", exp: "Accuracy berarti informasi akurat dan bebas dari kesalahan (error-free)." },
-      { q: "Apa tujuan utama feedback dalam sistem informasi?", opts: ["A. Membatasi akses user","B. Menghapus data lama","C. Mengganti hardware","D. Mengevaluasi dan meningkatkan kinerja sistem"], ans: "D", exp: "Feedback mengevaluasi output untuk perbaikan kinerja sistem agar tujuan tercapai." },
-      { q: "Komponen CBIS yang dianggap paling menentukan keberhasilan penerapan sistem informasi adalah...", opts: ["A. People","B. Hardware","C. Cable","D. Printer"], ans: "A", exp: "People (pengguna, pengembang, manajer) adalah elemen terpenting dalam CBIS." },
+      { q: "Apa tujuan utama feedback dalam sistem informasi?", opts: ["A. Membatasi akses user","B. Menghapus data lama","C. Mengganti hardware","D. Memperbaiki kinerja"], ans: "D", exp: "Feedback mengevaluasi output untuk perbaikan kinerja sistem agar tujuan tercapai." },
+      { q: "Komponen CBIS yang dianggap paling menentukan keberhasilan penerapan sistem informasi adalah...", opts: ["A. People","B. Hardware","C. Cable","D. Printer"], ans: "A", why: ["","Perangkat keras memproses masukan, tetapi manusia menentukan tujuan penggunaannya.","Kabel hanya menjadi jalur pengiriman sinyal.","Printer menyajikan keluaran dan tidak menilai manfaat informasi."], exp: "People (pengguna, pengembang, manajer) adalah elemen terpenting dalam CBIS." },
       { q: "Jaringan internal perusahaan yang dibuka sebagian untuk mitra pemasok terpilih disebut...", opts: ["A. Intranet","B. Darknet","C. Extranet","D. Internet"], ans: "C", exp: "Extranet memperluas akses Intranet secara aman kepada mitra bisnis eksternal." }
     ],
     essays: [
@@ -248,7 +248,7 @@ window.PORTAL_DATA.modules.pti = [
       { front: "E-Business vs E-Commerce", back: "E-Business mencakup seluruh proses bisnis digital; E-Commerce fokus pada transaksi jual-beli daring." }
     ],
     quiz: [
-      { q: "Dalam konsep S.M.A.R.T. Economy, huruf 'M' merujuk pada...", opts: ["A. Marketing","B. Management","C. Manufacturing","D. Mobile"], ans: "D", exp: "S.M.A.R.T. Economy = Social, Mobile, Apps, Real-Time, Trusted." },
+      { q: "Dalam konsep S.M.A.R.T. Economy, huruf 'M' merujuk pada...", opts: ["A. Marketing","B. Management","C. Manufacturing","D. Mobile"], ans: "D", why: ["Marketing adalah kegiatan pemasaran, bukan unsur M pada rumusan di modul.","Management menjelaskan pengelolaan, bukan akses lewat perangkat bergerak.","Manufacturing berkaitan dengan produksi barang, bukan mobilitas.",""], exp: "S.M.A.R.T. Economy = Social, Mobile, Apps, Real-Time, Trusted." },
       { q: "Tiga komponen utama dari digital economy adalah...", opts: ["A. E-business infrastructure, e-business, dan e-commerce","B. Pertanian, manufaktur, dan transportasi","C. Hardware, listrik, dan konstruksi","D. Marketing, akuntansi, dan HR"], ans: "A", exp: "Tiga pilar ekonomi digital adalah infrastruktur e-business, proses e-business, dan transaksi e-commerce." },
       { q: "Kesenjangan akses terhadap infrastruktur internet dan literasi teknologi antarwilayah dikenal sebagai...", opts: ["A. Disintermediation","B. Scalability","C. Globalization","D. Digital Divide"], ans: "D", exp: "Digital Divide adalah jurang ketimpangan akses dan kemampuan memanfaatkan teknologi digital." },
       { q: "Huruf 'T' pada S.M.A.R.T. Economy menekankan pentingnya...", opts: ["A. Teleconference","B. Trusted (keamanan & kepercayaan)","C. Traditional","D. Hardware Terminal"], ans: "B", exp: "Trusted mencakup keamanan pembayaran, reputasi/ulasan, dan transparansi transaksi." }
@@ -327,8 +327,8 @@ window.PORTAL_DATA.modules.pti = [
     ],
     quiz: [
       { q: "Komponen software yang berfungsi menjembatani komunikasi antar aplikasi berbeda (mis. web toko dengan payment gateway & CRM) disebut...", opts: ["A. Middleware","B. Operating System","C. Firewall","D. Compiler"], ans: "A", exp: "Middleware menghubungkan dan mengintegrasikan berbagai aplikasi atau layanan yang berbeda." },
-      { q: "Jenis database yang paling cocok untuk menyimpan data tidak terstruktur atau semi-terstruktur (mis. feed media sosial & log sensor) adalah...", opts: ["A. Pita magnetik","B. NoSQL Database","C. ROM","D. Spreadsheet"], ans: "B", exp: "NoSQL dirancang fleksibel untuk data tidak terstruktur dan semi-terstruktur." },
-      { q: "Standar keamanan internasional khusus untuk pemrosesan data kartu pembayaran elektronik adalah...", opts: ["A. BIOS","B. HTML5","C. JPEG","D. PCI DSS"], ans: "D", exp: "PCI DSS mengatur keamanan penyimpanan, pemrosesan, dan transmisi data kartu pembayaran." },
+      { q: "Jenis database yang paling cocok untuk menyimpan data tidak terstruktur atau semi-terstruktur (mis. feed media sosial & log sensor) adalah...", opts: ["A. Pita magnetik","B. NoSQL","C. ROM","D. Spreadsheet"], ans: "B", exp: "NoSQL dirancang fleksibel untuk data tidak terstruktur dan semi-terstruktur." },
+      { q: "Standar keamanan internasional khusus untuk pemrosesan data kartu pembayaran elektronik adalah...", opts: ["A. BIOS","B. ISO 9001","C. JPEG","D. PCI DSS"], ans: "D", why: ["BIOS menangani inisialisasi perangkat komputer.","ISO 9001 membahas sistem manajemen mutu secara umum.","JPEG adalah format kompresi citra, bukan standar pengelolaan data pembayaran.",""], exp: "PCI DSS mengatur keamanan penyimpanan, pemrosesan, dan transmisi data kartu pembayaran." },
       { q: "Kemampuan infrastruktur untuk menambah kapasitas saat terjadi lonjakan pengunjung promo disebut...", opts: ["A. Redundancy","B. Scalability","C. Latency","D. Depreciation"], ans: "B", exp: "Scalability adalah kemampuan sistem menyesuaikan kapasitas menghadapi perubahan beban trafik." }
     ],
     essays: [
@@ -412,10 +412,10 @@ window.PORTAL_DATA.modules.pti = [
       { front: "SAN", back: "Storage Area Network: jaringan berkecepatan tinggi khusus yang menghubungkan server ke perangkat penyimpanan enterprise." }
     ],
     quiz: [
-      { q: "Fungsi utama Operating System (OS) adalah...", opts: ["A. Membuat desain grafis","B. Mengganti database","C. Mengedit dokumen teks saja","D. Mengelola sumber daya hardware dan software komputer"], ans: "D", exp: "OS adalah System Software utama yang mengelola hardware, memori, file, jaringan, dan aplikasi." },
+      { q: "Fungsi utama Operating System (OS) adalah...", opts: ["A. Membuat desain grafis","B. Mengganti database","C. Mengedit dokumen teks saja","D. Mengelola sumber daya"], ans: "D", exp: "OS adalah System Software utama yang mengelola hardware, memori, file, jaringan, dan aplikasi." },
       { q: "Software yang dikembangkan secara khusus dan dimiliki sepenuhnya oleh satu perusahaan disebut...", opts: ["A. Proprietary software","B. Middleware","C. Open-source software","D. Utility software"], ans: "A", exp: "Proprietary software adalah perangkat lunak berhak milik eksklusif/tertutup — bisa dikembangkan sendiri (custom/in-house) maupun dibeli sebagai produk komersial berlisensi (COTS tertutup)." },
-      { q: "Bagian CPU yang bertugas menjalankan perhitungan matematika dan perbandingan logika adalah...", opts: ["A. ROM","B. ALU","C. SSD","D. Bus"], ans: "B", exp: "ALU (Arithmetic Logic Unit) menangani operasi aritmatika dan logika." },
-      { q: "Cetak biru strategis TI yang mencakup penyelarasan bisnis dan sistem di seluruh organisasi adalah...", opts: ["A. Personal Sphere","B. RAM","C. Enterprise Architecture (EA)","D. Utility Software"], ans: "C", exp: "EA mendefinisikan struktur strategis sistem informasi di level seluruh organisasi." }
+      { q: "Bagian CPU yang bertugas menjalankan perhitungan matematika dan perbandingan logika adalah...", opts: ["A. ROM","B. ALU","C. SSD","D. Bus"], ans: "B", why: ["ROM menyimpan instruksi atau data yang bertahan tanpa daya.","","SSD berfungsi sebagai penyimpanan sekunder.","Bus membawa data dan sinyal antarbagian komputer."], exp: "ALU (Arithmetic Logic Unit) menangani operasi aritmatika dan logika." },
+      { q: "Cetak biru strategis TI yang mencakup penyelarasan bisnis dan sistem di seluruh organisasi adalah...", opts: ["A. Personal Sphere","B. RAM","C. Arsitektur TI perusahaan","D. Utility Software"], ans: "C", exp: "EA mendefinisikan struktur strategis sistem informasi di level seluruh organisasi." }
     ],
     essays: [
       {
@@ -495,7 +495,7 @@ window.PORTAL_DATA.modules.pti = [
       { front: "Certificate Authority (CA)", back: "Pihak ketiga tepercaya yang menerbitkan dan memverifikasi sertifikat digital SSL/TLS." }
     ],
     quiz: [
-      { q: "Seseorang menjual smartphone bekas kepada individu lain melalui marketplace online. Ini adalah contoh...", opts: ["A. ERP","B. C2C","C. B2B","D. B2C"], ans: "B", exp: "Transaksi antarindividu (konsumen ke konsumen) lewat perantara platform adalah C2C." },
+      { q: "Seseorang menjual smartphone bekas kepada individu lain melalui marketplace online. Ini adalah contoh...", opts: ["A. ERP","B. C2C","C. B2B","D. B2C"], ans: "B", why: ["ERP menyatukan proses bisnis, bukan klasifikasi pihak yang bertransaksi.","","B2B mengharuskan kedua pihak berstatus pelaku bisnis.","Pada B2C, penjual merupakan bisnis. Penjual dalam kasus ini individu."], exp: "Transaksi antarindividu (konsumen ke konsumen) lewat perantara platform adalah C2C." },
       { q: "Sistem perusahaan yang berfokus mengelola aliran bahan baku dari pemasok hingga pengiriman ke pelanggan adalah...", opts: ["A. SCM","B. CRM","C. TPS","D. MIS"], ans: "A", exp: "Supply Chain Management (SCM) mengelola seluruh rantai pasok barang dan jasa." },
       { q: "Pemrosesan gaji karyawan yang dikumpulkan selama satu bulan lalu dijalankan sekaligus di akhir bulan termasuk...", opts: ["A. Real-Time Analytics","B. Batch Processing","C. Virtual Reality","D. OLTP"], ans: "B", exp: "Batch processing menumpuk transaksi lalu memprosesnya serentak pada waktu tertentu." },
       { q: "Protokol enkripsi yang melindungi data transaksi di browser (ditandai gembok HTTPS) adalah...", opts: ["A. SSL/TLS","B. DNS","C. FTP","D. SMTP"], ans: "A", exp: "SSL/TLS mengenkripsi komunikasi antara browser pengguna dan server web." }
@@ -584,7 +584,7 @@ window.PORTAL_DATA.modules.pti = [
       { q: "Sebuah supermarket memesan barang otomatis saat stok menyentuh batas minimum. Jenis keputusan ini adalah...", opts: ["A. Nonprogrammed decision","B. Programmed decision","C. Strategic decision","D. Unstructured decision"], ans: "B", exp: "Keputusan berulang dengan aturan pasti yang mudah diotomatisasi adalah Programmed decision." },
       { q: "Perusahaan ingin menerima laporan HANYA jika tingkat cacat produksi melewati batas wajar. Laporan yang dipakai adalah...", opts: ["A. Annual report","B. Demand report","C. Scheduled report","D. Exception report"], ans: "D", exp: "Exception report terpicu otomatis ketika kondisi tidak normal/melewati ambang batas." },
       { q: "Pada fase mana dalam pengambilan keputusan masalah atau peluang diidentifikasi?", opts: ["A. Implementation stage","B. Design stage","C. Intelligence stage","D. Choice stage"], ans: "C", exp: "Intelligence stage adalah tahap pertama untuk mengenali dan mendefinisikan masalah/peluang." },
-      { q: "Model pengambilan keputusan yang mengandalkan pedoman praktis atau 'rule of thumb' disebut...", opts: ["A. Heuristics","B. Optimization","C. Batching","D. Normalization"], ans: "A", exp: "Heuristics menggunakan aturan praktis/pengalaman untuk mencari solusi baik secara cepat." }
+      { q: "Model pengambilan keputusan yang mengandalkan pedoman praktis atau 'rule of thumb' disebut...", opts: ["A. Heuristics","B. Optimization","C. Batching","D. Normalization"], ans: "A", why: ["","Optimasi mencari hasil terbaik menurut fungsi tujuan dan batasan.","Batching mengelompokkan pekerjaan untuk diproses bersama.","Normalisasi menata struktur data dan tidak menghasilkan pedoman keputusan praktis."], exp: "Heuristics menggunakan aturan praktis/pengalaman untuk mencari solusi baik secara cepat." }
     ],
     essays: [
       {
@@ -666,9 +666,9 @@ window.PORTAL_DATA.modules.pti = [
     ],
     quiz: [
       { q: "Pada fase SDLC mana kebutuhan pengguna dikumpulkan dan dianalisis hingga menghasilkan dokumen SRS?", opts: ["A. Implementation","B. Analysis","C. Design","D. Maintenance"], ans: "B", exp: "Fase Analysis mengumpulkan, menganalisis, dan memvalidasi kebutuhan ke dalam dokumen SRS." },
-      { q: "Tim membuat versi awal aplikasi, meminta masukan pengguna, lalu memperbaikinya berulang kali. Pendekatan ini adalah...", opts: ["A. COTS","B. Outsourcing","C. Prototyping","D. Waterfall"], ans: "C", exp: "Prototyping membangun prototipe awal lalu menyempurnakannya secara iteratif berdasarkan feedback." },
+      { q: "Tim membuat versi awal aplikasi, meminta masukan pengguna, lalu memperbaikinya berulang kali. Pendekatan ini adalah...", opts: ["A. COTS","B. Outsourcing","C. Prototyping","D. Waterfall"], ans: "C", why: ["COTS berarti memakai produk siap beli. Kasus ini menekankan pengujian versi awal.","Outsourcing menjawab siapa yang mengerjakan, bukan cara meminta umpan balik.","","Waterfall menekankan tahapan berurutan. Petunjuk soal adalah memperbaiki purwarupa melalui umpan balik."], exp: "Prototyping membangun prototipe awal lalu menyempurnakannya secara iteratif berdasarkan feedback." },
       { q: "Pengujian akhir oleh pengguna/klien sebelum sistem resmi diluncurkan (go-live) disebut...", opts: ["A. Unit Testing","B. Stress Testing","C. Feasibility Study","D. User Acceptance Testing (UAT)"], ans: "D", exp: "UAT memastikan sistem memenuhi seluruh kebutuhan bisnis dan layak diterima klien." },
-      { q: "Keluaran utama dari fase Planning dalam SDLC tradisional adalah...", opts: ["A. Sertifikat SSL","B. Laporan Penjualan","C. Feasibility Report","D. Kode Sumber"], ans: "C", exp: "Fase Planning mengevaluasi kelayakan teknis, ekonomi, dan jadwal dalam Feasibility Report." }
+      { q: "Keluaran utama dari fase Planning dalam SDLC tradisional adalah...", opts: ["A. Sertifikat SSL","B. Laporan Penjualan","C. Studi kelayakan","D. Kode Sumber"], ans: "C", exp: "Fase Planning mengevaluasi kelayakan teknis, ekonomi, dan jadwal dalam Feasibility Report." }
     ],
     essays: [
       {
@@ -743,7 +743,7 @@ window.PORTAL_DATA.modules.pti = [
       { q: "Apa kepanjangan ETL dalam Business Intelligence?", opts: ["A. Explore, Track, Learn","B. Extract, Transform, Load","C. Evaluate, Transfer, Link","D. Execute, Test, Launch"], ans: "B", exp: "ETL = Extract (ambil), Transform (bersihkan/ubah format), Load (muat ke Data Warehouse)." },
       { q: "Perusahaan logistik memakai analisis data untuk merekomendasikan rute pengiriman terbaik demi menekan biaya. Ini adalah...", opts: ["A. Descriptive analytics","B. Diagnostic analytics","C. Predictive analytics","D. Prescriptive analytics"], ans: "D", exp: "Prescriptive analytics memberikan rekomendasi tindakan optimal." },
       { q: "Analisis data untuk menjawab pertanyaan 'Mengapa penjualan cabang A turun 20% bulan lalu?' termasuk...", opts: ["A. Predictive","B. Prescriptive","C. Diagnostic","D. Descriptive"], ans: "C", exp: "Diagnostic analytics menggali akar penyebab suatu kejadian." },
-      { q: "Basis data terpusat yang menyimpan data historis terpadu dari berbagai sumber untuk keperluan analitik disebut...", opts: ["A. Compiler","B. Cache","C. BIOS","D. Data Warehouse"], ans: "D", exp: "Data Warehouse menampung data historis hasil ETL untuk dianalisis dengan OLAP/BI." }
+      { q: "Basis data terpusat yang menyimpan data historis terpadu dari berbagai sumber untuk keperluan analitik disebut...", opts: ["A. Compiler","B. Cache","C. BIOS","D. Data Warehouse"], ans: "D", why: ["Compiler menerjemahkan kode sumber.","Cache menampung data untuk mempercepat akses, bukan menyatukan riwayat bisnis.","BIOS berperan saat komputer mulai bekerja.",""], exp: "Data Warehouse menampung data historis hasil ETL untuk dianalisis dengan OLAP/BI." }
     ],
     essays: [
       {
@@ -826,7 +826,7 @@ window.PORTAL_DATA.modules.pti = [
     ],
     quiz: [
       { q: "Platform belanja online otomatis menambah kapasitas server saat promo besar. Karakteristik cloud apa ini?", opts: ["A. Rapid elasticity","B. Resource pooling","C. Measured service","D. Ubiquitous network access"], ans: "A", exp: "Rapid elasticity memungkinkan sumber daya bertambah/berkurang otomatis mengikuti permintaan." },
-      { q: "Developer ingin membangun dan men-deploy aplikasi tanpa mengurus server/OS di bawahnya. Model paling cocok adalah...", opts: ["A. SaaS","B. MIS","C. IaaS","D. PaaS"], ans: "D", exp: "Platform as a Service (PaaS) menyediakan platform runtime sehingga developer cukup fokus pada kode." },
+      { q: "Developer ingin membangun dan men-deploy aplikasi tanpa mengurus server/OS di bawahnya. Model paling cocok adalah...", opts: ["A. SaaS","B. MIS","C. IaaS","D. PaaS"], ans: "D", why: ["SaaS menyediakan aplikasi siap pakai. Pengembang dalam soal masih membuat aplikasi sendiri.","MIS merupakan jenis sistem informasi, bukan lapisan layanan komputasi awan.","IaaS menyediakan infrastruktur, sedangkan pengembang masih mengelola lingkungan sistemnya.",""], exp: "Platform as a Service (PaaS) menyediakan platform runtime sehingga developer cukup fokus pada kode." },
       { q: "Gmail dan Google Docs yang langsung dipakai pengguna lewat browser termasuk model layanan...", opts: ["A. SaaS","B. On-Premise","C. IaaS","D. PaaS"], ans: "A", exp: "SaaS menyediakan aplikasi siap pakai melalui internet." },
       { q: "Model deployment cloud yang dipakai bersama oleh beberapa rumah sakit dengan standar regulasi yang sama disebut...", opts: ["A. Public Cloud","B. Private Cloud","C. Community Cloud","D. Personal Cloud"], ans: "C", exp: "Community Cloud berbagi infrastruktur bagi beberapa organisasi dengan kepentingan/regulasi serupa." }
     ],
@@ -900,9 +900,9 @@ window.PORTAL_DATA.modules.pti = [
       { front: "Haptic Feedback", back: "Umpan balik sentuhan/getaran pada perangkat VR untuk meningkatkan pengalaman multi-sensori." }
     ],
     quiz: [
-      { q: "Pelanggan memakai aplikasi smartphone untuk melihat bagaimana sofa virtual terlihat di ruang tamunya yang asli. Ini adalah...", opts: ["A. Augmented Reality (AR)","B. Business Intelligence","C. Cloud Computing","D. Virtual Reality (VR)"], ans: "A", exp: "AR menambahkan objek digital di atas tampilan dunia nyata melalui kamera smartphone." },
-      { q: "Apa yang dimaksud dengan Extended Reality (XR)?", opts: ["A. Layanan cloud storage","B. Teknologi khusus game online","C. Istilah payung yang mencakup VR, AR, dan MR","D. Metode menambah RAM"], ans: "C", exp: "XR adalah umbrella term untuk seluruh teknologi imersif (VR, AR, dan MR)." },
-      { q: "Teknologi imersif yang menempatkan pengguna sepenuhnya ke dalam simulasi 3D dan menutup pandangan dunia nyata adalah...", opts: ["A. VR","B. AR","C. MIS","D. SQL"], ans: "A", exp: "Virtual Reality (VR) membenamkan pengguna penuh dalam lingkungan 3D buatan komputer." },
+      { q: "Pelanggan memakai aplikasi smartphone untuk melihat bagaimana sofa virtual terlihat di ruang tamunya yang asli. Ini adalah...", opts: ["A. Augmented Reality","B. Business Intelligence","C. Cloud Computing","D. Virtual Reality (VR)"], ans: "A", exp: "AR menambahkan objek digital di atas tampilan dunia nyata melalui kamera smartphone." },
+      { q: "Apa yang dimaksud dengan Extended Reality (XR)?", opts: ["A. Layanan cloud storage","B. Teknologi khusus game online","C. Payung bagi VR, AR, dan MR","D. Metode menambah RAM"], ans: "C", exp: "XR adalah umbrella term untuk seluruh teknologi imersif (VR, AR, dan MR)." },
+      { q: "Teknologi imersif yang menempatkan pengguna sepenuhnya ke dalam simulasi 3D dan menutup pandangan dunia nyata adalah...", opts: ["A. VR","B. AR","C. MIS","D. SQL"], ans: "A", why: ["","AR menambahkan unsur digital sambil mempertahankan pandangan dunia nyata.","MIS menyajikan informasi untuk manajemen.","SQL digunakan untuk berinteraksi dengan basis data."], exp: "Virtual Reality (VR) membenamkan pengguna penuh dalam lingkungan 3D buatan komputer." },
       { q: "Microsoft HoloLens 2 yang memungkinkan objek virtual menempel dan merespons mesin fisik adalah contoh...", opts: ["A. IaaS","B. Traditional Economy","C. Mixed Reality (MR)","D. Batch Processing"], ans: "C", exp: "MR memadukan dunia nyata dan virtual secara interaktif." }
     ],
     essays: [

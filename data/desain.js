@@ -60,6 +60,7 @@ window.PORTAL_DATA.modules.desain = [
     ],
     sections: [
       {
+        workedExample: {"title":"Logo untuk layar dan cetak","problem":"Satu logo dipakai sebagai avatar kecil dan spanduk besar.","steps":["Simpan bentuk utama sebagai kurva vektor agar dapat diubah ukurannya.","Ekspor salinan RGB sesuai ukuran avatar. Periksa apakah garis tipis masih terlihat.","Untuk cetak, ikuti profil warna yang diminta percetakan dan periksa hasil uji cetak.","Mengapa mengubah PNG kecil ke format berkas vektor saja tidak menambah detail?"]},
         heading: "Vektor vs Raster & Mode Warna RGB vs CMYK",
         type: "table",
         headers: ["Aspek", "Vektor (CDR/SVG/AI)", "Raster / Bitmap (JPG/PNG)"],
@@ -93,7 +94,7 @@ window.PORTAL_DATA.modules.desain = [
     ],
     quiz: [
       { q: "Format dan jenis grafis terbaik untuk menyerahkan file master logo UMKM agar bisa dicetak di stiker kecil hingga papan nama raksasa adalah...", opts: ["A. Vektor (SVG/CDR/PDF)","B. Bitmap resolusi rendah (JPG)","C. Screenshot layar","D. GIF animasi"], ans: "A", exp: "Grafis vektor tidak pecah saat diskalakan ke ukuran berapa pun." },
-      { q: "Saat membuat desain khusus unggahan media sosial (1080×1350 px), mode warna yang paling tepat adalah...", opts: ["A. Grayscale","B. Duotone","C. RGB","D. CMYK"], ans: "C", exp: "Media digital berbasis cahaya layar memakai mode warna RGB." },
+      { q: "Saat membuat desain khusus unggahan media sosial (1080×1350 px), mode warna yang paling tepat adalah...", opts: ["A. Grayscale","B. Duotone","C. RGB","D. CMYK"], ans: "C", why: ["Grayscale hanya menyediakan tingkat abu-abu sehingga warna penuh hilang.","Duotone membatasi palet ke dua warna dasar, bukan seluruh warna layar.","","CMYK memodelkan tinta cetak. Media yang dituju adalah layar."], exp: "Media digital berbasis cahaya layar memakai mode warna RGB." },
       { q: "Tombol pintas (shortcut) di CorelDRAW untuk membuka menu Edit Fill / gradien warna adalah...", opts: ["A. F11","B. F8","C. F2","D. F5"], ans: "A", exp: "F11 membuka Edit Fill (termasuk Fountain Fill), sedangkan F8 untuk Text Tool." },
       { q: "Mengapa desain berwarna biru elektrik cerah di layar RGB tampak sedikit redup saat dicetak di spanduk?", opts: ["A. Resolusi dokumen terlalu rendah sehingga piksel warna biru saling menyatu","B. Jenis font yang digunakan terlalu tipis untuk dicetak pada permukaan vinyl","C. Gamut warna tinta CMYK lebih sempit dibandingkan cakupan warna layar RGB","D. Berkas desain diekspor sebagai vektor SVG alih-alih format raster JPEG"], ans: "C", exp: "Sebagian warna RGB terang tidak dapat direproduksi sama persis oleh tinta CMYK." }
     ],
@@ -121,6 +122,7 @@ window.PORTAL_DATA.modules.desain = [
     ],
     sections: [
       {
+        workedExample: {"title":"Uji masalah sebelum mendesain","problem":"Mahasiswa sering salah memilih ruang praktikum pada poster.","steps":["Amati cara pembaca mencari lokasi. Pisahkan fakta salah ruang dari dugaan warna kurang menarik.","Rumuskan masalah spesifik lalu buat dua tata letak dengan lokasi berbeda.","Uji dengan tugas yang sama. Bandingkan waktu menemukan ruang dan jumlah jawaban benar.","Mengapa memilih poster paling disukai belum menjawab masalah awal?"]},
         heading: "Model Double Diamond & 5 Fase Design Thinking",
         type: "flow",
         steps: [
@@ -153,7 +155,7 @@ window.PORTAL_DATA.modules.desain = [
       { front: "3 Sudut Triangulasi Observasi", back: "Mengenal pengguna, mengamati produk/jasa sejenis, dan mengalami langsung produk/jasa." }
     ],
     quiz: [
-      { q: "Tahap Double Diamond yang berfokus menyintesis temuan riset menjadi rumusan masalah yang jelas adalah...", opts: ["A. Define","B. Deliver","C. Print","D. Discover"], ans: "A", exp: "Define menyaring temuan mentah dari fase Discover menjadi problem statement." },
+      { q: "Tahap Double Diamond yang berfokus menyintesis temuan riset menjadi rumusan masalah yang jelas adalah...", opts: ["A. Define","B. Deliver","C. Print","D. Discover"], ans: "A", why: ["","Deliver berfokus pada penyelesaian dan penyampaian solusi setelah masalah dirumuskan.","Print adalah kegiatan produksi, bukan tahap baku Double Diamond.","Discover memperluas pengumpulan temuan sebelum tim menyaringnya menjadi rumusan masalah."], exp: "Define menyaring temuan mentah dari fase Discover menjadi problem statement." },
       { q: "Gaya hidup, hobi, sikap, dan nilai hidup audiens termasuk dalam dimensi segmentasi...", opts: ["A. Hardware","B. Psikografi","C. Geografi","D. Demografi"], ans: "B", exp: "Psikografi memetakan aspek psikologis dan gaya hidup konsumen." },
       { q: "Manakah urutan yang benar dari 5 fase Design Thinking menurut Stanford?", opts: ["A. Test -> Prototype -> Ideate -> Define -> Empathize","B. Ideate -> Define -> Empathize -> Prototype -> Test","C. Define -> Test -> Empathize -> Ideate -> Prototype","D. Empathize -> Define -> Ideate -> Prototype -> Test"], ans: "D", exp: "Menurut model Stanford Design Thinking: Empathize -> Define -> Ideate -> Prototype -> Test." },
       { q: "Apa fungsi utama merumuskan 'Keyword' setelah melakukan triangulasi observasi?", opts: ["A. Menghapus seluruh catatan observasi kompetitor yang dinilai kurang relevan","B. Menjadi jembatan inspirasi yang mengarahkan warna, tipografi, dan moodboard","C. Menetapkan tarif jasa desain akhir beserta jadwal pengiriman barang klien","D. Mengganti judul laporan akhir serta mempermudah pengarsipan file PDF proyek"], ans: "B", exp: "Keyword memastikan arah visual selaras dengan temuan riset." }
@@ -183,6 +185,7 @@ window.PORTAL_DATA.modules.desain = [
     ],
     sections: [
       {
+        workedExample: {"title":"Atur penekanan poster","problem":"Poster acara harus menonjolkan tanggal pendaftaran.","steps":["Gunakan latar dominan yang tenang dan satu warna pendukung untuk kelompok informasi.","Batasi warna aksen pada tanggal dan aksi utama. Proporsi 60–30–10 hanya panduan awal.","Lihat poster dalam ukuran kecil dan tanpa warna. Jika tanggal hilang, ubah ukuran atau bobot huruf.","Apakah aksen masih efektif bila semua elemen memakai warna yang sama?"]},
         heading: "Prinsip Poster & Aturan Warna 60–30–10",
         type: "cards",
         items: [
@@ -203,9 +206,9 @@ window.PORTAL_DATA.modules.desain = [
       { front: "Fungsi Infografis", back: "Merangkum data, urutan langkah, atau statistik menjadi visual yang jauh lebih cepat dipindai dibanding paragraf." }
     ],
     quiz: [
-      { q: "Pada aturan warna 60–30–10 untuk desain daftar menu UMKM, porsi 60% sebaiknya diisi oleh...", opts: ["A. Garis tepi tebal","B. Warna neon berkedip","C. Semua warna pelangi","D. Warna latar netral terang yang nyaman dibaca"], ans: "D", exp: "Porsi dominan netral menjaga kebersihan visual dan keterbacaan harga." },
-      { q: "Rasio kontras minimum standar WCAG 2.1 level AA untuk teks ukuran normal adalah...", opts: ["A. 4,5 : 1","B. 1,5 : 1","C. 2,0 : 1","D. 12 : 1"], ans: "A", exp: "WCAG AA menetapkan kontras minimal 4,5:1 untuk teks biasa dan 3:1 untuk teks besar." },
-      { q: "Jumlah keluarga font ideal dalam satu poster agar tetap konsisten dan rapi umumnya adalah...", opts: ["A. 7–8 font berbeda","B. Acak per kalimat","C. 1 jenis saja semua sama ukuran","D. 2–3 keluarga font dengan hierarki ukuran jelas"], ans: "D", exp: "Membatasi font menjaga kohesi visual sekaligus memberi variasi hierarki." },
+      { q: "Pada aturan warna 60–30–10 untuk desain daftar menu UMKM, porsi 60% sebaiknya diisi oleh...", opts: ["A. Garis tepi tebal","B. Warna neon berkedip","C. Semua warna pelangi","D. Latar netral"], ans: "D", exp: "Porsi dominan netral menjaga kebersihan visual dan keterbacaan harga." },
+      { q: "Rasio kontras minimum standar WCAG 2.1 level AA untuk teks ukuran normal adalah...", opts: ["A. 4,5 : 1","B. 1,5 : 1","C. 2,0 : 1","D. 12 : 1"], ans: "A", why: ["","Pada rasio 1,5 banding 1, selisih terang teks dan latar masih jauh di bawah ambang.","Dua banding satu masih di bawah persyaratan untuk teks normal maupun besar.","Dua belas banding satu melampaui persyaratan, tetapi yang diminta adalah batas minimum."], exp: "WCAG AA menetapkan kontras minimal 4,5:1 untuk teks biasa dan 3:1 untuk teks besar." },
+      { q: "Jumlah keluarga font ideal dalam satu poster agar tetap konsisten dan rapi umumnya adalah...", opts: ["A. 7–8 font berbeda","B. Acak per kalimat","C. 1 jenis saja semua sama ukuran","D. 2–3 keluarga huruf"], ans: "D", exp: "Membatasi font menjaga kohesi visual sekaligus memberi variasi hierarki." },
       { q: "Mengapa elemen promo atau tombol aksi (CTA) diberi porsi warna 10% yang kontras?", opts: ["A. Agar kontras judul utama dan seluruh paragraf isi dapat dikurangi drastis","B. Agar warna promo tetap tersamar di latar belakang dan tidak mendominasi mata","C. Agar langsung menarik perhatian mata secara terarah sebagai focal point","D. Agar pemakaian tinta CMYK pada mesin cetak offset menjadi jauh lebih hemat"], ans: "C", exp: "Aksen langka lebih menonjol dibanding jika seluruh halaman memakai warna terang." }
     ],
     essays: [
@@ -262,7 +265,7 @@ window.PORTAL_DATA.modules.desain = [
       { front: "Mengapa butuh 4 pilar Moodboard?", back: "Menyatukan arahan visual fotografi produk, suasana outlet, gaya tipografi, dan kemasan agar tim satu visi." }
     ],
     quiz: [
-      { q: "Dokumen yang berisi daftar mandat klien seperti 'pantang menghilangkan warna merah' dan target daya beli berasal dari tahap...", opts: ["A. Final Print","B. Export SVG","C. Billing","D. Client Brief"], ans: "D", exp: "Mandat dan batasan bisnis digali dari wawancara dalam Client Brief." },
+      { q: "Dokumen yang berisi daftar mandat klien seperti 'pantang menghilangkan warna merah' dan target daya beli berasal dari tahap...", opts: ["A. Final Print","B. Export SVG","C. Billing","D. Client Brief"], ans: "D", why: ["Final print adalah hasil akhir setelah pengarahan dan pengerjaan.","Ekspor SVG menentukan format berkas keluaran, bukan permintaan awal klien.","Billing merinci tagihan, bukan tujuan komunikasi atau batas desain.",""], exp: "Mandat dan batasan bisnis digali dari wawancara dalam Client Brief." },
       { q: "Elemen berikut yang termasuk isi khas dari Project Brief (bukan sekadar wawancara mentah klien) adalah...", opts: ["A. Keyword, palet kode HEX/RGB, moodboard, serta konsep sketsa logo","B. Daftar lengkap harga jual produk dan profil anggaran belanja pemilik","C. Jadwal pencetakan kemasan, alamat vendor, dan laporan arus kas awal","D. Rekaman utuh wawancara klien dan keluhan harian operasional toko"], ans: "A", exp: "Project Brief menerjemahkan kebutuhan klien ke keputusan desain konkret." },
       { q: "Dalam kasus Tahu Boss, alasan strategis tetap mempertahankan warna merah adalah...", opts: ["A. Memenuhi kewajiban aturan pemerintah untuk label kemasan makanan ringan","B. Meniru secara identik seluruh warna dan identitas visual pesaing terdekatnya","C. Menghindari penggunaan warna dingin agar tinta cetak satu warna lebih murah","D. Menjaga pengenalan merek lama serta psikologi selera makan dan rasa pedas"], ans: "D", exp: "Rebranding yang baik tidak memutus memori visual pelanggan setia." },
       { q: "Apa fungsi utama Mood Board sebelum mulai menggambar vektor final?", opts: ["A. Menggantikan seluruh aset logo vektor final untuk kebutuhan cetak spanduk","B. Menetapkan spesifikasi ukuran kertas, gramasi cetak, dan biaya distribusi akhir","C. Menyamakan rasa visual, warna, fotografi, dan gaya tipografi bersama klien","D. Merangkum transkrip wawancara mentah serta struktur harga kompetitor pasar"], ans: "C", exp: "Moodboard mencegah revisi besar akibat salah persepsi gaya visual." }
@@ -290,6 +293,7 @@ window.PORTAL_DATA.modules.desain = [
     ],
     sections: [
       {
+        workedExample: {"title":"Uji logo satu warna","problem":"Logo bergantung pada dua bidang berbeda warna yang saling bersentuhan.","steps":["Buat simulasi logo dalam satu tinta. Amati apakah kedua bidang menyatu.","Tambahkan ruang negatif sebagai pemisah lalu uji kembali pada ukuran stempel.","Catat versi satu warna, ukuran minimum dan ruang aman dalam pedoman identitas.","Mengapa tampilan bagus pada layar besar belum cukup?"]},
         heading: "7 Jenis Logo & Contoh Nyatanya (Slide 4–12)",
         type: "table",
         headers: ["Jenis Logo", "Ciri Utama", "Contoh Brand"],
@@ -324,7 +328,7 @@ window.PORTAL_DATA.modules.desain = [
       { front: "Isi penting GSM", back: "Aturan clear space, ukuran minimum, variasi warna/monokrom, palet resmi, tipografi, dan contoh penggunaan salah." }
     ],
     quiz: [
-      { q: "Logo IBM, CNN, dan NASA yang menggunakan 2–4 huruf inisial termasuk jenis...", opts: ["A. Maskot","B. Letter Mark (Monogram)","C. Abstrak","D. Wordmark"], ans: "B", exp: "Monogram/Letter Mark meringkas nama panjang menjadi inisial." },
+      { q: "Logo IBM, CNN, dan NASA yang menggunakan 2–4 huruf inisial termasuk jenis...", opts: ["A. Maskot","B. Monogram","C. Abstrak","D. Wordmark"], ans: "B", why: ["Maskot memakai figur atau karakter sebagai identitas.","","Logo abstrak bertumpu pada bentuk simbolis. Petunjuk soal berupa inisial.","Wordmark umumnya menampilkan nama secara utuh. Contoh soal menonjolkan singkatan."], exp: "Monogram/Letter Mark meringkas nama panjang menjadi inisial." },
       { q: "Kriteria logo yang menuntut logo tetap jelas saat dicetak di stempel kecil, faktur hitam-putih, maupun papan akrilik disebut...", opts: ["A. Serba Guna (Versatile)","B. Eksklusif","C. Rumit","D. Musiman"], ans: "A", exp: "Logo serba guna fleksibel di berbagai ukuran dan media." },
       { q: "Mengapa karakter maskot seperti Kolonel Sanders (KFC) atau Albi (Alfamart) efektif untuk branding ritel/F&B?", opts: ["A. Mampu menggantikan kebutuhan panduan warna dan tipografi resmi perusahaan","B. Memudahkan pencetakan satu warna pada ukuran stempel kecil di bawah 5 mm","C. Menjamin seluruh elemen visual otomatis lolos standar aksesibilitas kontras","D. Membangun karakter ceria, akrab, dan menarik perhatian segmen keluarga/anak"], ans: "D", exp: "Maskot seperti Kolonel Sanders (KFC) dan Albi si lebah (Alfamart) menghadirkan sosok ramah sebagai duta visual brand (catatan: logotype teks utama Alfamart tetap dipakai bersama maskotnya)." },
       { q: "Dokumen panduan resmi yang menjaga agar logo tidak ditarik gepeng atau diubah warnanya sembarangan oleh percetakan disebut...", opts: ["A. Creative Mood Board Deck (CMBD)","B. Graphic Standard Manual (GSM)","C. Print Production Work Order (PPWO)","D. Software Requirements Specification (SRS)"], ans: "B", exp: "GSM membakukan identitas visual di seluruh media." }
@@ -373,8 +377,8 @@ window.PORTAL_DATA.modules.desain = [
       { front: "Category Norms Warna Kopi", back: "Warna aman dominan seperti cokelat, hitam, atau krem; keluar dari norma dapat menciptakan pembeda kuat." }
     ],
     quiz: [
-      { q: "Di deretan minuman kopi bernuansa cokelat gelap, satu kaleng biru muda langsung mencuri perhatian pertama. Fenomena ini dijelaskan oleh...", opts: ["A. Waterfall","B. De Morgan Law","C. Von Restorff Effect","D. Pareto 80/20"], ans: "C", exp: "Von Restorff Effect menyatakan elemen unik di tengah keseragaman lebih mudah menarik perhatian dan diingat." },
-      { q: "Area rak yang disebut 'zona emas' dalam penataan planogram ritel adalah...", opts: ["A. Lantai paling bawah","B. Area tengah sejajar mata (eye-level)","C. Rak paling tinggi","D. Belakang gudang"], ans: "B", exp: "Posisi sejajar mata menghasilkan visibilitas dan konversi tertinggi." },
+      { q: "Di deretan minuman kopi bernuansa cokelat gelap, satu kaleng biru muda langsung mencuri perhatian pertama. Fenomena ini dijelaskan oleh...", opts: ["A. Waterfall","B. De Morgan Law","C. Von Restorff Effect","D. Pareto 80/20"], ans: "C", why: ["Waterfall membahas urutan pengerjaan proyek, bukan persepsi visual.","Hukum De Morgan membahas operasi logika.","","Pareto membahas konsentrasi hasil pada sebagian faktor, bukan daya tarik objek yang berbeda."], exp: "Von Restorff Effect menyatakan elemen unik di tengah keseragaman lebih mudah menarik perhatian dan diingat." },
+      { q: "Area rak yang disebut 'zona emas' dalam penataan planogram ritel adalah...", opts: ["A. Lantai paling bawah","B. Rak setinggi mata","C. Rak paling tinggi","D. Belakang gudang"], ans: "B", exp: "Posisi sejajar mata menghasilkan visibilitas dan konversi tertinggi." },
       { q: "Tujuan penggunaan teknik Color Blocking pada etalase lemari pendingin adalah...", opts: ["A. Mengurangi pantulan cahaya lampu lemari pendingin pada botol kemasan kaca","B. Memudahkan otak pengunjung memindai kategori dan merek secara lebih cepat","C. Menyamaratakan seluruh warna kemasan agar tampak seragam dari kejauhan","D. Menyamarkan batas antara satu merek dan merek kompetitor di rak yang sama"], ans: "B", exp: "Blok warna teratur mempercepat pencarian visual pelanggan." },
       { q: "Fungsi label harga kuning menyala di antara label putih standar adalah...", opts: ["A. Menggantikan fungsi logo merek utama pada setiap rak penjualan toko","B. Menurunkan tingkat kontras teks sehingga harga normal lebih menonjol","C. Menciptakan urgensi perhatian cepat pada produk promo harga khusus","D. Menyesuaikan warna rak display agar serasi dengan warna botol minuman"], ans: "C", exp: "Kontras warna label promo menandai penawaran spesial secara instan." }
     ],

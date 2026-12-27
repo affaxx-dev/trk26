@@ -827,3 +827,35 @@ test('TRK26 3.4: all study modules have detail and a recall prompt',()=>{
   }
   assert.equal(total,80);
 });
+
+test('TRK26: worked examples and actionable feedback in every course module',()=>{
+  const p=page();
+  let questions=0, detailed=0, longest=0, eligible=0;
+  for (const [course,modules] of Object.entries(p.w.PORTAL_DATA.modules)) for(const m of modules){
+    if(!m.quiz?.length)continue;
+    assert.ok(m.sections.some(s=>s.workedExample?.steps?.filter(x=>(typeof x==='string'?x:x.body||x.text||x.code||'').trim()).length>=3),m.id);
+    assert.ok(m.quiz.some(q=>q.why),m.id);
+    const html=p.navigate('#course/'+course+'/'+m.id);
+    assert.equal((html.match(/data-reason="/g)||[]).length,m.quiz.length*3,m.id);
+    for (const q of m.quiz) {
+      questions++;
+      const opts=q.opts.map(o=>o.slice(3).trim().toLowerCase());
+      assert.equal(new Set(opts).size,4,q.q);
+      const lens=opts.map(o=>Array.from(o).length);
+      const max=Math.max(...lens);
+      if(lens.filter(n=>n===max).length===1){
+        eligible++;
+        if(lens['ABCD'.indexOf(q.ans)]===max)longest++;
+      }
+      assert.ok(q.exp.trim());
+      if(!q.why)continue;
+      detailed++;
+      assert.equal(q.why.length,4);
+      assert.equal(new Set(q.why).size,4);
+      q.why.forEach((why,j)=>assert.equal(Boolean(why.trim()),q.ans!=='ABCD'[j],q.q));
+    }
+  }
+  assert.equal(questions,343);
+  assert.ok(detailed>=84);
+  assert.ok(eligible>200 && Math.abs(longest/eligible-.25)<.05);
+});
