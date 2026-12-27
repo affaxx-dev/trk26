@@ -419,6 +419,9 @@ window.PORTAL_DATA.modules.arkom = [
         ]
       },
       {
+        detail: "Ketiga teknik dibedakan oleh siapa yang menunggu perangkat dan siapa yang memindahkan data. Interupsi mengubah cara perangkat memberi kabar. DMA mengubah siapa yang menangani transfer.",
+        workedExample: {"title":"CPU dan perpindahan data","problem":"Bayangkan menerima 1.000 blok data. Haruskah CPU menyalin tiap blok?","steps":["Pada polling, CPU berulang kali membaca status perangkat lalu memindahkan data yang siap.","Dengan interupsi tanpa DMA, CPU menjalankan pekerjaan lain sampai perangkat memberi sinyal. CPU masih menangani penyalinan.","Dengan DMA, CPU menyiapkan alamat dan ukuran transfer. Pengendali memindahkan blok langsung ke memori dan dapat memberi interupsi saat selesai."]},
+        pitfalls: ["DMA tetap memerlukan penyiapan. Menerima interupsi tidak otomatis berarti transfer dilakukan oleh CPU."],
         heading: "3 Teknik Transfer I/O",
         type: "table",
         headers: ["Teknik", "Keterlibatan CPU", "Kelebihan / Kekurangan"],

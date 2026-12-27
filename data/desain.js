@@ -233,6 +233,9 @@ window.PORTAL_DATA.modules.desain = [
     ],
     sections: [
       {
+        detail: "Client brief mencatat tujuan dan batasan dari klien. Project brief menerjemahkannya menjadi keluaran, kriteria penerimaan dan cara menguji rancangan.",
+        workedExample: {"title":"Mengubah permintaan menjadi keputusan desain","problem":"Pemilik tahu ingin kemasannya mudah dikenali dan warna merah tetap dipakai. Apa yang perlu diserahkan?","steps":["Pisahkan tujuan (mudah dikenali) dari batasan (merah wajib ada).","Rumuskan keluaran, misalnya dua rancangan kemasan pada ukuran cetak sebenarnya. Gunakan posisi nama yang berbeda.","Letakkan tiap rancangan di antara produk pembanding. Catat apakah pembaca mengenali merek tanpa petunjuk."]},
+        pitfalls: ["Jangan menganggap pilihan tim tentang ukuran huruf sebagai permintaan asli klien."],
         heading: "Perbedaan Client Brief vs Project Brief",
         type: "table",
         headers: ["Aspek", "Client Brief", "Project Brief"],
@@ -349,6 +352,9 @@ window.PORTAL_DATA.modules.desain = [
     ],
     sections: [
       {
+        detail: "Perbedaan visual menarik perhatian karena konteks di sekitarnya. Kontras dengan pesaing dan keterbacaan nama produk perlu diuji secara terpisah.",
+        workedExample: {"title":"Menguji kemasan di rak","problem":"Di rak penuh kopi cokelat, kaleng biru terlihat lebih dulu. Apakah rancangan itu berhasil?","steps":["Buat dua versi dengan tata letak sama. Ubah hanya warna kaleng agar pengaruh warna dapat diamati.","Acak posisi setiap versi di rak. Tanyakan produk mana yang terlihat pertama, lalu minta pembaca menyebut merek dan varian.","Jika kaleng menarik perhatian tetapi namanya keliru dibaca, pertahankan pembeda warna dan uji lagi hierarki tulisan."]},
+        pitfalls: ["Terlihat paling cepat tidak membuktikan orang memahami produk atau ingin membelinya."],
         heading: "5 Teknik Visual Ritel & Efek Von Restorff",
         type: "cards",
         items: [

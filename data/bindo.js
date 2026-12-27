@@ -337,6 +337,9 @@ window.PORTAL_DATA.modules.bindo = [
     ],
     sections: [
       {
+        detail: "Kalimat efektif membuat pembaca menangkap hubungan antargagasan tanpa menebak fungsi tiap unsur. Periksa subjek, predikat, lalu bentuk kata dalam perincian.",
+        workedExample: {"title":"Menyunting kalimat sejajar","problem":"Sunting kalimat “Tim bertugas menguji aplikasi, pencatatan masalah, dan memperbaiki kode.”","steps":["Tentukan unsur yang diterangkan oleh kata bertugas. Ketiganya menyatakan tindakan tim.","Bandingkan menguji, pencatatan, dan memperbaiki. Unsur kedua berbentuk nomina.","Ubah menjadi “Tim bertugas menguji aplikasi, mencatat masalah, dan memperbaiki kode.” Ketiga verba kini sejajar."]},
+        pitfalls: ["Memendekkan kalimat dengan menghapus salah satu tugas justru mengubah informasi."],
         heading: "6 Kriteria Kalimat Efektif",
         type: "chips",
         chips: [
@@ -576,6 +579,9 @@ window.PORTAL_DATA.modules.bindo = [
         ]
       },
       {
+        detail: "Abstrak penelitian membantu pembaca mengenali tujuan, cara memperoleh bukti, hasil dan batas simpulan. Pilih temuan yang menjawab tujuan secara langsung.",
+        workedExample: {"title":"Merangkai abstrak dari hasil uji","problem":"Contoh rekaan. Dalam uji pencarian, delapan dari sepuluh peserta menemukan modul dalam satu menit.","steps":["Nyatakan tujuan dan metode. “Kami menguji kemudahan pencarian modul melalui satu tugas pada sepuluh peserta.”","Tulis hasil terukur. “Delapan peserta menemukan modul dalam satu menit.”","Batasi simpulan. “Sebagian besar peserta uji mencapai target waktu, sedangkan hambatan dua peserta perlu ditelusuri.”"]},
+        pitfalls: ["Tanpa pembanding, hasil ini tidak membuktikan versi baru lebih cepat dari versi lama."],
         heading: "7.4A Matriks Lengkap Abstrak vs Ringkasan (7 Aspek)",
         type: "table",
         headers: ["Aspek", "Abstrak (Abstract)", "Ringkasan (Summary)"],
@@ -706,6 +712,9 @@ window.PORTAL_DATA.modules.bindo = [
     ],
     sections: [
       {
+        detail: "Moderator mengelola giliran dan merangkum titik temu. Penyaji bertanggung jawab atas isi jawaban, sedangkan peserta menguji alasan dengan pertanyaan yang relevan.",
+        workedExample: {"title":"Menjaga diskusi tetap produktif","problem":"Dua peserta berdebat tentang tampilan portal. Waktu tersisa tiga menit.","steps":["Moderator merumuskan pertanyaan bersama. “Bagaimana kita tahu materi lebih mudah dipahami?”","Berikan satu giliran singkat kepada setiap peserta untuk menyebutkan bukti, lalu minta penyaji menjawab.","Rangkum keputusan dan hal yang belum terjawab. Misalnya, uji dua tampilan dengan soal yang sama dan kelompok sebanding."]},
+        pitfalls: ["Suara paling dominan tidak mewakili kesepakatan semua peserta."],
         heading: "9.1 Konsep, 6 Manfaat & 3 Tujuan Diskusi",
         type: "cards",
         items: [

@@ -10,7 +10,7 @@ Dibangun tanpa *framework* maupun *bundler* berat: cukup HTML, CSS, JavaScript m
 
 <p>
   <a href="https://github.com/affaxx-dev/trk26/actions/workflows/ci.yml"><img src="https://github.com/affaxx-dev/trk26/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
-  <img src="https://img.shields.io/badge/versi-3.3.11-2563eb?style=flat" alt="Versi 3.3.11" />
+  <img src="https://img.shields.io/badge/versi-3.4.0--rc.1-2563eb?style=flat" alt="Versi 3.4.0-rc.1" />
   <img src="https://img.shields.io/badge/matkul-9_aktif-0d9488?style=flat" alt="9 Mata Kuliah" />
   <img src="https://img.shields.io/badge/stack-Vanilla_JS_%2B_PWA-1e293b?style=flat" alt="Vanilla JS + PWA" />
   <img src="https://img.shields.io/badge/lisensi-MIT-16a34a?style=flat" alt="Lisensi MIT" />
@@ -35,9 +35,13 @@ Dibangun tanpa *framework* maupun *bundler* berat: cukup HTML, CSS, JavaScript m
 
 ---
 
+## Kandidat v3.4.0-rc.1
+
+Fokus rilis adalah pemahaman materi. Coba jawab SBD 09, pilih jawaban keliru, baca alasan, lalu gunakan Latih lagi yang keliru. Hub menampilkan rekomendasi dari kuis modul pada perangkat ini. Simulasi ujian tetap terpisah.
+
 ## Fitur Utama
 
-- **Materi Terstruktur & Mode Baca Nyaman:** ringkasan cepat dan detail 5 lapisan, tabel, potongan kode, serta penanda *Selesai* dan *Perlu Diulang* per modul.
+- **Materi Terstruktur & Mode Baca Nyaman:** ringkasan cepat dan detail sesuai topik, tabel, potongan kode, serta penanda *Selesai* dan *Perlu Diulang* per modul.
 - **Navigasi Mulus Tanpa Kedip (`v3.3.10`):** berpindah modul, mengganti mode baca, melipat menu kiri, dan memfilter Hub memperbarui bagian DOM yang berubah saja sehingga posisi *scroll* dan pencarian modul tetap utuh.
 - **Flashcard 3D & Simulasi Ujian (UAS):** *active recall* per mata kuliah dan simulasi ujian acak dengan pemulihan draf otomatis saat halaman dimuat ulang pada browser yang sama.
 - **9 Lab Praktik Interaktif:** satu lab per mata kuliah (termasuk *ERD Lab*, *sandbox* Linux, *cipher & graf*, rangkaian digital, *tracer* Python, hingga klinik ejaan Bahasa Indonesia).

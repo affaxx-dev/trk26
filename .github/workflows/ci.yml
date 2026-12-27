@@ -28,9 +28,12 @@ jobs:
 
       - name: Check JavaScript syntax
         run: |
-          for file in assets/*.js assets/labs/*.js sw.js scripts/preview-uas.mjs; do
+          for file in assets/*.js assets/labs/*.js data/*.js sw.js scripts/*.mjs; do
             node --check "$file"
           done
 
       - name: Run data-integrity and integration tests
         run: node --test tests/data-integrity.test.mjs tests/integration.test.mjs
+
+      - name: Verify release package
+        run: node scripts/build-release.mjs

@@ -3,7 +3,7 @@ window.PORTAL_DATA = Object.assign(window.PORTAL_DATA || {}, {
     title: "TRK26",
     kelas: "Prodi D4 TRK • Polines",
     semester: "Semester 1 (Ganjil 2026/2027)",
-    version: "3.3.11",
+    version: "3.4.0-rc.1",
     driveFolderUrl: "https://drive.google.com/drive/folders/19bFx1cS8O_sy-Mh_s7KxZqev5LrDX1fM",
     creator: {
       name: "Akhmad Muwaffaq",
@@ -14,6 +14,11 @@ window.PORTAL_DATA = Object.assign(window.PORTAL_DATA || {}, {
   },
   // Newest first. Keep these notes bundled so they work without a connection.
   releases: [
+    {
+      version: '3.4.0-rc.1', date: '2026-12-27', title: 'Belajar dari jawabanmu',
+      added: ['Latihan ulang khusus soal keliru, contoh bertahap di enam modul, serta pembahasan setiap opsi pada SBD 09.'],
+      changed: ['Ruang belajar menampilkan rekomendasi dari latihan modul dan pintasan melanjutkan bacaan.']
+    },
     {
       version: '3.3.11', date: '2026-12-27', title: 'TRK26 • Latihan tersimpan',
       changed: ['Identitas TRK26, tema awal mengikuti perangkat, akses keyboard untuk pencarian dan flashcard.'],

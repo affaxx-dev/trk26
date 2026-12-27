@@ -1,5 +1,9 @@
 # Changelog — TRK26
 
+## v3.4.0-rc.1 · Kandidat lokal
+
+Cakupan v3.4 hingga v3.6 digabung dalam v3.4. Ruang belajar menampilkan bacaan terakhir dan modul yang memerlukan latihan ulang. Semua 80 modul memiliki materi tambahan. Enam modul memperoleh contoh baru dengan tiga langkah. SBD 09 memuat umpan balik khusus untuk 15 pilihan salah. Evaluasi redaksi seluruh bank soal tetap bertahap.
+
 ## v3.3.11 · 27 Desember 2026
 
 TRK26, tema konsisten, kontras, akses keyboard, pencarian lengkap dan pemulihan latihan per modul.

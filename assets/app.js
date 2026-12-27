@@ -15,7 +15,7 @@
     title: 'TRK26',
     kelas: 'Prodi D4 TRK • Polines',
     semester: 'Semester 1 (Ganjil 2026/2027)',
-    version: '3.3.11',
+    version: '3.4.0-rc.1',
     creator: { name: 'Akhmad Muwaffaq', role: 'D4 TRK Polines', githubUrl: '', linkedinUrl: '' }
   }, DATA.portal);
 
@@ -43,6 +43,7 @@
   let route = { view: 'hub', courseId: null, modId: null };
   let examSession = null;
   let modQuizState = {};
+  let pendingRetry = new Set();
   let fcFilter = 'all';
   let themePopoverOpen = false;
   let dataModalOpen = false;
@@ -1093,7 +1094,10 @@
         const mods = getModules(c.id);
         const modId = parts[2] || state.lastMod[c.id] || (mods[0] && mods[0].id);
         route = { view: 'course', courseId: c.id, modId };
-        if (state.lastMod[c.id] !== modId) {
+        const studying = mods.some(m => m.id === modId && m.quiz?.length);
+        const studyKey = c.id + ':' + modId;
+        if (state.lastMod[c.id] !== modId || (studying && state.lastStudy !== studyKey)) {
+          if (studying) state.lastStudy = studyKey;
           state.lastMod[c.id] = modId;
           saveState();
         }
@@ -1964,10 +1968,12 @@
     },
     answerModQuiz(qIdx, choice, correct) {
       if (modQuizState[qIdx]) return;
+      pendingRetry.delete(Number(qIdx));
       modQuizState[qIdx] = { choice, correct };
       persistPractice();
       const item = document.querySelector(`[data-mod-q="${qIdx}"]`);
       if (!item) return;
+      item.querySelector('.retry-label')?.remove();
       item.querySelectorAll('.opt-btn').forEach(b => {
         const letter = b.getAttribute('data-letter');
         if (letter === correct) {
@@ -1984,9 +1990,29 @@
         }
       });
       item.querySelector('.quiz-exp')?.classList.add('show');
+      item.querySelectorAll('[data-reason]').forEach(n => n.hidden = n.dataset.reason !== choice);
+      const reflection = item.querySelector('.think-again');
+      if (reflection) reflection.hidden = choice === correct;
+      const retry = document.getElementById('retryMistakes');
+      if (retry && choice !== correct) retry.hidden = false;
       updateModQuizScore();
     },
+    retryMistakes() {
+      let first;
+      for (const [i,v] of Object.entries(modQuizState)) {
+        if (v.choice !== v.correct) {
+          first ??= i;
+          pendingRetry.add(Number(i));
+          delete modQuizState[i];
+        }
+      }
+      if (first == null) return;
+      persistPractice();
+      render();
+      document.querySelector('[data-mod-q="'+first+'"] button')?.focus();
+    },
     resetModQuiz() {
+      pendingRetry.clear();
       modQuizState = {};
       persistPractice();
       render();
@@ -2373,7 +2399,7 @@
           <div class="hub-brand">
             <div class="hub-logo">🎓</div>
             <div>
-              <div class="portal-title-row"><h1>${esc(PORTAL_META.title)}</h1>${renderVersionBadge()}</div>
+              <div class="portal-title-row"><strong>${esc(PORTAL_META.title)}</strong>${renderVersionBadge()}</div>
               <p>${esc(PORTAL_META.kelas)}</p>
             </div>
           </div>
@@ -2408,9 +2434,27 @@
   }
 
   // ================= HUB RENDER =================
+  function studyGuide() {
+    let recent = '', reviews = [];
+    for (const c of DATA.courses) for (const m of getStudyModules(c.id)) {
+      const key = c.id + ':' + m.id;
+      const link = '<a href="#course/' + esc(c.id) + '/' + esc(m.id) + '">' + esc(c.code) + ' · ' + esc(m.title) + '</a>';
+      if (key === state.lastStudy) recent = link;
+      const d = state.modulePractice?.[key];
+      if (!d || !m.quiz || d.version !== practiceVersion(m.quiz)) continue;
+      const errors = m.quiz.filter((q,i) => d.answers[i] && d.answers[i] !== '-' && d.answers[i] !== q.ans).length;
+      if (errors) reviews.push({errors,link});
+    }
+    reviews.sort((a,b)=>b.errors-a.errors);
+    return '<section class="study-guide"><h1>Ruang belajar</h1>' +
+      (recent ? '<p>Lanjutkan bacaan · ' + recent + '</p>' : '<p>Pilih mata kuliah, pelajari contoh, lalu uji pemahamanmu.</p>') +
+      (reviews.length ? '<details open><summary>Perlu dipelajari lagi ('+ reviews.length +')</summary><ul>' +
+        reviews.map(r=>'<li>'+r.link+' · '+r.errors+' soal keliru</li>').join('')+'</ul></details>' : '') +
+      '</section>';
+  }
+
   function renderHub() {
     ensureWeeklyXp();
-    const gs = getGlobalStats();
     const filteredCourses = DATA.courses.filter(c => {
       const x = getCourseStats(c.id);
       return matchesHubProgressFilter(x, state.hubFilter);
@@ -2442,29 +2486,7 @@
           </div>
         </header>
 
-        <section class="hub-hero">
-          <div class="hub-hero-grid">
-            <div>
-              <span class="hero-badge">${esc(PORTAL_META.semester)}</span>
-              <h2>Satu Hub untuk Semua Mata Kuliah</h2>
-              <p>Pilih mode <strong>Ringkas</strong> untuk review cepat sebelum ujian, atau aktifkan <strong>Detail</strong> untuk penjelasan dan contoh sesuai topik, contoh bertahap, sitasi sumber klik-buka, flashcard 3D, dan lab interaktif.</p>
-            </div>
-            <div class="hub-stats">
-              <div class="stat-box">
-                <div class="stat-val" data-count-to="${gs.readyCourses}" data-count-suffix="/${DATA.courses.length}">${gs.readyCourses}/${DATA.courses.length}</div>
-                <div class="stat-lbl">Matkul Aktif</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-val" data-count-to="${gs.doneMods}" data-count-suffix="/${gs.totalMods}">${gs.doneMods}/${gs.totalMods}</div>
-                <div class="stat-lbl">Modul Selesai (${gs.pct}%)</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-val" data-count-to="${gs.totalQuiz}">${gs.totalQuiz}</div>
-                <div class="stat-lbl">Bank Soal PG</div>
-              </div>
-            </div>
-          </div>
-        </section>
+        ${studyGuide()}
 
         <div class="hub-controls">
           <div class="global-search-wrap">
@@ -2636,30 +2658,12 @@
 
     return `
       <article class="course-card" data-course-card data-course-hash="#course/${esc(c.id)}">
-        <div class="course-banner" style="background:${safeGrad(c.gradient)}">
-          <div style="display:flex;gap:12px;align-items:center;">
-            <div class="course-icon">${esc(c.icon)}</div>
-            <div>
-              <div style="font-size:11.5px;font-weight:700;opacity:.85;text-transform:uppercase;">${esc(c.code)}</div>
-              <div style="font-size:12px;opacity:.92;">${esc(c.sourceInfo)}</div>
-            </div>
-          </div>
-          <span class="badge ${isReady ? 'ready' : 'soon'}" >
-            ${isReady ? '<span class="badge-live-dot" aria-hidden="true"></span>Aktif' : '○ Antrean'}
-          </span>
-        </div>
         <div class="course-body">
+          <strong class="course-code">${esc(c.code)}</strong>
           <h3>${esc(c.name)}</h3>
           <p class="course-desc">${esc(c.desc)}</p>
           ${isReady ? `
-            <div class="course-meta">
-              <span>📚 ${st.totalMods} modul</span>
-              <span>📝 ${st.totalQuiz} soal PG</span>
-              <span>✍️ ${st.totalEssay} esai</span>
-              ${st.labCount ? `<span class="course-meta-pill">Lab terpisah (${st.labCount})</span>` : ''}
-              ${st.reviewMods ? `<span>🔖 ${st.reviewMods} ulang</span>` : ''}
-              ${best ? `<span>🏆 Skor terbaik: <strong>${best.score}%</strong></span>` : ''}
-            </div>
+            <small>${st.totalQuiz} soal · ${st.labCount} lab${st.reviewMods ? ' · ' + st.reviewMods + ' ditandai' : ''}${best ? ' · Terbaik ' + best.score + '%' : ''}</small>
             <div>
               <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;">
                 <span style="color:var(--muted);">Progres modul</span>
@@ -2864,6 +2868,7 @@
             ${heroSourcesHtml ? `<div class="hero-sources">${heroSourcesHtml}</div>` : ''}
           </header>
 
+          ${mod.quiz?.length ? '<aside class="study-prompt"><strong>Coba jelaskan tanpa melihat catatan</strong><p>'+esc(mod.flashcards?.[0]?.front || mod.title)+'</p><details><summary>Bandingkan jawabanmu</summary><p>'+esc(mod.flashcards?.[0]?.back || mod.summary)+'</p></details></aside>' : ''}
           ${mod.isOverview ? renderConceptMap(course, mods, st, pct) : ''}
 
           ${(mod.sections || []).map((sec, si) => renderSection(sec, secNum++, `sec-${si + 1}`, course.id)).join('')}
@@ -2967,7 +2972,7 @@
       <div class="detail-worked" data-worked-key="${esc(weKey)}">
         <div class="worked-header">
           <div>
-            <div class="detail-label" style="margin-bottom:2px;">🧪 Worked Example (Langkah demi Langkah)</div>
+            <div class="detail-label" style="margin-bottom:2px;">🧪 Contoh bertahap</div>
             ${we.title ? `<div class="worked-title">${esc(we.title)}</div>` : ''}
           </div>
           <span class="worked-progress">Langkah ${visibleCount} / ${total}</span>
@@ -3249,19 +3254,21 @@
     const quiz = getModules(route.courseId).find(m => m.id === route.modId)?.quiz;
     if (!quiz) return;
     const key = route.courseId + ':' + route.modId;
-    if (!Object.keys(modQuizState).length) delete state.modulePractice[key];
+    if (!pendingRetry.size && !Object.keys(modQuizState).length) delete state.modulePractice[key];
     else state.modulePractice[key] = {
       version: practiceVersion(quiz),
-      answers: quiz.map((_,i) => modQuizState[i]?.choice || '-').join('')
+      answers: quiz.map((_,i) => modQuizState[i]?.choice || (pendingRetry.has(i) ? '?' : '-')).join('')
     };
     saveState();
   }
 
   function renderModuleQuiz(quiz, num) {
+    pendingRetry = new Set();
     modQuizState = {};
     const draft = state.modulePractice?.[route.courseId + ':' + route.modId];
     if (draft?.version === practiceVersion(quiz)) quiz.forEach((q,i) => {
       const choice = draft.answers[i];
+      if (choice === '?') pendingRetry.add(i);
       if (q.opts.some(o => o.trim()[0] === choice)) modQuizState[i] = { choice, correct:q.ans };
     });
     const answeredVals = Object.values(modQuizState);
@@ -3276,6 +3283,7 @@
           <div class="sec-head-left"><span class="sec-num">${num}</span><span>Latihan Soal Pilihan Ganda (${quiz.length} Soal)</span></div>
           <div class="topbar-group">
             <span id="modQuizScore" data-total="${quiz.length}" style="font-size:12.5px;font-weight:700;color:var(--primary);">${scoreText}</span>
+            <button id="retryMistakes" type="button" class="btn sm" data-action="retry-mistakes" ${answeredVals.some(v=>v.choice!==v.correct)?'':'hidden'}>Latih lagi yang keliru</button>
             <button type="button" class="btn sm" data-action="reset-mod-quiz">🔄 Ulangi Kuis</button>
           </div>
         </div>
@@ -3283,7 +3291,8 @@
           const st = modQuizState[qi];
           return `
             <div class="quiz-item" data-mod-q="${qi}">
-              <p class="quiz-q">${qi + 1}. ${esc(q.q)}</p>
+              <p class="quiz-q">
+                ${pendingRetry.has(qi) ? '<strong class="retry-label">Coba lagi · </strong>' : ''}${qi + 1}. ${esc(q.q)}</p>
               <div class="quiz-opts">
                 ${q.opts.map(o => {
                   const letter = o.trim().charAt(0);
@@ -3295,7 +3304,14 @@
                   return `<button type="button" class="${cls}" data-letter="${esc(letter)}" data-action="answer-mod-quiz" data-q-idx="${qi}" data-choice="${esc(letter)}" data-correct="${esc(q.ans)}">${esc(o)}</button>`;
                 }).join('')}
               </div>
-              <div class="quiz-exp ${st ? 'show' : ''}">✅ <strong>Jawaban: ${esc(q.ans)}.</strong> ${esc(q.exp)}</div>
+              <div class="quiz-exp ${st ? 'show' : ''}" aria-live="polite">
+                ${(q.why || []).map((reason,j) => {
+                  const letter = String.fromCharCode(65+j);
+                  return reason ? '<p data-reason="'+letter+'" '+(st?.choice===letter?'':'hidden')+'><strong>Mengapa '+letter+' keliru?</strong> '+esc(reason)+'</p>' : '';
+                }).join('')}
+                <strong>Jawaban: ${esc(q.ans)}.</strong> ${esc(q.exp)}
+                <p class="think-again" ${!st || st.choice === st.correct ? 'hidden' : ''}>Sebelum mengulang, jelaskan dengan bahasamu sendiri mengapa pilihanmu berbeda dari jawaban yang tepat.</p>
+              </div>
             </div>
           `;
         }).join('')}
@@ -4277,6 +4293,7 @@
             el.getAttribute('data-correct')
           );
           break;
+        case 'retry-mistakes': Actions.retryMistakes(); break;
         case 'reset-mod-quiz':
           Actions.resetModQuiz();
           break;

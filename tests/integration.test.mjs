@@ -798,3 +798,32 @@ test('TRK26: invalid practice input is discarded',()=>{
   const a=page();
   assert.equal(Object.keys(a.st.sanitizeState({modulePractice:{'sbd:s09':{version:'bad',answers:'INVALID'}}}).modulePractice).length,0);
 });
+
+test('TRK26 3.4: hub and targeted retry retain correct answers',()=>{
+  const p=page(), path='#course/sbd/s09';
+  p.actions.welcomeContinueGuest();
+  p.navigate(path);
+  p.actions.answerModQuiz(0,'D','C');
+  p.actions.answerModQuiz(1,'D','D');
+  const hub=p.navigate('#hub');
+  assert.match(hub,/1 soal keliru/);
+  assert.match(hub,/Lanjutkan bacaan/);
+  assert.match(p.navigate(path),/Mengapa D keliru/);
+  p.actions.retryMistakes();
+  assert.match(p.navigate('#hub'),/1 soal keliru/);
+  assert.match(p.navigate(path),/Coba lagi ·/);
+  assert.match(p.navigate(path),/Skor sementara: 1 \/ 1 benar/);
+  p.actions.answerModQuiz(0,'C','C');
+  assert.doesNotMatch(p.navigate('#hub'),/1 soal keliru/);
+});
+test('TRK26 3.4: all study modules have detail and a recall prompt',()=>{
+  const p=page();
+  let total=0;
+  for (const [course,mods] of Object.entries(p.w.PORTAL_DATA.modules)) for (const m of mods) {
+    if(!m.quiz?.length) continue;
+    total++;
+    assert.ok(m.sections.some(s=>s.detail || s.analogy || s.detailParagraphs?.length || s.detailPoints?.length || s.workedExample?.steps?.length || s.pitfalls?.length || s.detailTable || s.detailCode || s.detailCompare?.length),m.id);
+    assert.match(p.navigate('#course/'+course+'/'+m.id),/study-prompt/);
+  }
+  assert.equal(total,80);
+});

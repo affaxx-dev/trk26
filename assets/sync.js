@@ -83,6 +83,7 @@
     const newer = rGlobal > lGlobal ? remote : local;
 
     merged.theme = newer.theme;
+    merged.lastStudy = local.lastStudy || remote.lastStudy;
     merged.modulePractice = {...local.modulePractice};
     merged.readMode = newer.readMode;
     merged.hubFilter = newer.hubFilter;

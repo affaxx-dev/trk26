@@ -4686,3 +4686,18 @@ body.sidebar-locked .cmap-header .topbar-group{display:none}.cmap-header{padding
 .course-banner .badge.ready { background:#f1f5f9; color:#0f172a; position:relative; z-index:1; }
 .course-banner > div:first-child { background:rgba(0,0,0,.63); padding:6px 10px; border-radius:10px; min-width:0; position:relative; z-index:1; }
 .course-banner > div:first-child > div:last-child > div { opacity:1!important; }
+
+.study-guide,.study-prompt {color:var(--text);background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--primary);padding:18px 22px;border-radius:14px;margin:16px 0;overflow-wrap:anywhere}
+.study-guide h1 {font-size:clamp(21px,3vw,28px);line-height:1.2;margin:0}
+.study-guide p,.study-prompt p {margin:6px 0;line-height:1.6}
+.study-guide a,.study-guide summary,.study-prompt summary {color:var(--text);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.study-guide li {margin:8px 0}
+.study-guide ul {padding-left:20px}
+.course-body .course-code {font-size:13px;letter-spacing:.06em;color:var(--muted)}
+.course-body .course-desc {font-size:14px;line-height:1.55;min-height:0}
+.course-body {gap:9px}
+.course-card .course-actions {flex-wrap:wrap}
+.course-card .course-actions .btn {min-height:40px}
+#retryMistakes[hidden],[data-reason][hidden] {display:none!important}
+[data-reason] {margin-bottom:10px}
+@media(max-width:640px){.study-guide,.study-prompt{padding:14px;margin:12px 0}.hub-shell .course-body{padding:15px}.study-guide ul{max-height:155px;overflow:auto}}
