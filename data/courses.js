@@ -138,8 +138,8 @@ window.PORTAL_DATA = Object.assign(window.PORTAL_DATA || {}, {
       gradient: "linear-gradient(135deg, #4338ca 0%, #6366f1 100%)",
       accent: "#4f46e5",
       status: "ready",
-      desc: "Flowchart, logika percabangan, perulangan, struktur data Python, fungsi modular, file & exception handling, searching, serta proyek StegoVault.",
-      sourceInfo: "Buku Python + JS 1–9 + StegoVault + Tracer"
+      desc: "Flowchart, logika percabangan, perulangan, struktur data Python, fungsi modular, file & exception handling, searching, proyek StegoVault, serta Kisi-Kisi UAS.",
+      sourceInfo: "Kisi-Kisi UAS + Buku Python + JS 1–9 + StegoVault + Tracer"
     },
     {
       id: "so",

@@ -383,7 +383,8 @@ function computePortalStats() {
     let hasLab = false;
     for (const m of mods) {
       const isLab = Boolean(m.isLab || m.id === 'lab-erd' || /^lab-/.test(m.id || '') || (m.sections || []).some(s => s.type === 'lab' || s.type === 'erd-lab'));
-      if (!m.isOverview && !isLab) studyMods++;
+      const isBlueprint = Boolean(m.isBlueprint || m.id === 'kisi-uas' || /^kisi-/.test(m.id || ''));
+      if (!m.isOverview && !isLab && !isBlueprint) studyMods++;
       quizCount += (m.quiz || []).length;
       if (isLab) hasLab = true;
     }

@@ -5366,3 +5366,175 @@ body.sidebar-locked .cmap-header .topbar-group{display:none}.cmap-header{padding
 .source-index-card.is-internal {
   border-style: dashed;
 }
+
+/* ================= KISI-KISI UAS BLUEPRINT & FOCUS TAGS ================= */
+.course-uas-pill {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--primary) 42%, var(--border));
+  background: var(--primary-soft);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .14s ease, border-color .14s ease, background .14s ease;
+}
+.course-uas-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--primary);
+}
+.nav-item.is-blueprint {
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+  background: color-mix(in srgb, var(--primary-soft) 55%, var(--surface-2));
+}
+.nav-item.is-blueprint.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+.nav-uas-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+}
+.nav-item.active .nav-uas-pill {
+  background: var(--surface);
+  color: var(--primary);
+}
+.hero-badge-uas {
+  background: rgba(15, 23, 42, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+.cmap-uas-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.blueprint-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.blueprint-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 13px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.blueprint-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: #3730a3;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.blueprint-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.blueprint-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.blueprint-head strong {
+  font-size: 14px;
+  color: var(--text);
+}
+.blueprint-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.blueprint-focus {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.blueprint-warn {
+  font-size: 12.5px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--warn, #d97706) 14%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--warn, #d97706) 35%, var(--border));
+  color: var(--text);
+  line-height: 1.45;
+}
+.blueprint-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 3px;
+}
+.essay-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.essay-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.essay-note {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--warn, #d97706) 14%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--warn, #d97706) 35%, var(--border));
+  color: var(--text);
+  line-height: 1.45;
+}
+[data-theme="nord"] .blueprint-num {
+  background: #3b6ea5;
+  color: #ffffff;
+}
+@media (max-width: 600px) {
+  .blueprint-item {
+    padding: 11px 12px;
+    gap: 10px;
+  }
+}

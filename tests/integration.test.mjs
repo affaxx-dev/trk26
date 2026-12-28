@@ -122,7 +122,7 @@ async function login(server,device,id) {
 test('render every module, validate quiz keys and grade all nine exam banks',()=>{
   const p=page();
   const {courses,modules}=p.w.PORTAL_DATA;
-  let study=0,count=0,cards=0,essays=0;
+  let study=0,blueprints=0,count=0,cards=0,essays=0;
   assert.equal(courses.length,9);
   for(const {id} of courses) {
     let expected=0,correct=0;
@@ -130,8 +130,9 @@ test('render every module, validate quiz keys and grade all nine exam banks',()=
       const html=p.navigate('#course/'+id+'/'+m.id);
       assert.ok(html.includes('data-course-id="'+id+'"'), id+'/'+m.id);
       if(m.id==='home'||m.id.startsWith('lab-')) continue;
-      study++;
       assert.ok(html.includes('moduleNoteTextarea'));
+      if(m.isBlueprint||m.id.startsWith('kisi-')) blueprints++;
+      else study++;
       cards+=(m.flashcards||[]).length;
       essays+=(m.essays||[]).length;
       for(const q of m.quiz||[]) {
@@ -150,7 +151,7 @@ test('render every module, validate quiz keys and grade all nine exam banks',()=
     assert.equal(score.correct,correct);
     assert.equal(score.score,Math.round(100*correct/expected));
   }
-  assert.deepEqual([study,count,cards,essays],[80,343,323,80]);
+  assert.deepEqual([study,blueprints,count,cards,essays],[80,1,343,333,90]);
   assert.equal(p.st.loadState().examHistory.length,9);
 });
 
@@ -945,4 +946,33 @@ test('TRK26: course shelf precedes the class board and preserves study links',()
   assert.match(hub,/data-action="review-module" data-hash="#course\/algopro\/ap01"/);
   assert.equal((hub.match(/class="course-heading"/g)||[]).length,9);
   assert.match(hub,/class="course-grid"[\s\S]*class="class-board"\s*>\s*<h2[^>]*>Komunitas kelas<\/h2>\s*<section id="leaderboardCard"/);
+});
+
+test('TRK26 Kisi-Kisi UAS: blueprint module renders 10 items, focus filters, and 10-question UAS exam mode',()=>{
+  const p=page();
+  p.actions.welcomeContinueGuest();
+  const hub=p.navigate('#hub');
+  assert.match(hub,/class="course-uas-pill"[^>]*data-hash="#course\/algopro\/kisi-uas"/);
+  const overview=p.navigate('#course/algopro');
+  assert.match(overview,/data-filter="uas"/);
+  assert.match(overview,/data-hash="#course\/algopro\/kisi-uas"/);
+  p.actions.setCmapFilter('uas');
+  const filteredHtml=p.navigate('#course/algopro');
+  assert.equal((filteredHtml.match(/class="cmap-node /g)||[]).length,3);
+  // Switching to another course without uasFocus safely falls back to showing its modules
+  const sbdOverview=p.navigate('#course/sbd');
+  assert.ok((sbdOverview.match(/class="cmap-node /g)||[]).length>=10);
+
+  const bp=p.navigate('#course/algopro/kisi-uas');
+  assert.equal((bp.match(/class="blueprint-item"/g)||[]).length,10);
+  assert.equal((bp.match(/class="essay-box"/g)||[]).length,10);
+  assert.match(bp,/Butir 10/);
+  assert.match(bp,/PSEUDOCODE/);
+  assert.doesNotMatch(bp,/data-action="toggle-done"/);
+
+  const examIntro=p.navigate('#exam/algopro');
+  assert.match(examIntro,/data-action="start-exam" data-course-id="algopro" data-count="uas"/);
+  p.actions.startExam('algopro','uas');
+  const activeExam=p.navigate('#exam/algopro');
+  assert.equal((activeExam.match(/data-exam-q="/g)||[]).length,10);
 });

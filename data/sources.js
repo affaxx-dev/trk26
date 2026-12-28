@@ -483,6 +483,15 @@
       }
     },
     algopro: {
+      "ap-kisi-uas": {
+        id: "ap-kisi-uas",
+        title: "Kisi-Kisi Materi & Soal Latihan UAS Algopro",
+        file: "KISI KISI MATERI DAN SOAL LATIHAN UAS.docx",
+        type: "DOCX",
+        relPath: "../Mata Kuliah/Algoritma dan Pemrogaman/Materi/KISI KISI MATERI DAN SOAL LATIHAN UAS.docx",
+        url: "",
+        accessNote: "Dokumen resmi kisi-kisi & soal latihan UAS kelas (referensi internal)"
+      },
       "ap-buku": {
         id: "ap-buku",
         title: "Buku Ajar Algoritma & Pemrograman Python",

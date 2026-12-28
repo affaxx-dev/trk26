@@ -251,8 +251,14 @@
     );
   }
 
-  function getStudyModules(courseId) { return getModules(courseId).filter(m => !m.isOverview && !isLabModule(m)); }
+  function isBlueprintModule(m) {
+    if (!m) return false;
+    return Boolean(m.isBlueprint || m.id === 'kisi-uas' || /^kisi-/.test(m.id || ''));
+  }
+
+  function getStudyModules(courseId) { return getModules(courseId).filter(m => !m.isOverview && !isLabModule(m) && !isBlueprintModule(m)); }
   function getLabModules(courseId) { return getModules(courseId).filter(m => !m.isOverview && isLabModule(m)); }
+  function getBlueprintModules(courseId) { return getModules(courseId).filter(m => !m.isOverview && isBlueprintModule(m)); }
   function matchesHubProgressFilter(stats, filter) {
     if (filter === 'todo') return stats.totalMods === 0 || stats.doneMods === 0;
     if (filter === 'doing') return stats.doneMods > 0 && stats.doneMods < stats.totalMods;
@@ -2103,16 +2109,22 @@
       btn.textContent = shown ? '🙈 Sembunyikan Kerangka' : '👀 Lihat Kerangka Jawaban';
     },
     startExam(courseId, count) {
-      const pool = examPool(courseId);
-      if (!pool.length || (count !== 'all' && !(Number(count) > 0))) return;
+      const isUasMode = count === 'uas';
+      const rawPool = examPool(courseId);
+      const pool = isUasMode ? rawPool.filter(q => q.uas) : rawPool;
+      if (!pool.length || (!isUasMode && count !== 'all' && !(Number(count) > 0))) return;
       if (state.examDrafts[courseId] && !state.examDrafts[courseId].submitted &&
           !window.confirm('Ganti sesi yang belum selesai? Unduh backup terlebih dahulu untuk menyimpan jawaban.')) return;
       for (let i = pool.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [pool[i], pool[j]] = [pool[j], pool[i]];
       }
-      const selected = count === 'all' ? pool : pool.slice(0, Math.min(Number(count), pool.length));
-      examSession = { courseId, questions: selected, answers: {}, submitted: false };
+      const selected = count === 'all'
+        ? pool
+        : isUasMode
+          ? pool.slice(0, Math.min(10, pool.length))
+          : pool.slice(0, Math.min(Number(count), pool.length));
+      examSession = { courseId, questions: selected, answers: {}, submitted: false, mode: isUasMode ? 'uas' : String(count) };
       rememberExam();
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3172,6 +3184,7 @@
     const best = state.bestExam[c.id];
     const isReady = c.status === 'ready';
     const driveCnt = getCourseDriveCount(c.id);
+    const bpMods = getBlueprintModules(c.id);
 
     return `
       <article class="course-card reveal-sec" data-course-card data-course-hash="#course/${esc(c.id)}">
@@ -3182,6 +3195,7 @@
           </div>
           <p class="course-desc">${esc(c.searchHint || c.desc)}</p>
           ${isReady ? `
+            ${bpMods.length ? `<button type="button" class="course-uas-pill" data-action="go" data-hash="#course/${esc(c.id)}/${esc(bpMods[0].id)}">🎯 ${esc(bpMods[0].code || 'Kisi-Kisi UAS')} tersedia →</button>` : ''}
             <small>${st.totalQuiz} soal · ${st.labCount} lab${st.reviewMods ? ' · ' + st.reviewMods + ' ditandai' : ''}${best ? ' · Terbaik ' + best.score + '%' : ''}</small>
             <div>
               <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;">
@@ -3310,22 +3324,25 @@
                 const flagged = !!state.reviewFlags[k];
                 const hasNote = Boolean(state.notes[k] && state.notes[k].trim());
                 const isLab = isLabModule(m);
+                const isBp = isBlueprintModule(m);
                 let badge = '🗺️';
-                if (isLab) badge = '🧩';
+                if (isBp) badge = '🎯';
+                else if (isLab) badge = '🧩';
                 else if (!m.isOverview) {
                   stepNo++;
                   badge = done ? '✓' : String(stepNo);
                 }
                 const qLen = (m.quiz || []).length;
                 return `
-                  <button type="button" class="nav-item ${m.id === mod.id ? 'active' : ''} ${done ? 'is-done' : ''}" data-hay="${hay}" data-mod-id="${esc(m.id)}"
+                  <button type="button" class="nav-item ${m.id === mod.id ? 'active' : ''} ${done ? 'is-done' : ''} ${isBp ? 'is-blueprint' : ''}" data-hay="${hay}" data-mod-id="${esc(m.id)}"
                     data-action="go" data-hash="#course/${esc(course.id)}/${esc(m.id)}" data-close-sb="1">
-                    <span class="nav-badge ${done ? 'done' : ''} ${m.isOverview || isLab ? 'icon' : ''}">${badge}</span>
+                    <span class="nav-badge ${done ? 'done' : ''} ${m.isOverview || isLab || isBp ? 'icon' : ''}">${badge}</span>
                     <div class="nav-meta">
                       <span class="nav-code">${esc(m.code)} • ${esc(m.lec)}</span>
                       <span class="nav-title">${esc(m.title)}</span>
                     </div>
                     <span class="nav-indicators">
+                      ${m.uasFocus ? `<span class="nav-uas-pill" title="Masuk Kisi-Kisi UAS: ${esc(m.uasFocus)}">UAS</span>` : ''}
                       ${flagged ? `<span title="Perlu diulang">🔖</span>` : ''}
                       ${hasNote ? `<span class="nav-note-ind" title="Memiliki catatan pribadi">📝</span>` : ''}
                     </span>
@@ -3345,7 +3362,7 @@
                 <button type="button" class="btn desktop-sb-btn" title="Buka/tutup menu kiri (Ctrl+B)" data-action="toggle-desktop-sidebar">
                   ${state.sidebarCollapsed ? '◨ Buka Menu' : '◧ Fokus'}
                 </button>
-                ${!mod.isOverview ? `
+                ${!mod.isOverview && !isBlueprintModule(mod) ? `
                   <button type="button" class="btn sm ${isDone ? 'success' : ''}" data-action="toggle-done" data-course-id="${esc(course.id)}" data-mod-id="${esc(mod.id)}">
                     ${isDone ? '✅ Selesai' : '☐ Tandai Selesai'}
                   </button>
@@ -3381,6 +3398,8 @@
               <span class="hero-badge">${renderCourseGlyph(course, 14)} ${esc(course.code)}</span>
               <span class="hero-badge">${esc(mod.code)} • ${esc(mod.lec)}</span>
               <span class="hero-badge">Mode: ${state.readMode === 'detail' ? '📖 Detail Lengkap' : '⚡ Rangkuman Cepat'}</span>
+              ${isBlueprintModule(mod) ? `<span class="hero-badge hero-badge-uas">🎯 Jalur Fokus UAS</span>` : ''}
+              ${mod.uasFocus ? `<span class="hero-badge hero-badge-uas">🎯 Fokus UAS · ${esc(mod.uasFocus)}</span>` : ''}
               ${isFlagged ? `<span class="hero-badge" data-flag-badge="1" style="background:rgba(251,191,36,0.32);">🔖 Perlu Diulang</span>` : ''}
             </div>
             <h2>${esc(mod.title)}</h2>
@@ -3668,6 +3687,31 @@
       inner = `<div class="callout-box ${tone}">${sec.title ? `<strong>${esc(sec.title)}</strong><div style="margin-top:4px;">` : ''}${esc(sec.body || '')}${sec.title ? '</div>' : ''}</div>`;
     } else if (sec.type === 'compare') {
       inner = renderCompareCardsHtml(sec.items || []);
+    } else if (sec.type === 'blueprint') {
+      inner = `<ol class="blueprint-list">${(sec.items || []).map((it, idx) => {
+        const numLabel = it.no != null ? it.no : (idx + 1);
+        const modHash = it.modId ? `#course/${courseId}/${it.modId}` : '';
+        return `
+          <li class="blueprint-item">
+            <span class="blueprint-num">${esc(numLabel)}</span>
+            <div class="blueprint-body">
+              <div class="blueprint-head">
+                <strong>${esc(it.title || '')}</strong>
+                ${it.tag ? `<span class="blueprint-tag">${esc(it.tag)}</span>` : ''}
+              </div>
+              ${it.focus ? `<p class="blueprint-focus">${esc(it.focus)}</p>` : ''}
+              ${it.warn ? `<div class="blueprint-warn">⚠️ ${esc(it.warn)}</div>` : ''}
+              ${(modHash || it.target) ? `
+                <div class="blueprint-actions">
+                  ${it.target ? `<button type="button" class="btn soft sm" data-action="jump-to" data-target="${esc(it.target)}">${esc(it.targetLabel || 'Lihat Bahasan ↓')}</button>` : ''}
+                  ${modHash ? `<button type="button" class="btn sm" data-action="go" data-hash="${esc(modHash)}">${esc(it.modLabel || 'Buka Modul Terkait →')}</button>` : ''}
+                </div>
+              ` : ''}
+            </div>
+          </li>
+        `;
+      }).join('')}</ol>`;
+      if (sec.note) inner += `<div class="note-bar">${esc(sec.note)}</div>`;
     } else if (sec.type === 'erd-lab') {
       inner = `<div class="erd-lab-mount" data-erd-preset="${esc(sec.preset || 'gas')}"></div>`;
     } else if (sec.type === 'lab') {
@@ -3856,15 +3900,23 @@
     return `
       <section class="card reveal-sec" id="sec-essays" data-jump-target="1">
         <div class="sec-head">
-          <div class="sec-head-left"><span class="sec-num">${num}</span><span>Latihan Essay & Studi Kasus (${list.length} Kasus)</span></div>
+          <div class="sec-head-left"><span class="sec-num">${num}</span><span>${esc(mod.essayHeading || `Latihan Essay & Studi Kasus (${list.length} Kasus)`)}</span></div>
         </div>
         ${list.map((es, i) => `
-          <div class="essay-box">
-            <p style="margin-top:0"><strong>Kasus ${list.length > 1 ? (i + 1) : ''}:</strong> ${esc(es.case)}</p>
+          <div class="essay-box" id="essay-${i + 1}">
+            ${(es.title || es.badge) ? `
+              <div class="essay-head-row">
+                ${es.badge ? `<span class="essay-badge">${esc(es.badge)}</span>` : ''}
+                ${es.title ? `<strong>${esc(es.title)}</strong>` : ''}
+              </div>
+            ` : ''}
+            <p style="margin-top:0"><strong>${es.title ? 'Soal:' : `Kasus ${list.length > 1 ? (i + 1) : ''}:`}</strong> ${esc(es.case)}</p>
+            ${es.note ? `<div class="essay-note">⚠️ ${esc(es.note)}</div>` : ''}
             <button type="button" class="btn primary sm" data-action="toggle-essay">👀 Lihat Kerangka Jawaban</button>
             <div class="essay-ans">
               <strong>Poin Kunci Jawaban:</strong>
               <ol>${es.points.map(p => `<li>${esc(p)}</li>`).join('')}</ol>
+              ${es.code ? renderCodeHtml({ code: es.code, lang: es.codeLang || 'PYTHON' }) : ''}
             </div>
           </div>
         `).join('')}
@@ -3902,6 +3954,8 @@
     const course = getCourse(route.courseId);
     const st = getCourseStats(course.id);
     const best = state.bestExam[course.id];
+    const bpMods = getBlueprintModules(course.id);
+    const uasPoolCount = examPool(course.id).filter(q => q.uas).length;
 
     examSession = restoreExam(course.id);
     if (!examSession) {
@@ -3910,6 +3964,7 @@
           <div class="hub-nav">
             <button type="button" class="btn" data-action="go" data-hash="#course/${esc(course.id)}">← Kembali ke Materi ${esc(course.code)}</button>
             <div class="topbar-group">
+              ${bpMods.length ? `<button type="button" class="btn soft sm" data-action="go" data-hash="#course/${esc(course.id)}/${esc(bpMods[0].id)}">🎯 Kisi-Kisi UAS</button>` : ''}
               ${renderThemePicker()}
               <button type="button" class="btn soft sm" data-action="open-data-modal">⚙️ Data</button>
               <button type="button" class="btn" data-action="go" data-hash="#hub">🏠 Hub Utama</button>
@@ -3920,6 +3975,7 @@
             <div class="hero-badges">
               <span class="hero-badge">${renderCourseGlyph(course, 14)} Simulasi Ujian</span>
               <span class="hero-badge">Bank Soal: ${st.totalQuiz} PG</span>
+              ${uasPoolCount >= 10 ? `<span class="hero-badge hero-badge-uas">🎯 ${uasPoolCount} Soal Fokus Kisi-Kisi</span>` : ''}
               ${best ? `<span class="hero-badge">🏆 Skor Terbaik: ${best.score}%</span>` : ''}
             </div>
             <h2>Simulasi Ujian - ${esc(course.name)}</h2>
@@ -3929,6 +3985,13 @@
             ${state.examDrafts[course.id] ? '<p role="alert">Sesi tersimpan tidak cocok dengan bank soal ini. Unduh backup sebelum memulai sesi baru.</p>' : ''}
             <h3 style="margin-top:0;">Pilih Jumlah Soal Latihan</h3>
             <div class="grid-cards">
+              ${uasPoolCount >= 10 ? `
+                <div class="mini-card highlight">
+                  <h4>🎯 Fokus Kisi-Kisi UAS (10 Soal)</h4>
+                  <p>Diambil khusus dari ${uasPoolCount} soal yang selaras dengan kisi-kisi resmi UAS.</p>
+                  <button type="button" class="btn primary" style="margin-top:10px;width:100%;" data-action="start-exam" data-course-id="${esc(course.id)}" data-count="uas">Mulai Fokus Kisi-Kisi (10)</button>
+                </div>
+              ` : ''}
               <div class="mini-card">
                 <h4>⚡ Pemanasan (10 Soal)</h4>
                 <p>Cocok untuk cek pemahaman cepat dalam 5 menit.</p>
@@ -4032,20 +4095,24 @@
   function renderConceptMap(course, mods, st, pct) {
     const contentMods = getStudyModules(course.id);
     const labMods = getLabModules(course.id);
+    const bpMods = getBlueprintModules(course.id);
     const nextUnread = contentMods.find(m => !state.done[`${course.id}:${m.id}`]) || contentMods[0];
     const reviewCount = contentMods.filter(m => state.reviewFlags[`${course.id}:${m.id}`]).length;
+    const uasCount = contentMods.filter(m => Boolean(m.uasFocus)).length;
+    const activeFilter = (cmapState.filter === 'uas' && !uasCount) ? 'all' : cmapState.filter;
 
     const q = (cmapState.query || '').trim().toLowerCase();
     const filtered = contentMods.filter(m => {
       const k = `${course.id}:${m.id}`;
       const done = !!state.done[k];
       const flagged = !!state.reviewFlags[k];
-      if (cmapState.filter === 'done' && !done) return false;
-      if (cmapState.filter === 'todo' && done) return false;
-      if (cmapState.filter === 'review' && !flagged) return false;
+      if (activeFilter === 'done' && !done) return false;
+      if (activeFilter === 'todo' && done) return false;
+      if (activeFilter === 'review' && !flagged) return false;
+      if (activeFilter === 'uas' && !m.uasFocus) return false;
       if (!q) return true;
       const secText = (m.sections || []).map(s => s.heading || '').join(' ');
-      const hay = `${m.code} ${m.lec} ${m.title} ${m.summary} ${m.keywords || ''} ${secText}`.toLowerCase();
+      const hay = `${m.code} ${m.lec} ${m.title} ${m.summary} ${m.keywords || ''} ${m.uasFocus || ''} ${secText}`.toLowerCase();
       return hay.includes(q);
     });
 
@@ -4077,6 +4144,7 @@
           <div class="cmap-node-meta">
             <span>📝 ${qCnt} PG</span>
             ${fcCnt ? `<span>🃏 ${fcCnt} Kartu</span>` : ''}
+            ${m.uasFocus ? `<span class="cmap-uas-tag">🎯 Fokus UAS</span>` : ''}
             ${flagged ? `<span>🔖 Ulang</span>` : ''}
           </div>
         </button>
@@ -4140,7 +4208,8 @@
             <h3 style="margin:2px 0 0;font-size:18px;">Jelajahi Alur Materi ${esc(course.name)}</h3>
           </div>
           <div class="topbar-group">
-            ${nextUnread ? `<button type="button" class="btn primary sm" data-action="go" data-hash="#course/${esc(course.id)}/${esc(nextUnread.id)}">▶ Lanjut: ${esc(nextUnread.code)}</button>` : ''}
+            ${bpMods.map(bp => `<button type="button" class="btn primary sm" data-action="go" data-hash="#course/${esc(course.id)}/${esc(bp.id)}">🎯 ${esc(bp.code || 'Kisi-Kisi UAS')}</button>`).join('')}
+            ${nextUnread ? `<button type="button" class="btn ${bpMods.length ? 'soft' : 'primary'} sm" data-action="go" data-hash="#course/${esc(course.id)}/${esc(nextUnread.id)}">▶ Lanjut: ${esc(nextUnread.code)}</button>` : ''}
             ${labMods.map(lab => `<button type="button" class="btn soft sm" data-action="go" data-hash="#course/${esc(course.id)}/${esc(lab.id)}">${esc(lab.code || 'Lab Praktik')}</button>`).join('')}
             <button type="button" class="btn sm" data-action="go" data-hash="#exam/${esc(course.id)}">🎯 Simulasi Ujian</button>
           </div>
@@ -4152,10 +4221,11 @@
             value="${esc(cmapState.query)}"
             data-input-action="cmap-search" />
           <div class="filter-pills">
-            <button type="button" class="pill-btn ${cmapState.filter === 'all' ? 'active' : ''}" data-action="set-cmap-filter" data-filter="all">Semua (${contentMods.length})</button>
-            <button type="button" class="pill-btn ${cmapState.filter === 'todo' ? 'active' : ''}" data-action="set-cmap-filter" data-filter="todo">Belum (${contentMods.length - contentMods.filter(m => state.done[`${course.id}:${m.id}`]).length})</button>
-            <button type="button" class="pill-btn ${cmapState.filter === 'done' ? 'active' : ''}" data-action="set-cmap-filter" data-filter="done">Selesai (${contentMods.filter(m => state.done[`${course.id}:${m.id}`]).length})</button>
-            <button type="button" class="pill-btn ${cmapState.filter === 'review' ? 'active' : ''}" data-action="set-cmap-filter" data-filter="review">🔖 Perlu Diulang (${reviewCount})</button>
+            <button type="button" class="pill-btn ${activeFilter === 'all' ? 'active' : ''}" data-action="set-cmap-filter" data-filter="all">Semua (${contentMods.length})</button>
+            ${uasCount ? `<button type="button" class="pill-btn ${activeFilter === 'uas' ? 'active' : ''}" data-action="set-cmap-filter" data-filter="uas">🎯 Fokus UAS (${uasCount})</button>` : ''}
+            <button type="button" class="pill-btn ${activeFilter === 'todo' ? 'active' : ''}" data-action="set-cmap-filter" data-filter="todo">Belum (${contentMods.length - contentMods.filter(m => state.done[`${course.id}:${m.id}`]).length})</button>
+            <button type="button" class="pill-btn ${activeFilter === 'done' ? 'active' : ''}" data-action="set-cmap-filter" data-filter="done">Selesai (${contentMods.filter(m => state.done[`${course.id}:${m.id}`]).length})</button>
+            <button type="button" class="pill-btn ${activeFilter === 'review' ? 'active' : ''}" data-action="set-cmap-filter" data-filter="review">🔖 Perlu Diulang (${reviewCount})</button>
           </div>
           <div class="mode-switch">
             <button type="button" class="mode-btn ${cmapState.view === 'mindmap' ? 'active' : ''}" data-action="set-cmap-view" data-view="mindmap">🗺️ Mind Map</button>
@@ -4194,6 +4264,7 @@
                   <div class="cmap-node-top">
                     <span class="cmap-step-num" style="background:${done ? 'var(--success)' : safeColor(course.accent)}">${done ? '✓' : i + 1}</span>
                     <span class="cmap-node-code">${esc(m.code)} • ${esc(m.lec)}</span>
+                    ${m.uasFocus ? `<span class="cmap-uas-tag">🎯 Fokus UAS</span>` : ''}
                   </div>
                   <h4>${esc(m.title)}</h4>
                   <p>${esc(m.summary)}</p>
@@ -4452,8 +4523,10 @@
       const flagged = !!state.reviewFlags[k];
       const hasNote = Boolean(state.notes[k] && state.notes[k].trim());
       const isLab = isLabModule(m);
+      const isBp = isBlueprintModule(m);
       let badge = '🗺️';
-      if (isLab) badge = '🧩';
+      if (isBp) badge = '🎯';
+      else if (isLab) badge = '🧩';
       else if (!m.isOverview) {
         stepNo++;
         badge = done ? '✓' : String(stepNo);
@@ -4466,12 +4539,12 @@
       }
       const badgeEl = btn.querySelector('.nav-badge');
       if (badgeEl) {
-        badgeEl.className = `nav-badge ${done ? 'done' : ''} ${m.isOverview || isLab ? 'icon' : ''}`;
+        badgeEl.className = `nav-badge ${done ? 'done' : ''} ${m.isOverview || isLab || isBp ? 'icon' : ''}`;
         badgeEl.textContent = badge;
       }
       const indEl = btn.querySelector('.nav-indicators');
       if (indEl) {
-        indEl.innerHTML = `${flagged ? '<span title="Perlu diulang">🔖</span>' : ''}${hasNote ? '<span class="nav-note-ind" title="Memiliki catatan pribadi">📝</span>' : ''}`;
+        indEl.innerHTML = `${m.uasFocus ? `<span class="nav-uas-pill" title="Masuk Kisi-Kisi UAS: ${esc(m.uasFocus)}">UAS</span>` : ''}${flagged ? '<span title="Perlu diulang">🔖</span>' : ''}${hasNote ? '<span class="nav-note-ind" title="Memiliki catatan pribadi">📝</span>' : ''}`;
       }
     });
     return true;
@@ -4480,7 +4553,7 @@
   function patchReaderStatusDom(courseId, modId) {
     if (route.view !== 'course' || route.courseId !== courseId || route.modId !== modId) return false;
     const mod = getModules(courseId).find(m => m.id === modId);
-    if (!mod || mod.isOverview) return false;
+    if (!mod || mod.isOverview || isBlueprintModule(mod)) return false;
     const main = document.getElementById('readerMain');
     if (!main || !main.querySelector) return false;
     const key = `${courseId}:${modId}`;

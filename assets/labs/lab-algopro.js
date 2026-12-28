@@ -132,6 +132,33 @@
         { line: 5, vars: { pixel_r: ['int', '200 (11001000)'], pesan_byte: ['int', '65 (01000001)'], key_byte: ['int', '90 (01011010)'], cipher: ['int', '27 (00011011)'], bit_rahasia: ['int', '1'], pixel_baru: ['int', '201 (11001001)'] }, changed: ['pixel_baru'], out: '', note: '0xFE mengosongkan bit akhir lalu OR | 1 menyisipkan bit rahasia. Beda warna hanya +1!' },
         { line: 6, vars: { pixel_r: ['int', '200 (11001000)'], pesan_byte: ['int', '65 (01000001)'], key_byte: ['int', '90 (01011010)'], cipher: ['int', '27 (00011011)'], bit_rahasia: ['int', '1'], pixel_baru: ['int', '201 (11001001)'] }, changed: [], out: 'R: 200 -> 201', note: 'Wajib disimpan lossless (PNG) agar perubahan +1 tidak rusak oleh kompresi JPG.' }
       ]
+    },
+    {
+      id: 'uas-modular',
+      label: 'Modular & Diagonal (UAS)',
+      code: [
+        'import math',
+        'def hitung_luas(p, l):',
+        '    return p * l',
+        'def luas_dari_diagonal(d, s):',
+        '    if s <= 0 or d <= s: raise ValueError("d harus > s > 0")',
+        '    sisi_lain = math.sqrt((d - s) * (d + s))',
+        '    return hitung_luas(s, sisi_lain)',
+        'hasil = luas_dari_diagonal(5.0, 3.0)',
+        'print(f"Luas = {hasil:.1f}")'
+      ],
+      steps: [
+        { line: 0, vars: { math: ['module', '<module math>'] }, changed: ['math'], out: '', note: 'Mengimpor modul standar math untuk akar kuadrat (sqrt).' },
+        { line: 1, vars: { math: ['module', '<module math>'], hitung_luas: ['function', '<fn hitung_luas(p, l)>'] }, changed: ['hitung_luas'], out: '', note: 'Mendefinisikan pure function hitung_luas: hanya menghitung dan mengembalikan nilai lewat return.' },
+        { line: 3, vars: { math: ['module', '<module math>'], hitung_luas: ['function', '<fn hitung_luas(p, l)>'], luas_dari_diagonal: ['function', '<fn luas_dari_diagonal(d, s)>'] }, changed: ['luas_dari_diagonal'], out: '', note: 'Mendefinisikan fungsi pembungkus geometri yang akan memanggil ulang hitung_luas (DRY).' },
+        { line: 7, vars: { d: ['float (lokal)', '5.0'], s: ['float (lokal)', '3.0'] }, changed: ['d', 's'], out: '', note: 'Memanggil luas_dari_diagonal(5.0, 3.0) dengan masukan bertipe float.' },
+        { line: 4, vars: { d: ['float (lokal)', '5.0'], s: ['float (lokal)', '3.0'] }, changed: [], out: '', note: 'Validasi geometri lolos: s = 3.0 > 0 dan diagonal d = 5.0 > s = 3.0.' },
+        { line: 5, vars: { d: ['float (lokal)', '5.0'], s: ['float (lokal)', '3.0'], sisi_lain: ['float (lokal)', '4.0'] }, changed: ['sisi_lain'], out: '', note: 'Faktorisasi (5-3)*(5+3) = 2*8 = 16 -> sqrt(16) = 4.0 (lebih tahan overflow dibanding d**2 - s**2).' },
+        { line: 2, vars: { p: ['float (lokal)', '3.0'], l: ['float (lokal)', '4.0'] }, changed: ['p', 'l'], out: '', note: 'Komposisi fungsi: hitung_luas(3.0, 4.0) mengembalikan 12.0 lewat return (bukan print).' },
+        { line: 6, vars: { d: ['float (lokal)', '5.0'], s: ['float (lokal)', '3.0'], sisi_lain: ['float (lokal)', '4.0'] }, changed: [], out: '', note: 'luas_dari_diagonal meneruskan nilai return 12.0 ke pemanggil.' },
+        { line: 7, vars: { hasil: ['float', '12.0'] }, changed: ['hasil'], out: '', note: 'Nilai 12.0 tertampung di variabel hasil dan siap diolah ulang atau diuji dengan assert.' },
+        { line: 8, vars: { hasil: ['float', '12.0'] }, changed: [], out: 'Luas = 12.0', note: 'Lapisan output terpisah dari komputasi: print() hanya dijalankan di pemanggil.' }
+      ]
     }
   ];
 

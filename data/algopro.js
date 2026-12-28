@@ -6,26 +6,27 @@ window.PORTAL_DATA.modules.algopro = [
     lec: "Jobsheet 1–9",
     title: "Peta Konsep Algoritma & Pemrograman Python",
     color: "linear-gradient(135deg, #312e81 0%, #4f46e5 100%)",
-    summary: "Jalur belajar lengkap dari berpikir logis & flowchart, dasar sintaks Python, percabangan (Smart Parking UTS), perulangan, list/tuple/set/dict, fungsi modular, file JSON & exception, searching, hingga proyek steganografi StegoVault.",
-    keywords: "algoritma python flowchart variabel operator if elif for while list dict tuple set def lambda json try except search stegovault lsb xor",
+    summary: "Jalur belajar lengkap dari berpikir logis & flowchart, dasar sintaks Python, percabangan (Smart Parking UTS), perulangan, list/tuple/set/dict, fungsi modular, file JSON & exception, searching, proyek StegoVault, hingga Bedah Kisi-Kisi UAS (10 butir analitis).",
+    keywords: "algoritma python flowchart pseudocode variabel operator float int decimal ieee 754 overflow underflow if elif for while list dict tuple set def return print refaktoring cad geometri diagonal koordinat lambda json try except search stegovault kisi-kisi uas",
     sections: [
       {
-        heading: "Peta 9 Modul Fokus & Python Code Tracer",
+        heading: "Peta 9 Modul Fokus, Kisi-Kisi UAS & Python Code Tracer",
         type: "table",
         headers: ["Modul", "Sumber Jobsheet", "Fokus Utama"],
         rows: [
-          ["Lab AP", "Tracer Interaktif", "Simulasi baris-per-baris Python (6 preset: Kasir, Parkir, Faktorial, Dict, Scope, StegoVault)"],
-          ["AP 01", "Pengantar & JS 2", "Algoritma Knuth, Top-Down vs Bottom-Up, Pemrograman Terstruktur & Flowchart"],
-          ["AP 02", "JS 3–4", "Anatomi Python, Variabel snake_case, Tipe Data, Operator, Type Casting & f-string"],
+          ["Kisi UAS", "Kisi-Kisi Resmi", "Bedah 10 butir UAS: konsep/Knuth, pseudocode, float vs int, Kode A vs B, CAD vs skrip, refaktoring, geometri & IEEE 754"],
+          ["Lab AP", "Tracer Interaktif", "Simulasi baris-per-baris Python (7 preset: Kasir, Parkir, Faktorial, Dict, Scope, StegoVault, Modular & Diagonal UAS)"],
+          ["AP 01", "Pengantar & JS 2 · 🎯 UAS", "Algoritma Knuth & pelanggarannya, Top-Down vs Bottom-Up, Pseudocode & Flowchart"],
+          ["AP 02", "JS 3–4 · 🎯 UAS", "Anatomi Python, Variabel snake_case, Tipe Data (int vs float), Operator, Presisi IEEE 754 & f-string"],
           ["AP 03", "JS 5 & UTS", "Percabangan if/elif/else, Nested If & Bedah Kasus Smart Parking Polines"],
           ["AP 04", "JS 6", "Perulangan for/range/while, Nested Loop, break/continue & Validasi Login"],
           ["AP 05", "JS 7", "Struktur Data: list, tuple, set, dict & Database Mahasiswa"],
-          ["AP 06", "JS 8", "Fungsi def, DRY, Parameter/Argumen, return, Scope, lambda, Rekursi & import"],
+          ["AP 06", "JS 8 · 🎯 UAS", "Fungsi def, DRY, return vs print(), Scope, Refaktoring Modular, CAD vs Skrip, lambda, Rekursi & import"],
           ["AP 07", "JS 9 Bag. 1", "File I/O (with open r/w/a), JSON dump/load & try-except-else-finally"],
           ["AP 08", "JS 9 Bag. 2", "Algoritma Searching: Linear Search O(n) vs Binary Search O(log n)"],
           ["AP 09", "Proyek StegoVault", "Pixel RGB, Bit/Byte, Steganografi LSB, Enkripsi SHA-256 + XOR & Lossless PNG"]
         ],
-        detail: "Setiap modul dirancang selaras dengan urutan praktikum Jobsheet 1–9 D4 TRK Polines dan dilengkapi kasus nyata dari proyek kuliah."
+        detail: "Setiap modul dirancang selaras dengan urutan praktikum Jobsheet 1–9 D4 TRK Polines, dilengkapi halaman khusus Kisi-Kisi UAS untuk persiapan ujian berbasis 10 soal analitis dosen."
       },
       {
         heading: "4 Kebiasaan Programmer Python yang Baik",
@@ -42,6 +43,297 @@ window.PORTAL_DATA.modules.algopro = [
     essays: []
   },
   {
+    id: "kisi-uas",
+    isBlueprint: true,
+    code: "Kisi-Kisi UAS",
+    lec: "10 Butir Resmi",
+    title: "Bedah Kisi-Kisi & Soal Latihan UAS Algopro",
+    color: "linear-gradient(135deg, #1e1b4b 0%, #4f46e5 55%, #0284c7 100%)",
+    summary: "Jalur persiapan terarah berbasis 10 soal analitis resmi UAS: perbedaan algoritma/flowchart/kode, pelanggaran karakteristik Knuth, pseudocode validasi, jebakan int() vs float(), studi kasus berantai Kode A vs Kode B, return vs print(), arsitektur CAD vs skrip, refaktoring modular, desain ulang geometri, dan presisi IEEE 754.",
+    keywords: "kisi-kisi uas algopro algoritma flowchart pseudocode knuth finiteness definiteness effectiveness float int ValueError truncation kode a kode b return print cad arsitektur refaktoring modular koordinat diagonal pythagoras floating point ieee 754 overflow underflow decimal fraction math isclose",
+    sources: [
+      { id: "ap-kisi-uas", location: "Butir 1–10", snippet: "10 butir materi dan soal latihan UAS analitis berfokus pada logika algoritmik, tipe data float, modularitas fungsi, keputusan arsitektural, geometri, dan stabilitas numerik." },
+      { id: "ap-pengantar", location: "Slide 2–11", snippet: "Konsep dasar algoritma, karakteristik Knuth, dan urutan pemecahan masalah." },
+      { id: "ap-js8", location: "Jobsheet 8", snippet: "Fungsi def, prinsip DRY, return vs print(), dan pemrograman modular." }
+    ],
+    sections: [
+      {
+        heading: "Peta 10 Butir Kisi-Kisi Resmi UAS",
+        type: "blueprint",
+        items: [
+          { no: 1, title: "Konsep & Batasan Algoritma", focus: "Bedakan algoritma, flowchart, dan kode program (Python), lalu jelaskan mengapa algoritma wajib dipahami sebelum menulis sintaks bahasa tertentu.", tag: "Fondasi", target: "sec-2", targetLabel: "Buka Bahasan ↓", modId: "ap01", modLabel: "Modul AP 01 →" },
+          { no: 2, title: "Karakteristik Algoritma yang Baik", focus: "Pilih 3 ciri Knuth (finiteness, definiteness, input/output, effectiveness) beserta contoh pelanggaran konkret yang membuat program gagal.", tag: "Fondasi", target: "sec-2", targetLabel: "Lihat Pelanggaran ↓", modId: "ap01", modLabel: "Modul AP 01 →" },
+          { no: 3, title: "Pseudocode Luas & Keliling Persegi Panjang Bervalidasi", focus: "Tulis pseudocode menghitung L = p × l dan K = 2 × (p + l) dengan syarat validasi p > 0 dan l > 0.", tag: "Pseudocode", warn: "Judul pada file dosen tertulis 'Algoritma Menghitung Luas Segitiga', namun isi perintah jelas meminta persegi panjang (L = p × l, K = 2 × (p + l), p > 0 dan l > 0). Ikuti isi soal dan cek konfirmasi dosen saat ujian bila perlu.", target: "essay-3", targetLabel: "Lihat Pseudocode ↓", modId: "ap01", modLabel: "Modul AP 01 →" },
+          { no: 4, title: "Analisis Tipe Data & Input (int vs float)", focus: "Bandingkan hasil dan risiko int(input(...)) vs float(input(...)) ketika pengguna memasukkan bilangan desimal seperti 5.5.", tag: "Jebakan Tipe Data", target: "sec-2", targetLabel: "Cek Jebakan 5.5 ↓", modId: "ap02", modLabel: "Modul AP 02 →" },
+          { no: 5, title: "Perbandingan Eksekusi Langsung (Kode A) vs Fungsi (Kode B)", focus: "Analisis kelebihan, kekurangan, dan tingkat keterikatan (coupling) antara skrip linear langsung dan fungsi def hitung_luas_persegi_panjang(panjang, lebar).", tag: "Kasus Berantai 5–10", target: "sec-3", targetLabel: "Bedah Kode A vs B ↓", modId: "ap06", modLabel: "Modul AP 06 →" },
+          { no: 6, title: "Analisis Nilai Kembalian (return) vs print()", focus: "Jelaskan mengapa fungsi pada Kode B harus memakai return daripada langsung mencetak dengan print() di dalam tubuh fungsi.", tag: "Kasus Berantai 5–10", target: "sec-3", targetLabel: "Bedah return vs print ↓", modId: "ap06", modLabel: "Modul AP 06 →" },
+          { no: 7, title: "Pengambilan Keputusan Arsitektural (Skrip Sekali Pakai vs Pustaka CAD)", focus: "Tentukan pendekatan tepat (gaya Kode A vs Kode B) untuk skrip otomatisasi konversi 1 berkas laporan harian dibandingkan pustaka geometri aplikasi CAD.", tag: "Arsitektur · Baru", target: "sec-3", targetLabel: "Buka Analisis CAD ↓" },
+          { no: 8, title: "Refaktoring Kode A ke Pendekatan Modular", focus: "Uraikan langkah memisahkan input/validasi, fungsi komputasi murni, tampilan output, serta orkestrasi main() dari Kode A.", tag: "Refaktoring · Baru", target: "sec-3", targetLabel: "Lihat Langkah ↓", modId: "lab-algopro", modLabel: "Coba di Tracer →" },
+          { no: 9, title: "Keterbatasan Logika & Geometri (Koordinat & Diagonal)", focus: "Rancang ulang algoritma dan fungsi jika data yang tersedia hanya koordinat titik sudut atau panjang diagonal beserta salah satu sisi.", tag: "Geometri · Baru", target: "sec-4", targetLabel: "Lihat Kode Geometri ↓", modId: "lab-algopro", modLabel: "Trace Diagonal →" },
+          { no: 10, title: "Evaluasi Edge Case & Presisi Numerik (IEEE 754)", focus: "Identifikasi risiko galat akurasi, overflow, dan underflow pada bilangan floating-point skala sangat kecil atau sangat besar serta mitigasinya di Python.", tag: "Numerik · Baru", target: "sec-5", targetLabel: "Lihat Mitigasi IEEE 754 ↓", modId: "ap02", modLabel: "Modul AP 02 →" }
+        ],
+        note: "Butir 5 sampai 10 membentuk satu rangkaian studi kasus yang sama (Kode A vs Kode B persegi panjang). Kuasai alur berantainya sekaligus, lalu uji ingatan lewat 10 soal esai di bagian akhir halaman ini."
+      },
+      {
+        heading: "Fondasi Algoritma, Pelanggaran Knuth & Jebakan int(\"5.5\") (Butir 1–4)",
+        type: "table",
+        headers: ["Bentuk", "Sifat & Representasi", "Tujuan Utama"],
+        rows: [
+          ["Algoritma", "Urutan langkah logis konseptual; independen bahasa (language-agnostic)", "Menetapkan strategi penyelesaian masalah yang benar sebelum implementasi"],
+          ["Pseudocode", "Notasi tekstual semi-formal (INPUT, IF, WHILE, OUTPUT) tanpa aturan sintaks ketat", "Menjembatani logika algoritma ke kode sambil mudah dibaca manusia"],
+          ["Flowchart", "Diagram grafis bersimbol baku (oval, jajar genjang, kotak, belah ketupat)", "Memvisualisasikan alur kontrol, percabangan, dan titik henti secara cepat"],
+          ["Kode Program (Python)", "Implementasi formal mengikuti sintaks bahasa tertentu agar dieksekusi komputer", "Menjalankan algoritma pada mesin nyata lengkap dengan tipe data & I/O"]
+        ],
+        detail: "Algoritma wajib dipahami terlebih dahulu sebelum menulis kode karena logika bersifat universal lintas bahasa (Python, C, Java, Go). Memulai langsung dari sintaks saat logika belum matang memicu bug terselubung, kode berbelit, dan pemborosan waktu saat harus berpindah bahasa atau memperluas fitur.",
+        detailTable: {
+          title: "Contoh Pelanggaran Karakteristik Algoritma Knuth & Akibatnya",
+          headers: ["Karakteristik", "Makna Singkat", "Contoh Pelanggaran", "Akibat pada Program"],
+          rows: [
+            ["Finiteness (Berhenti)", "Selesai dalam langkah berhingga", "while percobaan < 3: lupa menaikkan percobaan += 1, atau rekursi tanpa base case", "Infinite loop (program hang) atau RecursionError hingga crash"],
+            ["Definiteness (Jelas)", "Tiap instruksi tegas tanpa tafsir ganda", "Instruksi 'beri diskon jika belanja cukup banyak' atau syarat batas tumpang tindih", "Hasil berubah-ubah antar pengembang dan nilai batas salah cabang"],
+            ["Input", "0 atau lebih masukan terdefinisi dengan domain valid", "Menerima panjang = -5 atau teks 'abc' tanpa validasi p > 0", "Luas bernilai negatif tak masuk akal atau program crash saat konversi"],
+            ["Output", "Minimal 1 keluaran nyata sesuai tujuan", "Fungsi menghitung luas = p * l tanpa return dan tanpa cetak hasil", "Pemanggil menerima None sehingga komputasi sia-sia"],
+            ["Effectiveness (Efektif)", "Langkah konkret, sederhana, dapat dikerjakan mesin", "Membagi total dengan jumlah_data yang bernilai 0 tanpa pengecekan", "ZeroDivisionError / operasi mustahil dieksekusi secara deterministik"]
+          ]
+        },
+        detailCode: {
+          title: "Pseudocode Baku Butir 3 (Luas & Keliling Persegi Panjang Bervalidasi)",
+          lang: "PSEUDOCODE",
+          code: "ALGORITMA Hitung_Luas_Keliling_Persegi_Panjang\nDEKLARASI\n    p, l, luas, keliling : REAL (bilangan desimal)\n\nDESKRIPSI\n    MULAI\n        INPUT p\n        INPUT l\n        IF (p > 0) AND (l > 0) THEN\n            luas     <- p * l\n            keliling <- 2 * (p + l)\n            OUTPUT \"Luas = \", luas\n            OUTPUT \"Keliling = \", keliling\n        ELSE\n            OUTPUT \"Error: Panjang dan lebar harus lebih besar dari 0!\"\n        ENDIF\n    SELESAI"
+        },
+        pitfalls: [
+          {
+            wrong: "Mengira int(input('Panjang: ')) saat user mengetik 5.5 akan membulatkan atau memotong hasilnya menjadi 5.",
+            why: "input() mengembalikan string '5.5'. Di Python, int('5.5') TIDAK memotong desimal melainkan langsung CRASH dengan ValueError: invalid literal for int() with base 10: '5.5'! (Berbeda dengan int(5.5) pada objek float yang menghasilkan 5.)",
+            fix: "Gunakan float(input(...)) agar bilangan bulat ('5' -> 5.0) maupun desimal ('5.5' -> 5.5) diterima tanpa crash dan tanpa kehilangan presisi (truncation), lalu bungkus dengan try-except ValueError untuk input non-angka."
+          }
+        ]
+      },
+      {
+        heading: "Kode A vs Kode B, return vs print() & Arsitektur CAD vs Skrip (Butir 5–8)",
+        type: "compare",
+        items: [
+          {
+            title: "Butir 5: Eksekusi Langsung (Kode A) vs Fungsi Modular (Kode B)",
+            before: "Kode A: input(), rumus panjang * lebar, dan print() terikat jadi satu urutan di top-level. Tidak bisa dipanggil ulang untuk banyak data tanpa salin-tempel dan sulit diuji otomatis.",
+            after: "Kode B: logika hitung dibungkus di def hitung_luas_persegi_panjang(panjang, lebar) dengan return. Bisa dipakai ulang berkali-kali, di-import file lain, dan diuji via assert.",
+            reason: "Memisahkan proses komputasi dari sumber masukan membuat kode jauh lebih mudah dirawat (DRY) dan dikembangkan."
+          },
+          {
+            title: "Butir 6: print() di dalam fungsi vs return",
+            before: "def hitung_luas(p, l): print(p * l) -> hanya mencetak ke layar dan mengembalikan None. Hasil tidak bisa dijumlahkan, disimpan ke JSON, atau dipakai oleh GUI/API.",
+            after: "def hitung_luas(p, l): return p * l -> mengembalikan nilai numerik murni ke pemanggil. Pemanggil bebas mencetak, menjumlahkan beberapa bidang, atau menjalankan unit test.",
+            reason: "Prinsip Separation of Concerns: fungsi kalkulasi bertanggung jawab menghitung, bukan memutuskan cara menampilkan hasil."
+          },
+          {
+            title: "Butir 7: Keputusan Arsitektural (Skrip Sekali Pakai vs Pustaka CAD)",
+            before: "Skrip otomatisasi sekali pakai (konversi 1 berkas laporan harian): pilih pendekatan eksekusi langsung (gaya Kode A). Cepat ditulis, overhead desain minimal (YAGNI), alur pendek mudah dibaca dari atas ke bawah.",
+            after: "Pustaka kalkulasi geometri aplikasi CAD: wajib pendekatan fungsi modular & paket/library (gaya Kode B). Dipanggil berulang ribuan kali oleh antarmuka grafis (tanpa input()/print() konsol), harus lulus unit test ketat, dan dirawat tim jangka panjang.",
+            reason: "Arsitektur harus proporsional terhadap umur pakai, frekuensi pemakaian ulang, kebutuhan pengujian, dan jumlah kontributor."
+          }
+        ],
+        workedExample: {
+          title: "4 Langkah Refaktoring Kode A Menjadi Desain Modular (Butir 8)",
+          problem: "Kode A mencampur input(), kalkulasi panjang * lebar, dan print() dalam 4 baris langsung. Bagaimana memecahnya agar bersih, tervalidasi, dan aman di-import?",
+          steps: [
+            { label: "1. Pisahkan fungsi input & validasi", body: "Buat fungsi baca_dimensi_positif(label) yang menangani input(), konversi float(), try-except ValueError, dan loop hingga nilai > 0." },
+            { label: "2. Buat pure function komputasi", body: "Pertahankan hitung_luas_persegi_panjang(panjang, lebar) yang hanya memvalidasi argumen (> 0) lalu mengembalikan return panjang * lebar tanpa I/O." },
+            { label: "3. Pisahkan lapisan presentasi output", body: "Buat tampilkan_hasil(panjang, lebar, luas) agar format tampilan (misal 2 desimal atau satuan m²) mudah diubah tanpa menyentuh rumus." },
+            { label: "4. Orkestrasi lewat main() + guard", body: "Hubungkan langkah 1 -> 2 -> 3 di dalam fungsi main(), lalu panggil hanya di dalam if __name__ == '__main__': agar fungsi luas tetap bisa di-import modul lain tanpa memicu prompt input()." }
+          ],
+          answer: "Setiap fungsi kini punya satu tanggung jawab tunggal (Single Responsibility Principle), mudah diuji terpisah, dan bebas efek samping saat di-import."
+        },
+        detailCode: {
+          title: "Implementasi Lengkap Refaktoring Modular Kode A (Butir 8)",
+          lang: "PYTHON",
+          code: "def baca_dimensi_positif(label):\n    \"\"\"Lapisan Input & Validasi: memastikan input berupa float > 0.\"\"\"\n    while True:\n        try:\n            nilai = float(input(f\"Masukkan {label}: \"))\n            if nilai <= 0:\n                print(f\"Error: {label} harus lebih besar dari 0.\")\n                continue\n            return nilai\n        except ValueError:\n            print(\"Error: masukkan angka yang valid (contoh: 5.5).\")\n\ndef hitung_luas_persegi_panjang(panjang, lebar):\n    \"\"\"Pure Function: fokus komputasi murni agar reusable & testable.\"\"\"\n    if panjang <= 0 or lebar <= 0:\n        raise ValueError(\"Panjang dan lebar harus lebih besar dari 0.\")\n    return panjang * lebar\n\ndef tampilkan_hasil(panjang, lebar, luas):\n    \"\"\"Lapisan Presentasi/Output.\"\"\"\n    print(f\"Luas persegi panjang ({panjang} x {lebar}) = {luas:.2f}\")\n\ndef main():\n    panjang = baca_dimensi_positif(\"panjang\")\n    lebar = baca_dimensi_positif(\"lebar\")\n    luas = hitung_luas_persegi_panjang(panjang, lebar)\n    tampilkan_hasil(panjang, lebar, luas)\n\nif __name__ == \"__main__\":\n    main()"
+        }
+      },
+      {
+        heading: "Desain Ulang Geometri: Koordinat Titik Sudut & Diagonal + 1 Sisi (Butir 9)",
+        type: "code",
+        lang: "PYTHON",
+        code: "import math\n\ndef hitung_luas_persegi_panjang(panjang, lebar):\n    if panjang <= 0 or lebar <= 0:\n        raise ValueError(\"Dimensi harus > 0\")\n    return panjang * lebar\n\n# Variasi 1A: 2 titik sudut berseberangan (sejajar sumbu X/Y)\ndef luas_dari_koordinat_sejajar(p1, p2):\n    panjang = abs(p2[0] - p1[0])\n    lebar = abs(p2[1] - p1[1])\n    if panjang == 0 or lebar == 0:\n        raise ValueError(\"Titik kolinear/berimpit, tidak membentuk persegi panjang\")\n    return hitung_luas_persegi_panjang(panjang, lebar)\n\n# Variasi 1B: 4 titik sudut berurutan A->B->C->D (mendukung rotasi/miring)\ndef luas_dari_4_titik(a, b, c, d):\n    ab = (b[0] - a[0], b[1] - a[1])\n    bc = (c[0] - b[0], c[1] - b[1])\n    cd = (d[0] - c[0], d[1] - c[1])\n    da = (a[0] - d[0], a[1] - d[1])\n    dot_abc = ab[0] * bc[0] + ab[1] * bc[1]\n    p, l = math.hypot(*ab), math.hypot(*bc)\n    if not (math.isclose(dot_abc, 0.0, abs_tol=1e-9)\n            and math.isclose(p, math.hypot(*cd), rel_tol=1e-9)\n            and math.isclose(l, math.hypot(*da), rel_tol=1e-9)):\n        raise ValueError(\"Keempat titik tidak membentuk persegi panjang siku-siku\")\n    return hitung_luas_persegi_panjang(p, l)\n\n# Variasi 2: panjang diagonal (d) dan satu sisi (s)\ndef luas_dari_diagonal_dan_sisi(diagonal, sisi):\n    if sisi <= 0 or diagonal <= 0 or diagonal <= sisi:\n        raise ValueError(\"Syarat geometri wajib: diagonal > sisi > 0\")\n    # Faktorisasi (d - s)*(d + s) lebih tahan overflow dibanding d**2 - s**2\n    sisi_lain = math.sqrt((diagonal - sisi) * (diagonal + sisi))\n    return hitung_luas_persegi_panjang(sisi, sisi_lain)",
+        detail: "Kunci perancangan modular adalah komposisi fungsi: fungsi geometri baru bertindak sebagai adaptor untuk mengekstrak panjang dan lebar yang valid, lalu tetap memanggil ulang hitung_luas_persegi_panjang(p, l) agar rumus inti tidak diduplikasi (DRY).",
+        workedExample: {
+          title: "Uji 2 Variasi Input Geometri",
+          problem: "Hitung luas untuk (a) koordinat sejajar sumbu (2, 1) dan (8, 5), serta (b) diagonal d = 5 dan sisi s = 3.",
+          steps: [
+            { label: "Koordinat (2,1) & (8,5)", body: "panjang = |8 - 2| = 6; lebar = |5 - 1| = 4. Keduanya > 0 -> panggil hitung_luas_persegi_panjang(6, 4) = 24." },
+            { label: "Validasi Diagonal d=5, s=3", body: "Cek syarat geometri: s = 3 > 0 dan d = 5 > s = 3 (valid; bila d <= s langsung tolak dengan ValueError)." },
+            { label: "Hitung Sisi Lain & Luas", body: "sisi_lain = sqrt((5 - 3) * (5 + 3)) = sqrt(16) = 4.0 -> panggil hitung_luas_persegi_panjang(3, 4.0) = 12.0." }
+          ],
+          answer: "Desain modular tetap utuh: fungsi inti luas tidak berubah, sementara setiap bentuk masukan baru cukup menambah fungsi konversi bervalidasi."
+        },
+        pitfalls: [
+          { wrong: "Langsung menghitung math.sqrt(d**2 - s**2) tanpa memeriksa diagonal > sisi.", why: "Jika d < s, nilai di dalam akar negatif dan memicu ValueError: math domain error; jika d == s, sisi_lain = 0 (bukan persegi panjang). Selain itu d**2 mudah overflow untuk d besar (~1e200).", fix: "Validasi tegas diagonal > sisi > 0 dan gunakan faktorisasi (diagonal - sisi) * (diagonal + sisi) atau scaling sebelum kuadrat." },
+          { wrong: "Menganggap rumus abs(x2 - x1) * abs(y2 - y1) berlaku untuk persegi panjang yang diputar (miring).", why: "Rumus selisih sumbu hanya benar untuk axis-aligned rectangle.", fix: "Untuk persegi panjang miring (4 titik), hitung jarak Euclidean antar titik bersebelahan memakai math.hypot() dan verifikasi sudut 90° lewat dot product == 0." }
+        ]
+      },
+      {
+        heading: "Edge Case & Presisi Numerik Floating-Point IEEE 754 di Python (Butir 10)",
+        type: "table",
+        headers: ["Masalah Numerik", "Penyebab (IEEE 754 binary64)", "Contoh di Python", "Mitigasi Tepat"],
+        rows: [
+          ["Galat Representasi Biner", "Pecahan desimal (0.1, 0.2) tak eksak di basis 2 (53-bit significand, ~15–17 digit)", "0.1 * 0.2 == 0.020000000000000004 (bukan tepat 0.02)", "decimal.Decimal('0.1') * Decimal('0.2'), fractions.Fraction, atau bandingkan pakai math.isclose()"],
+          ["Overflow (Skala Sangat Besar)", "Hasil melebihi sys.float_info.max (~1.7977 × 10^308)", "1e200 * 1e200 -> inf (padahal tiap sisi masih valid!)", "decimal.Decimal (eksponen jauh lebih lebar), penskalaan satuan, domain logaritma, atau cek math.isfinite()"],
+          ["Underflow (Skala Sangat Kecil)", "Hasil lebih kecil dari batas subnormal (~5 × 10^-324; normal min ~2.225 × 10^-308)", "1e-200 * 1e-200 -> 0.0 (luas meluruh jadi nol palsu!)", "decimal.Decimal, ubah ke satuan lebih kecil (nm/pm), atau hitung di skala logaritma log(p) + log(l)"],
+          ["Catastrophic Cancellation", "Pengurangan dua angka besar yang hampir sama menghilangkan digit signifikan", "(1e16 + 1.0) - 1e16 == 0.0; atau d**2 - s**2 saat d ≈ s", "Faktorisasi aljabar (d - s) * (d + s), geser titik asal koordinat, atau pakai presisi tinggi Decimal"]
+        ],
+        detailCode: {
+          title: "Mitigasi Presisi, Overflow & Underflow di Python (Butir 10)",
+          lang: "PYTHON",
+          code: "import math\nfrom decimal import Decimal, getcontext\nfrom fractions import Fraction\n\n# 1. Presisi desimal eksak & rentang eksponen sangat lebar\ngetcontext().prec = 50\nluas_besar = Decimal(\"1e200\") * Decimal(\"1e200\")      # 1E+400 (tidak jadi inf!)\nluas_kecil = Decimal(\"1e-200\") * Decimal(\"1e-200\")    # 1E-400 (tidak jadi 0.0!)\nluas_eksak = Decimal(\"0.1\") * Decimal(\"0.2\")          # Decimal('0.02')\n\n# 2. Aritmetika rasional eksak (tanpa galat pembulatan)\nluas_rasional = Fraction(\"1/10\") * Fraction(\"2/10\")   # Fraction(1, 50)\n\n# 3. Pengaman float biasa: cek finite/NaN & hindari '=='\ndef hitung_luas_aman(p, l):\n    if not (math.isfinite(p) and math.isfinite(l)) or p <= 0 or l <= 0:\n        raise ValueError(\"Input harus bilangan berhingga > 0\")\n    luas = p * l\n    if not math.isfinite(luas) or luas == 0.0:\n        raise OverflowError(\"Skala keluar jangkauan float; gunakan Decimal/scaling\")\n    return luas\n\n# 4. Domain logaritma untuk skala ekstrem: log10(L) = log10(p) + log10(l)\nlog10_luas = math.log10(1e200) + math.log10(1e200)     # 400.0 -> 10^400\n# 5. Perbandingan float yang aman\nsama = math.isclose(0.1 * 0.2, 0.02, rel_tol=1e-9)"
+        },
+        workedExample: {
+          title: "Mengamankan Perkalian Skala Ekstrem 1e200 dan 1e-200",
+          problem: "Pada float Python biasa, 1e200 * 1e200 menghasilkan inf dan 1e-200 * 1e-200 menjadi 0.0. Bagaimana membuktikan dan memitigasinya?",
+          steps: [
+            { label: "Identifikasi Batas IEEE 754", body: "float 64-bit hanya mencakup eksponen sekitar 10^-308 hingga 10^308. Eksponen hasil perkalian adalah jumlah eksponen (200 + 200 = 400 > 308 -> inf; -200 + -200 = -400 < -324 -> 0.0)." },
+            { label: "Deteksi di Runtime", body: "Periksa math.isfinite(luas) untuk menangkap inf/nan dan cek luas == 0.0 saat kedua input > 0 untuk menangkap underflow diam-diam." },
+            { label: "Terapkan Mitigasi Sesuai Kasus", body: "Gunakan Decimal('1e200') * Decimal('1e200') -> Decimal('1E+400') untuk akurasi & skala besar/kecil, atau normalisasi satuan (misal meter ke nanometer) / komputasi logaritma untuk simulasi ilmiah cepat." }
+          ],
+          answer: "Kombinasi deteksi (isfinite/underflow guard) + tipe presisi tinggi (Decimal/Fraction) atau penskalaan satuan menjaga kalkulasi ilmiah tetap akurat."
+        }
+      }
+    ],
+    flashcards: [
+      { front: "Beda Algoritma, Flowchart, dan Kode Python (Butir 1)", back: "Algoritma = langkah logis abstrak (bebas bahasa); Flowchart = representasi visual bersimbol baku; Kode Python = implementasi sintaks formal yang dieksekusi mesin." },
+      { front: "Mengapa pahami algoritma sebelum coding? (Butir 1)", back: "Karena logika bersifat language-agnostic: memastikan solusi benar, efisien, mudah diuji, dan dapat diterjemahkan ke bahasa apa pun tanpa terjebak bug sintaks." },
+      { front: "Contoh pelanggaran Finiteness & Definiteness (Butir 2)", back: "Pelanggaran Finiteness: while tanpa update kondisi -> infinite loop (hang). Pelanggaran Definiteness: instruksi ambigu seperti batas '> 70' vs '>= 70' -> hasil tak konsisten." },
+      { front: "Catatan khusus Butir 3 Kisi-Kisi UAS", back: "Judul file dosen tertulis 'Luas Segitiga', namun isi perintah meminta pseudocode luas (L=p×l) & keliling (K=2×(p+l)) persegi panjang dengan validasi p > 0 dan l > 0." },
+      { front: "Apa yang terjadi saat int(input()) diberi '5.5'? (Butir 4)", back: "Bukan dibulatkan jadi 5, melainkan langsung CRASH ValueError karena input() menghasilkan string '5.5' yang tidak valid untuk int(). Pakai float(input())." },
+      { front: "Keunggulan Kode B (Fungsi) dibanding Kode A (Langsung) (Butir 5)", back: "Kode B reusable (bisa dipanggil berkali-kali), testable (mudah di-assert), modular (bisa di-import), dan memisahkan komputasi dari input()/print()." },
+      { front: "Mengapa return lebih tepat dari print() di fungsi? (Butir 6)", back: "return mengirim nilai hasil agar bisa diolah lanjut, disimpan, atau diuji (Separation of Concerns); print() hanya mencetak teks ke konsol lalu mengembalikan None." },
+      { front: "Skrip sekali pakai vs Pustaka CAD: pilih mana? (Butir 7)", back: "Skrip konversi 1 berkas sekali pakai -> eksekusi langsung (Kode A, cepat & rendah overhead). Pustaka geometri CAD -> fungsi modular/library (Kode B, reusable, bebas I/O konsol, maintainable)." },
+      { front: "Syarat wajib fungsi luas dari diagonal (d) & sisi (s) (Butir 9)", back: "Wajib validasi s > 0, d > 0, dan d > s. Hitung sisi_lain = sqrt((d - s)*(d + s)) agar tahan overflow, lalu panggil ulang hitung_luas_persegi_panjang(s, sisi_lain)." },
+      { front: "Mitigasi galat presisi, overflow & underflow float Python (Butir 10)", back: "Pakai decimal.Decimal (presisi & eksponen lebar), fractions.Fraction (rasional eksak), penskalaan satuan/logaritma, math.isclose() untuk perbandingan, dan math.isfinite() untuk cek inf/nan." }
+    ],
+    quiz: [],
+    essayHeading: "10 Soal Latihan Resmi Kisi-Kisi UAS & Kerangka Jawaban",
+    essays: [
+      {
+        badge: "Butir 1",
+        title: "Konsep & Batasan Algoritma",
+        case: "Jelaskan perbedaan antara algoritma, flowchart, dan kode program (misalnya Python). Mengapa sebuah algoritma perlu dipahami terlebih dahulu sebelum menuliskannya ke dalam bahasa pemrograman tertentu?",
+        points: [
+          "Algoritma: rancangan urutan langkah logis dan sistematis untuk menyelesaikan masalah; bersifat konseptual dan tidak terikat bahasa pemrograman (language-agnostic).",
+          "Flowchart: representasi visual dari algoritma memakai simbol standar (oval Terminator, jajar genjang Input/Output, persegi panjang Process, belah ketupat Decision) untuk memetakan alur kontrol.",
+          "Kode program (Python): implementasi konkret algoritma ke dalam aturan sintaks bahasa pemrograman agar bisa dijalankan komputer.",
+          "Alasan memahami algoritma lebih dulu: (1) memastikan kebenaran logika dan kasus batas sebelum terjebak error sintaks, (2) memudahkan evaluasi efisiensi dan keterbacaan, serta (3) logika yang sama dapat diterjemahkan ulang ke bahasa lain (C, Java, Python) kapan saja."
+        ]
+      },
+      {
+        badge: "Butir 2",
+        title: "Karakteristik Algoritma yang Baik",
+        case: "Pilih tiga karakteristik algoritma yang baik (seperti finiteness, definiteness, input/output, atau effectiveness), lalu jelaskan masing-masing beserta contoh pelanggaran yang dapat menyebabkan program gagal atau berjalan tidak sesuai harapan!",
+        points: [
+          "Finiteness (Berhenti): algoritma harus selesai dalam jumlah langkah terbatas. Pelanggaran: loop while n > 0 tanpa pengurangan n atau fungsi rekursif tanpa base case -> program terjebak infinite loop (hang) atau RecursionError.",
+          "Definiteness (Jelas / tidak ambigu): tiap instruksi harus tegas dan hanya punya satu makna. Pelanggaran: syarat kelulusan ambigu 'nilai cukup baik' atau batas tumpang tindih (> 70 vs >= 70) -> output berbeda-beda dan nilai batas salah klasifikasi.",
+          "Input/Output: menerima 0 atau lebih masukan valid dan menghasilkan minimal 1 keluaran nyata. Pelanggaran: tidak memvalidasi input dimensi <= 0 (menghasilkan luas negatif) atau fungsi tidak punya return/output sehingga hasil hilang (None).",
+          "Effectiveness (Efektif — alternatif pilihan ke-4): tiap langkah cukup sederhana untuk dikerjakan secara nyata. Pelanggaran: operasi pembagian dengan nol (total / 0) yang mustahil dieksekusi -> ZeroDivisionError."
+        ]
+      },
+      {
+        badge: "Butir 3",
+        title: "Algoritma Menghitung Luas & Keliling Persegi Panjang",
+        case: "Buatlah algoritma sederhana dalam bentuk pseudocode untuk menghitung luas (L = p × l) dan keliling (K = 2 × (p + l)) persegi panjang dengan validasi bahwa nilai panjang (p) dan lebar (l) harus lebih besar dari nol (p > 0 dan l > 0)!",
+        note: "Judul di dokumen dosen tertulis 'Algoritma Menghitung Luas Segitiga', namun isi perintah jelas meminta luas (L = p × l) dan keliling (K = 2 × (p + l)) persegi panjang dengan validasi p > 0 dan l > 0. Jawab sesuai isi perintah (persegi panjang), dan ingat rumus segitiga L = 0.5 × alas × tinggi hanya sebagai cadangan bila diralat saat ujian.",
+        points: [
+          "Deklarasikan variabel numerik desimal (REAL/float): p, l, luas, keliling.",
+          "Baca masukan nilai p dan l dari pengguna.",
+          "Lakukan validasi percabangan: IF (p > 0) AND (l > 0) THEN hitung luas <- p * l dan keliling <- 2 * (p + l), lalu tampilkan keduanya.",
+          "Pada cabang ELSE (jika p <= 0 atau l <= 0), tampilkan pesan kesalahan yang jelas tanpa menjalankan perhitungan agar tidak menghasilkan luas/keliling non-positif."
+        ],
+        codeLang: "PSEUDOCODE",
+        code: "ALGORITMA Hitung_Persegi_Panjang\nDEKLARASI\n    p, l, luas, keliling : REAL\nDESKRIPSI\n    MULAI\n        INPUT p\n        INPUT l\n        IF (p > 0) AND (l > 0) THEN\n            luas     <- p * l\n            keliling <- 2 * (p + l)\n            OUTPUT \"Luas persegi panjang = \", luas\n            OUTPUT \"Keliling persegi panjang = \", keliling\n        ELSE\n            OUTPUT \"Error: panjang (p) dan lebar (l) harus > 0!\"\n        ENDIF\n    SELESAI"
+      },
+      {
+        badge: "Butir 4",
+        title: "Analisis Tipe Data & Input (int vs float)",
+        case: "Dalam program perhitungan luas persegi panjang, pengguna diminta memasukkan nilai panjang dan lebar. Jelaskan perbedaan hasil dan risiko apabila menggunakan konversi tipe data int(input(...)) dibandingkan float(input(...)), terutama jika input yang diberikan berupa bilangan desimal seperti 5.5!",
+        points: [
+          "Fungsi input() di Python selalu mengembalikan tipe string (str), sehingga input 5.5 masuk sebagai teks '5.5'.",
+          "Risiko int(input(...)): memanggil int('5.5') TIDAK membulatkan atau memotong ke 5, melainkan langsung melempar runtime error ValueError: invalid literal for int() with base 10: '5.5' sehingga program berhenti (crash).",
+          "Risiko tambahan jika dipaksa int(float('5.5')): terjadi pemotongan desimal (truncation) dari 5.5 menjadi 5, sehingga luas 5.5 × 4 = 22.0 meleset menjadi 5 × 4 = 20 (galat akurasi nyata).",
+          "Keunggulan float(input(...)): menerima baik input bilangan bulat ('5' -> 5.0) maupun desimal ('5.5' -> 5.5) tanpa crash dan mempertahankan pecahan desimal; tetap perlu dibungkus try-except ValueError untuk input non-angka."
+        ]
+      },
+      {
+        badge: "Butir 5",
+        title: "Perbandingan Eksekusi Langsung (Kode A) vs Fungsi (Kode B)",
+        case: "Bandingkan Kode A (skrip eksekusi langsung dengan input(), perhitungan, dan print() di top-level) dengan Kode B (fungsi def hitung_luas_persegi_panjang(panjang, lebar) yang mengembalikan panjang * lebar).",
+        points: [
+          "Kode A (Eksekusi Langsung / Top-Level Script): sederhana dan langsung interaktif untuk satu kali pakai, tetapi input, proses, dan output saling terikat (tightly coupled). Untuk menghitung banyak persegi panjang harus mengulang kode, dan sulit diuji otomatis.",
+          "Kode B (Pendekatan Fungsi Modular): menerapkan prinsip DRY (reusable), memisahkan logika perhitungan dari sumber input (bisa dari user, file JSON, database, atau GUI), mudah diuji lewat unit test (assert hitung_luas_persegi_panjang(10, 5) == 50), serta mudah di-import ke modul lain.",
+          "Kelemahan kecil Kode B pada soal: argumen (10, 5) masih ditulis statis (hard-coded), tetapi mudah digabung dengan fungsi input pengguna lewat refaktoring (lihat Butir 8)."
+        ],
+        codeLang: "PYTHON",
+        code: "# Kode A (langsung, terikat I/O)\npanjang = float(input(\"Masukkan panjang: \"))\nlebar = float(input(\"Masukkan lebar: \"))\nluas = panjang * lebar\nprint(f\"Luas persegi panjang adalah: {luas}\")\n\n# Kode B (fungsi modular, reusable & testable)\ndef hitung_luas_persegi_panjang(panjang, lebar):\n    return panjang * lebar\nhasil = hitung_luas_persegi_panjang(10, 5)\nprint(f\"Luas persegi panjang: {hasil}\")"
+      },
+      {
+        badge: "Butir 6",
+        title: "Analisis Nilai Kembalian (return) vs print()",
+        case: "Mengapa pada fungsi hitung_luas_persegi_panjang(panjang, lebar) di Kode B lebih tepat menggunakan return dibandingkan langsung mencetak hasil dengan print() di dalam fungsi?",
+        points: [
+          "Nilai dapat diolah ulang (komposabilitas): dengan return, hasil luas bisa disimpan ke variabel, dijumlahkan untuk beberapa ruangan, dikalikan harga material, atau dikirim ke file/database/API.",
+          "print() mengembalikan None: jika fungsi hanya memanggil print(), ekspresi seperti total = hitung_luas(10, 5) + hitung_luas(4, 3) akan gagal dengan TypeError (NoneType + NoneType).",
+          "Pemisahan tanggung jawab (Separation of Concerns): fungsi komputasi hanya menghitung; pemanggil yang menentukan apakah hasil akan ditampilkan di terminal, GUI desktop, halaman web, atau log.",
+          "Mudah diuji otomatis (testability): unit test cukup menulis assert hitung_luas_persegi_panjang(10, 5) == 50 tanpa harus menangkap aliran teks konsol (stdout)."
+        ]
+      },
+      {
+        badge: "Butir 7",
+        title: "Pengambilan Keputusan Arsitektural (Skrip Sekali Pakai vs Pustaka CAD)",
+        case: "Seorang pengembang membuat skrip otomatisasi sekali pakai untuk mengonversi satu berkas laporan harian, sementara tim lain membangun pustaka kalkulasi geometri untuk aplikasi CAD (Computer Aided Design). Pendekatan mana yang dipilih untuk masing-masing kasus dan apa alasannya?",
+        points: [
+          "Kasus 1 — Skrip otomatisasi sekali pakai (1 berkas laporan harian): pilih pendekatan eksekusi langsung / skrip linear (gaya Kode A). Alasannya: waktu pengembangan cepat, overhead abstraksi minimal (prinsip YAGNI), alur pendek langsung terbaca dari atas ke bawah, dan tidak ada kebutuhan reuse jangka panjang.",
+          "Kasus 2 — Pustaka kalkulasi geometri aplikasi CAD: wajib pilih pendekatan fungsi modular / library (gaya Kode B). Alasannya: (1) fungsi dipanggil berulang di berbagai komponen CAD (reusability), (2) harus murni berbasis return tanpa input()/print() konsol karena dipakai oleh antarmuka grafis, (3) wajib mudah diuji lewat automated unit testing untuk menjamin akurasi teknik, dan (4) memudahkan kolaborasi serta pemeliharaan oleh tim."
+        ]
+      },
+      {
+        badge: "Butir 8",
+        title: "Refaktoring Kode A ke Pendekatan Modular",
+        case: "Uraikan langkah-langkah mengubah Kode A menjadi desain modular untuk menghitung luas persegi panjang yang menggabungkan input pengguna dan pemanggilan fungsi seperti pada Kode B, termasuk bagian mana yang sebaiknya dipisahkan ke fungsi terpisah!",
+        points: [
+          "Langkah 1 — Pisahkan lapisan Input & Validasi: buat fungsi khusus (mis. baca_dimensi_positif(label)) yang menangani input(), konversi float(), try-except ValueError, dan validasi nilai > 0.",
+          "Langkah 2 — Ekstrak fungsi komputasi murni: pindahkan rumus ke hitung_luas_persegi_panjang(panjang, lebar) dengan return panjang * lebar (dan validasi argumen > 0) tanpa I/O.",
+          "Langkah 3 — Pisahkan lapisan Output/Presentasi: buat tampilkan_hasil(panjang, lebar, luas) agar format cetak mudah diubah tanpa mengganggu logika hitung.",
+          "Langkah 4 — Buat orkestrator main() + guard if __name__ == '__main__': untuk menggabungkan input -> proses -> output saat dijalankan langsung, sekaligus aman di-import oleh file lain tanpa memicu prompt input()."
+        ],
+        codeLang: "PYTHON",
+        code: "def baca_dimensi_positif(label):\n    while True:\n        try:\n            v = float(input(f\"Masukkan {label}: \"))\n            if v > 0:\n                return v\n            print(f\"{label} harus > 0.\")\n        except ValueError:\n            print(\"Input harus berupa angka.\")\n\ndef hitung_luas_persegi_panjang(panjang, lebar):\n    if panjang <= 0 or lebar <= 0:\n        raise ValueError(\"Panjang dan lebar harus > 0\")\n    return panjang * lebar\n\ndef tampilkan_hasil(luas):\n    print(f\"Luas persegi panjang adalah: {luas}\")\n\ndef main():\n    p = baca_dimensi_positif(\"panjang\")\n    l = baca_dimensi_positif(\"lebar\")\n    tampilkan_hasil(hitung_luas_persegi_panjang(p, l))\n\nif __name__ == \"__main__\":\n    main()"
+      },
+      {
+        badge: "Butir 9",
+        title: "Keterbatasan Logika & Geometri (Koordinat & Diagonal)",
+        case: "Rumus panjang × lebar pada kedua kode di soal 5 mengasumsikan nilai panjang dan lebar sudah diketahui. Jelaskan bagaimana Anda merancang ulang algoritma dan fungsi jika data yang tersedia hanya koordinat titik sudut persegi panjang atau panjang diagonal beserta salah satu sisinya!",
+        points: [
+          "Prinsip desain: pertahankan hitung_luas_persegi_panjang(p, l) sebagai fungsi inti, lalu buat fungsi adaptor terpisah untuk menurunkan p dan l dari bentuk input geometri baru (komposisi fungsi / DRY).",
+          "Kasus A — Koordinat titik sudut sejajar sumbu (2 titik berseberangan (x1, y1) dan (x2, y2)): hitung p = abs(x2 - x1) dan l = abs(y2 - y1), validasi p > 0 dan l > 0 (tidak kolinear/berimpit), lalu panggil fungsi luas.",
+          "Kasus A (lanjutan) — Persegi panjang miring (4 titik berurutan A, B, C, D): hitung panjang dua sisi bersebelahan memakai jarak Euclidean math.hypot(dx, dy), lalu validasi syarat geometri: sudut siku-siku (dot product AB·BC == 0 dengan math.isclose) dan sisi berhadapan sama panjang.",
+          "Kasus B — Diagonal (d) dan satu sisi (s): validasi syarat wajib s > 0, d > 0, dan d > s (jika d <= s tolak dengan ValueError), hitung sisi_lain = math.sqrt((d - s) * (d + s)) (Pythagoras versi tahan overflow), lalu panggil hitung_luas_persegi_panjang(s, sisi_lain)."
+        ],
+        codeLang: "PYTHON",
+        code: "import math\n\ndef luas_dari_koordinat(p1, p2):\n    p, l = abs(p2[0] - p1[0]), abs(p2[1] - p1[1])\n    if p == 0 or l == 0:\n        raise ValueError(\"Koordinat tidak membentuk persegi panjang\")\n    return hitung_luas_persegi_panjang(p, l)\n\ndef luas_dari_diagonal(d, s):\n    if s <= 0 or d <= s:\n        raise ValueError(\"Syarat geometri: diagonal harus > sisi > 0\")\n    sisi_lain = math.sqrt((d - s) * (d + s))\n    return hitung_luas_persegi_panjang(s, sisi_lain)"
+      },
+      {
+        badge: "Butir 10",
+        title: "Evaluasi Edge Case & Presisi Numerik (Floating-Point)",
+        case: "Dalam komputasi ilmiah menggunakan bilangan floating-point, jelaskan potensi masalah akurasi atau overflow saat menghitung luas persegi panjang berskala sangat kecil atau sangat besar, serta strategi mitigasi yang dapat diterapkan di Python.",
+        points: [
+          "Galat representasi biner (IEEE 754 binary64, 53-bit significand / ~15–17 digit): angka desimal sederhana tidak eksak di biner (mis. 0.1 * 0.2 == 0.020000000000000004), sehingga perbandingan == sering salah.",
+          "Overflow pada skala sangat besar: batas sys.float_info.max ≈ 1.7977e+308. Perkalian 1e200 * 1e200 langsung menjadi inf meski masing-masing sisi masih valid; pada Pythagoras d**2 juga rawan overflow perantara.",
+          "Underflow pada skala sangat kecil: batas normal sys.float_info.min ≈ 2.225e-308 (subnormal ~5e-324). Perkalian 1e-200 * 1e-200 meluruh menjadi 0.0 (nol palsu).",
+          "Catastrophic cancellation: pengurangan dua float besar yang nyaris sama (mis. koordinat besar berdekatan atau d**2 - s**2 saat d ≈ s) menghilangkan digit presisi.",
+          "Strategi mitigasi di Python: (1) pakai modul decimal.Decimal (presisi & eksponen lebar) atau fractions.Fraction (rasional eksak), (2) penskalaan/normalisasi satuan atau komputasi dalam domain logaritma (log(L) = log(p) + log(l)), (3) cek math.isfinite() & underflow guard, (4) pakai math.isclose() alih-alih ==, serta (5) faktorisasi (d - s)*(d + s) atau math.hypot()."
+        ],
+        codeLang: "PYTHON",
+        code: "import math\nfrom decimal import Decimal, getcontext\n\ngetcontext().prec = 50\nprint(Decimal(\"1e200\") * Decimal(\"1e200\"))    # 1E+400 (bebas overflow)\nprint(Decimal(\"1e-200\") * Decimal(\"1e-200\"))  # 1E-400 (bebas underflow)\nprint(Decimal(\"0.1\") * Decimal(\"0.2\"))        # 0.02 (presisi desimal eksak)\nprint(math.isclose(0.1 * 0.2, 0.02))          # True (perbandingan float aman)"
+      }
+    ]
+  },
+  {
     id: "lab-algopro",
     isLab: true,
     code: "Lab AP",
@@ -49,13 +341,13 @@ window.PORTAL_DATA.modules.algopro = [
     title: "Python Step-by-Step Code Tracer",
     color: "linear-gradient(135deg, #4338ca 0%, #6366f1 100%)",
     summary: "Amati eksekusi Python baris demi baris (Next / Prev / Auto-Play): kotak variabel memori otomatis menyorot nilai dan tipe data yang berubah serta mencetak output ke konsol secara bertahap.",
-    keywords: "lab python tracer visual eksekusi variabel kasir parkir faktorial dict scope stegovault",
+    keywords: "lab python tracer visual eksekusi variabel kasir parkir faktorial dict scope stegovault modular diagonal uas",
     sections: [
       {
-        heading: "Simulator Trace Kode Python (6 Preset Kuliah)",
+        heading: "Simulator Trace Kode Python (7 Preset Kuliah & Kisi-Kisi UAS)",
         type: "lab",
         labId: "algopro-tracer",
-        detail: "Pilih salah satu preset Jobsheet 4–8, UTS Smart Parking, atau StegoVault LSB + XOR. Klik Next/Auto-Play atau langsung klik nomor baris untuk melihat perubahan isi memori."
+        detail: "Pilih salah satu preset Jobsheet 4–8, UTS Smart Parking, StegoVault LSB + XOR, atau preset Modular & Diagonal (Kisi-Kisi UAS). Klik Next/Auto-Play atau langsung klik nomor baris untuk melihat perubahan isi memori."
       }
     ],
     quiz: [],
@@ -65,13 +357,15 @@ window.PORTAL_DATA.modules.algopro = [
     id: "ap01",
     code: "AP 01",
     lec: "Pengantar & JS 2",
+    uasFocus: "Butir 1–3 (Konsep, Knuth & Pseudocode)",
     title: "Pengantar Algoritma, Pemrograman Terstruktur & Flowchart",
     color: "linear-gradient(135deg, #3730a3 0%, #4f46e5 100%)",
-    summary: "Asal kata algoritma (Al-Khwarizmi), 5 ciri algoritma menurut Knuth, pendekatan Top-Down vs Bottom-Up, 3 struktur dasar program, dan simbol baku flowchart.",
-    keywords: "algoritma knuth al-khwarizmi top-down bottom-up sequential selection looping flowchart",
+    summary: "Asal kata algoritma (Al-Khwarizmi), 5 ciri algoritma menurut Knuth & contoh pelanggarannya, perbedaan algoritma/pseudocode/flowchart/kode, pendekatan Top-Down vs Bottom-Up, dan simbol baku flowchart.",
+    keywords: "algoritma knuth al-khwarizmi top-down bottom-up sequential selection looping flowchart pseudocode finiteness definiteness effectiveness",
     sources: [
       { id: "ap-pengantar", location: "Slide 2–11", snippet: "Tahapan penyelesaian masalah: logika -> algoritma -> coding -> testing -> evaluasi. Ciri algoritma Knuth: berhenti, jelas, input, output, efektif." },
-      { id: "ap-js2", location: "Jobsheet II", snippet: "Representasi alur logika program menggunakan simbol standar Flowchart." }
+      { id: "ap-js2", location: "Jobsheet II", snippet: "Representasi alur logika program menggunakan simbol standar Flowchart." },
+      { id: "ap-kisi-uas", location: "Butir 1–3", snippet: "Perbedaan algoritma/flowchart/kode Python, contoh pelanggaran 3 ciri algoritma Knuth, dan pseudocode luas/keliling persegi panjang bervalidasi p > 0 & l > 0." }
     ],
     sections: [
       {
@@ -85,8 +379,21 @@ window.PORTAL_DATA.modules.algopro = [
           ["Output", "menghasilkan minimal satu keluaran nyata"],
           ["Effectiveness (Efektif)", "setiap langkah cukup sederhana untuk dikerjakan"]
         ],
-        detail: "Kata algoritma berasal dari nama matematikawan Persia Muhammad ibn Musa Al-Khwarizmi (780 M). Belajar memprogram berfokus pada strategi pemecahan masalah, bukan sekadar menghafal sintaks satu bahasa.",
-        analogy: { title: "Resep Masak yang Terukur", body: "'Rebus air hingga mendidih 100°C selama 5 menit' bersifat definit dan efektif; 'masak secukupnya sampai pas' bukan algoritma yang baik karena ambigu." }
+        detail: "Kata algoritma berasal dari nama matematikawan Persia Muhammad ibn Musa Al-Khwarizmi (780 M). Algoritma bersifat independen terhadap bahasa pemrograman (language-agnostic): memahami logika lebih dulu sebelum menulis kode mencegah bug rancangan dan memudahkan penerjemahan ke bahasa apa pun.",
+        analogy: { title: "Resep Masak yang Terukur", body: "'Rebus air hingga mendidih 100°C selama 5 menit' bersifat definit dan efektif; 'masak secukupnya sampai pas' bukan algoritma yang baik karena ambigu." },
+        detailTable: {
+          title: "Algoritma vs Pseudocode vs Flowchart vs Kode Python (Kisi-Kisi UAS Butir 1)",
+          headers: ["Bentuk", "Ciri Utama", "Kapan Dipakai"],
+          rows: [
+            ["Algoritma", "Langkah logis konseptual, bebas bahasa", "Merumuskan strategi solusi sebelum memilih bahasa"],
+            ["Pseudocode", "Teks semi-formal (INPUT/IF/OUTPUT)", "Menulis struktur kontrol & validasi secara ringkas"],
+            ["Flowchart", "Diagram grafis bersimbol standar", "Memvisualisasikan alur percabangan & perulangan"],
+            ["Kode Python", "Sintaks formal dieksekusi komputer", "Implementasi nyata, uji otomatis, dan produksi"]
+          ]
+        },
+        pitfalls: [
+          { wrong: "Menulis loop while tanpa perubahan kondisi (melanggar Finiteness) atau batas ambigu seperti 'nilai cukup tinggi' (melanggar Definiteness).", why: "Pelanggaran Finiteness memicu infinite loop/hang, sedangkan instruksi ambigu membuat program menghasilkan keputusan tak konsisten.", fix: "Pastikan setiap loop punya kondisi henti yang tercapai dan setiap aturan memiliki ambang tegas (mis. p > 0 AND l > 0)." }
+        ]
       },
       {
         heading: "3 Struktur Kontrol & Simbol Flowchart",
@@ -115,10 +422,10 @@ window.PORTAL_DATA.modules.algopro = [
       { front: "Simbol Decision di Flowchart", back: "Belah ketupat (diamond), memiliki minimal dua cabang keluar (True/False atau Ya/Tidak)." }
     ],
     quiz: [
-      { q: "Manakah yang BUKAN termasuk ciri algoritma menurut Donald Knuth?", opts: ["A. Berhenti (finite)","B. Tidak pernah berhenti","C. Jelas/tidak ambigu (definite)","D. Menghasilkan output"], ans: "B", exp: "Algoritma wajib berhenti setelah sejumlah langkah terbatas.", sec: 0, why: ["Finiteness (berhenti setelah langkah terbatas) justru merupakan syarat wajib algoritma Knuth.","","Definiteness (setiap langkah jelas tanpa tafsir ganda) adalah salah satu ciri inti Knuth.","Algoritma wajib menghasilkan minimal satu output dari prosesnya."] },
-      { q: "Simbol flowchart berbentuk belah ketupat digunakan untuk menyatakan...", opts: ["A. Input data","B. Proses hitung","C. Keputusan","D. Mulai/Selesai"], ans: "C", exp: "Diamond (belah ketupat) merepresentasikan selection/decision.", sec: 1, why: ["Input/output data digambarkan dengan simbol jajar genjang, bukan belah ketupat.","Proses perhitungan atau penugasan digambarkan dengan persegi panjang.","","Mulai dan selesai (terminator) digambarkan dengan bentuk oval/kapsul."] },
-      { q: "Pendekatan memecah masalah besar yang kompleks menjadi bagian-bagian kecil yang teratur disebut...", opts: ["A. GOTO","B. Brute-Force","C. Random","D. Top-Down"], ans: "D", why: ["GOTO memindahkan alur eksekusi, bukan membentuk hierarki submasalah.","Brute force mencoba kandidat solusi. Soal membahas pembagian pekerjaan.","Pemilihan acak tidak memberi struktur penyelesaian bertingkat.",""], exp: "Top-Down mengurai masalah dari gambaran besar menuju sub-masalah kecil.", sec: 0 },
-      { q: "Urutan tahapan penyelesaian masalah yang benar adalah...", opts: ["A. Coding -> Logika -> Algoritma -> Evaluasi -> Testing","B. Testing -> Coding -> Evaluasi -> Algoritma -> Logika","C. Logika -> Algoritma -> Coding -> Testing -> Evaluasi","D. Evaluasi -> Algoritma -> Coding -> Testing -> Logika"], ans: "C", exp: "Rancangan logika dan algoritma dibuat terlebih dahulu sebelum menulis kode.", sec: 0, why: ["Langsung menulis kode sebelum menyusun logika dan algoritma rawan menghasilkan kesalahan rancangan.","Testing hanya bisa dilakukan setelah kode ditulis, bukan sebelum coding.","","Evaluasi dilakukan setelah pengujian hasil program, bukan sebagai tahap pertama."] }
+      { uas: true, q: "Manakah yang BUKAN termasuk ciri algoritma menurut Donald Knuth?", opts: ["A. Berhenti (finite)","B. Tidak pernah berhenti","C. Jelas/tidak ambigu (definite)","D. Menghasilkan output"], ans: "B", exp: "Algoritma wajib berhenti setelah sejumlah langkah terbatas.", sec: 0, why: ["Finiteness (berhenti setelah langkah terbatas) justru merupakan syarat wajib algoritma Knuth.","","Definiteness (setiap langkah jelas tanpa tafsir ganda) adalah salah satu ciri inti Knuth.","Algoritma wajib menghasilkan minimal satu output dari prosesnya."] },
+      { uas: true, q: "Simbol flowchart berbentuk belah ketupat digunakan untuk menyatakan...", opts: ["A. Input data","B. Proses hitung","C. Keputusan","D. Mulai/Selesai"], ans: "C", exp: "Diamond (belah ketupat) merepresentasikan selection/decision.", sec: 1, why: ["Input/output data digambarkan dengan simbol jajar genjang, bukan belah ketupat.","Proses perhitungan atau penugasan digambarkan dengan persegi panjang.","","Mulai dan selesai (terminator) digambarkan dengan bentuk oval/kapsul."] },
+      { uas: true, q: "Pendekatan memecah masalah besar yang kompleks menjadi bagian-bagian kecil yang teratur disebut...", opts: ["A. GOTO","B. Brute-Force","C. Random","D. Top-Down"], ans: "D", why: ["GOTO memindahkan alur eksekusi, bukan membentuk hierarki submasalah.","Brute force mencoba kandidat solusi. Soal membahas pembagian pekerjaan.","Pemilihan acak tidak memberi struktur penyelesaian bertingkat.",""], exp: "Top-Down mengurai masalah dari gambaran besar menuju sub-masalah kecil.", sec: 0 },
+      { uas: true, q: "Urutan tahapan penyelesaian masalah yang benar adalah...", opts: ["A. Coding -> Logika -> Algoritma -> Evaluasi -> Testing","B. Testing -> Coding -> Evaluasi -> Algoritma -> Logika","C. Logika -> Algoritma -> Coding -> Testing -> Evaluasi","D. Evaluasi -> Algoritma -> Coding -> Testing -> Logika"], ans: "C", exp: "Rancangan logika dan algoritma dibuat terlebih dahulu sebelum menulis kode.", sec: 0, why: ["Langsung menulis kode sebelum menyusun logika dan algoritma rawan menghasilkan kesalahan rancangan.","Testing hanya bisa dilakukan setelah kode ditulis, bukan sebelum coding.","","Evaluasi dilakukan setelah pengujian hasil program, bukan sebagai tahap pertama."] }
     ],
     essays: [
       {
@@ -135,13 +442,15 @@ window.PORTAL_DATA.modules.algopro = [
     id: "ap02",
     code: "AP 02",
     lec: "JS 3–4",
+    uasFocus: "Butir 4 & 10 (int vs float & IEEE 754)",
     title: "Dasar Python: Variabel, Tipe Data, Operator & I/O",
     color: "linear-gradient(135deg, #4338ca 0%, #0284c7 100%)",
-    summary: "Anatomi kode Python (komentar, indentasi), tipe data dasar int/float/str/bool, operator aritmetika (/ vs // vs % vs **), type casting dari input(), dan format output f-string.",
-    keywords: "python variabel snake_case int float str bool operator floor division modulo pangkat input casting f-string",
+    summary: "Anatomi kode Python (komentar, indentasi), tipe data dasar int/float/str/bool, jebakan int(input()) vs float(input()) untuk desimal 5.5, batas presisi IEEE 754, operator aritmetika, dan format f-string.",
+    keywords: "python variabel snake_case int float str bool operator floor division modulo pangkat input casting f-string ValueError ieee 754 decimal overflow underflow",
     sources: [
       { id: "ap-js4", location: "Dasar Teori & Percobaan 1", snippet: "input() selalu mengembalikan str; wajib casting int()/float() sebelum aritmetika. Operator: +, -, *, /, //, %, **." },
-      { id: "ap-buku", location: "Bab Dasar Python", snippet: "Indentasi menentukan blok kode di Python dan konvensi nama variabel memakai snake_case." }
+      { id: "ap-buku", location: "Bab Dasar Python", snippet: "Indentasi menentukan blok kode di Python dan konvensi nama variabel memakai snake_case." },
+      { id: "ap-kisi-uas", location: "Butir 4 & 10", snippet: "Risiko int(input()) vs float(input()) saat input desimal 5.5, serta presisi, overflow, dan underflow floating-point IEEE 754." }
     ],
     sections: [
       {
@@ -149,7 +458,7 @@ window.PORTAL_DATA.modules.algopro = [
         type: "table",
         headers: ["Elemen", "Contoh", "Hasil / Catatan"],
         rows: [
-          ["int / float", "80 / 82.5", "Bilangan bulat / desimal"],
+          ["int / float", "80 / 82.5", "Bilangan bulat / desimal IEEE 754 (~15–17 digit, maks ~1.8e308)"],
           ["str / bool", "\"Polines\" / True", "Teks / kebenaran logika (huruf kapital awal)"],
           ["/ vs //", "7 / 2 = 3.5 | 7 // 2 = 3", "/ selalu float; // floor division (bulat bawah)"],
           ["% (modulo) & **", "7 % 2 = 1 | 2 ** 3 = 8", "Sisa bagi & perpangkatan"],
@@ -157,7 +466,8 @@ window.PORTAL_DATA.modules.algopro = [
           ["Logika", "and, or, not", "Menggabungkan beberapa kondisi boolean"]
         ],
         pitfalls: [
-          { wrong: "Menulis a = input('Angka: '); print(a + 5).", why: "input() SELALU menghasilkan str; menjumlahkan str + int memicu TypeError!", fix: "Lakukan type casting: a = int(input('Angka: '))." },
+          { wrong: "Menulis a = input('Angka: '); print(a + 5).", why: "input() SELALU menghasilkan str; menjumlahkan str + int memicu TypeError!", fix: "Lakukan type casting: a = int(input('Angka: ')) atau float(input('Angka: '))." },
+          { wrong: "Memakai int(input('Panjang: ')) ketika pengguna bisa memasukkan desimal seperti 5.5.", why: "int('5.5') TIDAK membulatkan ke 5, melainkan langsung crash ValueError karena input berupa string desimal; dan jika dipaksa int(float('5.5')) nilai 0.5 hilang (truncation).", fix: "Gunakan float(input(...)) untuk dimensi pengukuran, dan pakai decimal.Decimal atau math.isclose() saat butuh presisi ilmiah/skala ekstrem (lihat Kisi-Kisi UAS Butir 4 & 10)." },
           { wrong: "Menyamakan operator assignment = dengan pembanding ==.", why: "= mengisi nilai ke variabel, == membandingkan kesamaan.", fix: "Gunakan == di dalam ekspresi kondisi." }
         ]
       },
@@ -186,10 +496,10 @@ window.PORTAL_DATA.modules.algopro = [
       { front: "Fungsi f-string", back: "Menyisipkan variabel langsung ke dalam teks: f\"Total: {total:.2f}\"." }
     ],
     quiz: [
-      { q: "Berapakah hasil evaluasi ekspresi Python 17 // 5 dan 17 % 5?", opts: ["A. 2 dan 3","B. 3 dan 2","C. 4 dan 3","D. 3.4 dan 2"], ans: "B", exp: "17 dibagi 5 adalah 3 (floor division) dengan sisa 2 (modulo).", sec: 0, why: ["Urutannya tertukar: 17 // 5 menghasilkan 3 dan sisa baginya 17 % 5 adalah 2.","","5 × 4 = 20 melebihi 17 sehingga hasil bagi bulatnya bukan 4.","Operator // adalah floor division yang membulatkan ke bawah menjadi integer 3, bukan 3.4."] },
-      { q: "Jika a = input('Angka: ') dan user mengetik 10, hasil dari a + a adalah...", opts: ["A. 100","B. 20","C. Error","D. '1010'"], ans: "D", why: ["100 menyerupai hasil perkalian angka 10 dengan 10. Operator di sini adalah penjumlahan string.","20 memerlukan konversi masukan ke bilangan lebih dahulu.","Dua string dapat digabung dengan operator + sehingga tipe operand sesuai.",""], exp: "Karena input() menghasilkan string, operator + menggabungkan teks '10' + '10' menjadi '1010'.", sec: 0 },
-      { q: "Operator yang digunakan untuk menghitung 2 pangkat 4 di Python adalah...", opts: ["A. 2 ^ 4","B. 2 // 4","C. 2 ** 4","D. 2 % 4"], ans: "C", exp: "Di Python, ** adalah pangkat sedangkan ^ adalah bitwise XOR.", sec: 0, why: ["Di Python, operator ^ adalah bitwise XOR (2 ^ 4 = 6), bukan perpangkatan.","Operator // melakukan pembagian bulat ke bawah, bukan perpangkatan.","","Operator % menghitung sisa pembagian (modulo), bukan pangkat."] },
-      { q: "Di Python, blok kode di dalam if, for, atau def ditandai oleh...", opts: ["A. Titik koma ;","B. Kata kunci end","C. Kurung kurawal { }","D. Indentasi"], ans: "D", exp: "Indentasi merupakan bagian wajib sintaks Python.", sec: 1, why: ["Titik koma hanya pemisah opsional antar pernyataan dalam satu baris, bukan pembentuk blok.","Python tidak menggunakan kata kunci end untuk menutup blok seperti Ruby atau MATLAB.","Kurung kurawal { } di Python dipakai untuk dict atau set, bukan pembatas blok kode.",""] }
+      { uas: true, q: "Berapakah hasil evaluasi ekspresi Python 17 // 5 dan 17 % 5?", opts: ["A. 2 dan 3","B. 3 dan 2","C. 4 dan 3","D. 3.4 dan 2"], ans: "B", exp: "17 dibagi 5 adalah 3 (floor division) dengan sisa 2 (modulo).", sec: 0, why: ["Urutannya tertukar: 17 // 5 menghasilkan 3 dan sisa baginya 17 % 5 adalah 2.","","5 × 4 = 20 melebihi 17 sehingga hasil bagi bulatnya bukan 4.","Operator // adalah floor division yang membulatkan ke bawah menjadi integer 3, bukan 3.4."] },
+      { uas: true, q: "Jika a = input('Angka: ') dan user mengetik 10, hasil dari a + a adalah...", opts: ["A. 100","B. 20","C. Error","D. '1010'"], ans: "D", why: ["100 menyerupai hasil perkalian angka 10 dengan 10. Operator di sini adalah penjumlahan string.","20 memerlukan konversi masukan ke bilangan lebih dahulu.","Dua string dapat digabung dengan operator + sehingga tipe operand sesuai.",""], exp: "Karena input() menghasilkan string, operator + menggabungkan teks '10' + '10' menjadi '1010'.", sec: 0 },
+      { uas: true, q: "Operator yang digunakan untuk menghitung 2 pangkat 4 di Python adalah...", opts: ["A. 2 ^ 4","B. 2 // 4","C. 2 ** 4","D. 2 % 4"], ans: "C", exp: "Di Python, ** adalah pangkat sedangkan ^ adalah bitwise XOR.", sec: 0, why: ["Di Python, operator ^ adalah bitwise XOR (2 ^ 4 = 6), bukan perpangkatan.","Operator // melakukan pembagian bulat ke bawah, bukan perpangkatan.","","Operator % menghitung sisa pembagian (modulo), bukan pangkat."] },
+      { uas: true, q: "Di Python, blok kode di dalam if, for, atau def ditandai oleh...", opts: ["A. Titik koma ;","B. Kata kunci end","C. Kurung kurawal { }","D. Indentasi"], ans: "D", exp: "Indentasi merupakan bagian wajib sintaks Python.", sec: 1, why: ["Titik koma hanya pemisah opsional antar pernyataan dalam satu baris, bukan pembentuk blok.","Python tidak menggunakan kata kunci end untuk menutup blok seperti Ruby atau MATLAB.","Kurung kurawal { } di Python dipakai untuk dict atau set, bukan pembatas blok kode.",""] }
     ],
     essays: [
       {
@@ -390,12 +700,14 @@ window.PORTAL_DATA.modules.algopro = [
     id: "ap06",
     code: "AP 06",
     lec: "JS 8",
+    uasFocus: "Butir 5–9 (Modular, CAD, Refaktoring & Geometri)",
     title: "Fungsi & Pemrograman Modular (def, Scope, Lambda, import)",
     color: "linear-gradient(135deg, #4338ca 0%, #0d9488 100%)",
-    summary: "Prinsip DRY, definisi fungsi def, parameter vs argumen, return vs print, default/keyword argument, variable scope lokal/global, lambda, rekursi, dan import lintas file.",
-    keywords: "fungsi def dry parameter argumen return print scope lokal global lambda rekursi import modul",
+    summary: "Prinsip DRY, definisi fungsi def, parameter vs argumen, return vs print, keputusan arsitektural (skrip sekali pakai vs pustaka CAD), refaktoring modular, komposisi fungsi geometri, scope, lambda, rekursi, dan import.",
+    keywords: "fungsi def dry parameter argumen return print scope lokal global lambda rekursi import modul refaktoring cad separation of concerns main",
     sources: [
-      { id: "ap-js8", location: "Dasar Teori & TIK", snippet: "Fungsi def mendukung prinsip DRY. Parameter berada di definisi fungsi, argumen dikirim saat pemanggilan. return mengembalikan nilai; import memisahkan modul ke file lain." }
+      { id: "ap-js8", location: "Dasar Teori & TIK", snippet: "Fungsi def mendukung prinsip DRY. Parameter berada di definisi fungsi, argumen dikirim saat pemanggilan. return mengembalikan nilai; import memisahkan modul ke file lain." },
+      { id: "ap-kisi-uas", location: "Butir 5–9", snippet: "Studi kasus berantai Kode A vs Kode B, return vs print(), arsitektur skrip vs pustaka CAD, refaktoring modular, dan komposisi fungsi geometri." }
     ],
     sections: [
       {
@@ -408,8 +720,14 @@ window.PORTAL_DATA.modules.algopro = [
           { title: "↩️ return vs print()", body: "return mengirim nilai ke pemanggil untuk diolah lagi; print() hanya menampilkan teks lalu menghasilkan None." },
           { title: "🌐 Scope & import", body: "Variabel lokal hanya hidup di dalam fungsi; modul .py terpisah dipakai ulang lewat import." }
         ],
+        detailPoints: [
+          "Separation of Concerns (Kisi-Kisi UAS Butir 5–8): pisahkan fungsi input/validasi, pure function komputasi (berbasis return), dan lapisan tampilan/output, lalu bungkus orkestrasinya dalam main() dengan guard if __name__ == '__main__':.",
+          "Keputusan Arsitektural: skrip otomatisasi sekali pakai (1 berkas) cukup linear agar hemat waktu, sedangkan pustaka geometri (seperti CAD) wajib modular, bebas input()/print(), dan mudah di-unit test.",
+          "Komposisi fungsi (Butir 9): saat bentuk masukan berubah (koordinat atau diagonal + sisi), tulis fungsi adaptor baru yang tetap memanggil ulang fungsi inti hitung_luas_persegi_panjang(p, l)."
+        ],
         pitfalls: [
           { wrong: "Menulis def luas(s): print(s*s) lalu menghitung total = luas(4) + luas(5).", why: "Fungsi tanpa return otomatis mengembalikan None; None + None memicu TypeError!", fix: "Gunakan return s * s." },
+          { wrong: "Menaruh input() dan print() langsung di dalam fungsi kalkulasi perpustakaan/library.", why: "Fungsi menjadi terikat ke konsol terminal sehingga tidak bisa dipakai di GUI/CAD maupun diuji otomatis.", fix: "Terima data lewat parameter dan kirim hasil lewat return." },
           { wrong: "Fungsi rekursif tanpa base case.", why: "Fungsi memanggil dirinya sendiri tanpa henti hingga RecursionError.", fix: "Selalu sediakan kondisi berhenti seperti if n <= 1: return 1." }
         ]
       },
@@ -427,10 +745,10 @@ window.PORTAL_DATA.modules.algopro = [
       { front: "Base Case pada Rekursi", back: "Kondisi penghenti wajib agar fungsi rekursif tidak terjebak pemanggilan tak terbatas." }
     ],
     quiz: [
-      { q: "Nilai apa yang dikembalikan sebuah fungsi Python jika tidak memiliki pernyataan return?", opts: ["A. '' (string kosong)","B. False","C. 0","D. None"], ans: "D", why: ["String kosong hanya diperoleh jika dikembalikan secara eksplisit atau dari ekspresi string.","False dan None sama-sama dapat dianggap salah dalam kondisi, tetapi keduanya berbeda.","Angka 0 adalah nilai numerik, bukan hasil implisit fungsi tanpa return.",""], exp: "Secara default fungsi tanpa return mengembalikan objek None.", sec: 0 },
-      { q: "Pada kode def hitung(a, b=10):, b=10 disebut sebagai...", opts: ["A. Exception","B. Parameter baku","C. Global variable","D. Lambda"], ans: "B", exp: "Jika pemanggil tidak mengisi argumen b, Python otomatis memakai 10.", sec: 1, why: ["Exception adalah objek kesalahan saat runtime, bukan nilai default parameter fungsi.","","b berada di dalam ruang lingkup lokal parameter fungsi, bukan variabel global.","Lambda adalah fungsi anonim satu baris, bukan parameter pada definisi def."] },
-      { q: "Manakah definisi fungsi lambda satu baris untuk mengalikan x dengan 2?", opts: ["A. f = lambda x: 2*x","B. def lambda x: x*2","C. f = (x) => x * 2","D. lambda(x) = x * 2"], ans: "A", exp: "Sintaks fungsi anonim Python adalah lambda argumen: ekspresi.", sec: 1, why: ["","Kata kunci def dan lambda tidak boleh digabungkan bersamaan di Python.","Notasi panah (x) => x * 2 adalah sintaks arrow function JavaScript, bukan Python.","Lambda Python tidak memakai tanda kurung di sekitar parameter atau tanda '=' untuk tubuhnya."] },
-      { q: "Keuntungan utama memisahkan kumpulan fungsi ke file modul_akademik.py lalu memanggilnya via import adalah...", opts: ["A. Menghindari penggunaan variabel","B. Mempercepat kecepatan Wi-Fi","C. Memudahkan uji dan pakai ulang","D. Memperbesar ukuran RAM"], ans: "C", exp: "Modularitas menjaga pemisahan tanggung jawab dan memudahkan perawatan.", sec: 0, why: ["Program modular tetap menggunakan variabel seperti biasa.","Pemisahan berkas kode sama sekali tidak memengaruhi kecepatan koneksi Wi-Fi.","","Mengimpor modul tidak menambah kapasitas fisik RAM komputer."] }
+      { uas: true, q: "Nilai apa yang dikembalikan sebuah fungsi Python jika tidak memiliki pernyataan return?", opts: ["A. '' (string kosong)","B. False","C. 0","D. None"], ans: "D", why: ["String kosong hanya diperoleh jika dikembalikan secara eksplisit atau dari ekspresi string.","False dan None sama-sama dapat dianggap salah dalam kondisi, tetapi keduanya berbeda.","Angka 0 adalah nilai numerik, bukan hasil implisit fungsi tanpa return.",""], exp: "Secara default fungsi tanpa return mengembalikan objek None.", sec: 0 },
+      { uas: true, q: "Pada kode def hitung(a, b=10):, b=10 disebut sebagai...", opts: ["A. Exception","B. Parameter baku","C. Global variable","D. Lambda"], ans: "B", exp: "Jika pemanggil tidak mengisi argumen b, Python otomatis memakai 10.", sec: 1, why: ["Exception adalah objek kesalahan saat runtime, bukan nilai default parameter fungsi.","","b berada di dalam ruang lingkup lokal parameter fungsi, bukan variabel global.","Lambda adalah fungsi anonim satu baris, bukan parameter pada definisi def."] },
+      { uas: true, q: "Manakah definisi fungsi lambda satu baris untuk mengalikan x dengan 2?", opts: ["A. f = lambda x: 2*x","B. def lambda x: x*2","C. f = (x) => x * 2","D. lambda(x) = x * 2"], ans: "A", exp: "Sintaks fungsi anonim Python adalah lambda argumen: ekspresi.", sec: 1, why: ["","Kata kunci def dan lambda tidak boleh digabungkan bersamaan di Python.","Notasi panah (x) => x * 2 adalah sintaks arrow function JavaScript, bukan Python.","Lambda Python tidak memakai tanda kurung di sekitar parameter atau tanda '=' untuk tubuhnya."] },
+      { uas: true, q: "Keuntungan utama memisahkan kumpulan fungsi ke file modul_akademik.py lalu memanggilnya via import adalah...", opts: ["A. Menghindari penggunaan variabel","B. Mempercepat kecepatan Wi-Fi","C. Memudahkan uji dan pakai ulang","D. Memperbesar ukuran RAM"], ans: "C", exp: "Modularitas menjaga pemisahan tanggung jawab dan memudahkan perawatan.", sec: 0, why: ["Program modular tetap menggunakan variabel seperti biasa.","Pemisahan berkas kode sama sekali tidak memengaruhi kecepatan koneksi Wi-Fi.","","Mengimpor modul tidak menambah kapasitas fisik RAM komputer."] }
     ],
     essays: [
       {
@@ -486,7 +804,7 @@ window.PORTAL_DATA.modules.algopro = [
     ],
     quiz: [
       { q: "Mode open() yang menghapus seluruh isi file lama saat dibuka adalah...", opts: ["A. 'rt'","B. 'r'","C. 'a'","D. 'w'"], ans: "D", why: ["rt membuka teks untuk dibaca, bukan untuk mengganti isi.","r memilih pembacaan dan tidak memotong isi lama.","a menambahkan tulisan di akhir sambil mempertahankan isi terdahulu.",""], exp: "Mode 'w' membuat file baru bila belum ada, atau mengosongkan (truncate) total isi file lama bila file sudah ada.", sec: 0 },
-      { q: "Error yang muncul saat menjalankan int('Polines') di Python adalah...", opts: ["A. ValueError","B. FileNotFoundError","C. ZeroDivisionError","D. KeyError"], ans: "A", exp: "String huruf tidak bisa dikonversi ke integer sehingga memicu ValueError.", sec: 0, why: ["","FileNotFoundError hanya muncul saat gagal membuka berkas yang tidak ada di disk.","ZeroDivisionError hanya terjadi ketika membagi angka dengan nol.","KeyError muncul saat mengakses kunci dictionary yang tidak ditemukan."] },
+      { uas: true, q: "Error yang muncul saat menjalankan int('Polines') di Python adalah...", opts: ["A. ValueError","B. FileNotFoundError","C. ZeroDivisionError","D. KeyError"], ans: "A", exp: "String huruf tidak bisa dikonversi ke integer sehingga memicu ValueError.", sec: 0, why: ["","FileNotFoundError hanya muncul saat gagal membuka berkas yang tidak ada di disk.","ZeroDivisionError hanya terjadi ketika membagi angka dengan nol.","KeyError muncul saat mengakses kunci dictionary yang tidak ditemukan."] },
       { q: "Fungsi dari modul json untuk mengubah objek list/dict Python langsung ke dalam file adalah...", opts: ["A. json.parse()","B. json.dump()","C. json.open()","D. json.load()"], ans: "B", exp: "json.dump(obj, file) melakukan serialisasi langsung ke objek berkas.", sec: 1, why: ["JSON.parse() adalah fungsi JavaScript; Python memakai json.load() atau json.loads().","","Modul json tidak memiliki fungsi json.open(); berkas dibuka lewat fungsi bawaan open().","json.load() digunakan untuk membaca JSON dari file menjadi objek Python, kebalikan dari menulis."] },
       { q: "Pada blok try-except-else-finally, blok yang SELALU dieksekusi baik terjadi error maupun tidak adalah...", opts: ["A. finally","B. else","C. try","D. except"], ans: "A", exp: "Blok finally selalu berjalan di akhir untuk pembersihan sumber daya.", sec: 0, why: ["","Blok else hanya dieksekusi jika blok try selesai tanpa terjadi exception.","Blok try bisa berhenti di tengah jalan jika baris awal langsung memicu exception.","Blok except hanya dieksekusi saat terjadi exception yang cocok."] }
     ],
