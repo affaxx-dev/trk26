@@ -1,5 +1,11 @@
 # Changelog — TRK26
 
+## `3.4.2` · 2026-12-28 · Halaman Kisi-Kisi UAS dan fokus Algopro
+
+- **Arsitektur 2 lapis Kisi-Kisi UAS (*reusable*):** tipe halaman khusus `isBlueprint` di bawah Peta Konsep dengan komponen peta bernomor interaktif, dukungan blok kode dan catatan peringatan pada esai, lencana `UAS` di sidebar/Peta Konsep/Hub, filter **Fokus UAS**, serta paket **Simulasi Ujian Fokus Kisi-Kisi UAS (10 Soal)** tanpa mengubah kontrak `80` modul dan `343` soal Supabase.
+- **Bedah tuntas 10 butir Kisi-Kisi UAS Algopro:** mencakup algoritma vs pseudocode vs *flowchart* vs kode, pelanggaran ciri Knuth, *pseudocode* validasi persegi panjang, jebakan `int("5.5")` -> `ValueError`, perbandingan Kode A vs Kode B, `return` vs `print()`, skrip sekali pakai vs pustaka CAD, refaktoring modular (`main()` + `__name__ == "__main__"`), desain ulang geometri koordinat/diagonal `(d-s)*(d+s)`, dan presisi/*overflow*/*underflow* IEEE 754 (`Decimal`, `Fraction`, logaritma, `math.isclose`).
+- **Latihan & Lab UAS Algopro:** tambahan 10 soal esai resmi berkode dan kerangka jawaban, 10 *flashcard* kilat H-1 (total 333 *flashcard*), 13 soal PG bertag `uas: true`, pengayaan modul `AP 01`/`AP 02`/`AP 06`, preset ke-7 `Lab AP` (*Modular & Diagonal UAS*), serta pendaftaran rujukan internal dokumen kisi-kisi dosen.
+
 ## `3.4.1` · 2026-12-27 · Tautan materi langsung dan 100 persen pembahasan opsi
 
 - **100% pembahasan khusus pilihan salah:** seluruh **343 soal** di 9 mata kuliah kini memiliki alasan spesifik untuk ketiga pengecohnya (total **1.029** pembahasan distraktor, naik dari 252).

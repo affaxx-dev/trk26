@@ -43,7 +43,7 @@ test('release build: openbot-site stays <= 20 files and uses lazy labs.bundle.js
 
 test('release build: bundled Service Worker precaches all 9 labs, hub-motion, and serves offline', async () => {
   const swSource = fs.readFileSync(path.join(CF_APP, 'sw.js'), 'utf8');
-  assert.match(swSource, /const CACHE_NAME = 'portal-ti1a-v3\.4\.1-bundle-[0-9a-f]{16}';/);
+  assert.match(swSource, /const CACHE_NAME = 'portal-ti1a-v3\.4\.2-bundle-[0-9a-f]{16}';/);
   for (const rel of [...LAB_FILES, 'assets/hub-motion.js']) {
     assert.ok(swSource.includes(`"./${rel}"`), 'SW precache missing: ' + rel);
   }

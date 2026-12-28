@@ -10,7 +10,7 @@ Dibangun tanpa *framework* maupun *bundler* berat: cukup HTML, CSS, JavaScript m
 
 <p>
   <a href="https://github.com/affaxx-dev/trk26/actions/workflows/ci.yml"><img src="https://github.com/affaxx-dev/trk26/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
-  <img src="https://img.shields.io/badge/versi-3.4.1-2563eb?style=flat" alt="Versi 3.4.1" />
+  <img src="https://img.shields.io/badge/versi-3.4.2-2563eb?style=flat" alt="Versi 3.4.2" />
   <img src="https://img.shields.io/badge/matkul-9_aktif-0d9488?style=flat" alt="9 Mata Kuliah" />
   <img src="https://img.shields.io/badge/stack-Vanilla_JS_%2B_PWA-1e293b?style=flat" alt="Vanilla JS + PWA" />
   <img src="https://img.shields.io/badge/lisensi-MIT-16a34a?style=flat" alt="Lisensi MIT" />
@@ -35,6 +35,10 @@ Dibangun tanpa *framework* maupun *bundler* berat: cukup HTML, CSS, JavaScript m
 
 ---
 
+## v3.4.2 · Halaman Kisi-Kisi UAS dan fokus Algopro
+
+TRK26 kini memiliki arsitektur 2 lapis **Kisi-Kisi UAS** (*reusable* untuk seluruh 9 mata kuliah) tanpa memecah kontrak 80 modul reguler maupun 343 soal di Supabase: halaman khusus `Kisi-Kisi UAS` dengan peta bernomor interaktif, lencana dan filter **Fokus UAS**, serta paket **Simulasi Ujian Fokus Kisi-Kisi (10 Soal)**. Diterapkan penuh pertama kali pada **Algoritma & Pemrograman** mencakup seluruh 10 butir kisi-kisi dosen (hingga desain ulang geometri koordinat/diagonal dan presisi IEEE 754), 10 soal esai berkode, 10 *flashcard* kilat H-1 (total **333 flashcard**), pengayaan `AP 01`/`AP 02`/`AP 06`, dan preset ke-7 `Lab AP`.
+
 ## v3.4.1 · Tautan materi langsung dan 100% pembahasan opsi
 
 Seluruh **343 soal** (1.029 pengecoh) di **80 modul** kini dilengkapi alasan khusus mengapa setiap pilihan salah keliru, serta tombol lompat langsung ke subbab materi terkait dari kuis modul maupun hasil Simulasi Ujian. Kesalahan Simulasi Ujian otomatis masuk ke daftar *Perlu dipelajari lagi* di Ruang Belajar. Seluruh 9 lab interaktif dimuat malas (*lazy-load*) saat dibuka untuk meringankan muat awal ~191 KB sambil tetap tersedia offline, dan kontras seluruh 6 tema warna terverifikasi WCAG AA (`>= 4,5:1`). Lihat [evaluasi 343 soal](docs/EVALUASI_3_4.md).
@@ -52,20 +56,20 @@ Seluruh **343 soal** (1.029 pengecoh) di **80 modul** kini dilengkapi alasan khu
 
 ## Cakupan Mata Kuliah
 
-Seluruh 9 mata kuliah Semester 1 (Ganjil 2026/2027) aktif dengan total **80 modul belajar**, **9 peta konsep**, **343 soal kuis**, **323 flashcard**, dan **9 lab interaktif** (dihitung langsung dari `data/*.js`):
+Seluruh 9 mata kuliah Semester 1 (Ganjil 2026/2027) aktif dengan total **80 modul belajar**, **9 peta konsep**, **343 soal kuis**, **333 flashcard**, dan **9 lab interaktif** (dihitung langsung dari `data/*.js`):
 
 | Kode | Mata Kuliah | Modul | Soal Kuis | Flashcard | Fokus & Lab Interaktif |
 | --- | --- | ---: | ---: | ---: | --- |
 | `PTI` | Pengantar Teknologi Informasi | 10 | 41 | 31 | CBIS, E-Commerce, ERP, DSS, SDLC, Cloud & XR (`lab-pti.js`) |
 | `K3 & Etika` | Kode Etik Profesi & K3 | 4 | 20 | 16 | OHSAS 18001, SOAC, HIRADC 5×5, Regulasi K3 RI (`lab-k3.js`) |
 | `SBD` | Sistem Basis Data | 14 | 74 | 56 | ERD, Normalisasi, SQL JOIN/DML/DDL/Views (`erd-lab.js`) |
-| `Algopro` | Algoritma & Pemrograman | 9 | 36 | 36 | Flowchart, Python, modularitas, StegoVault (`lab-algopro.js`) |
+| `Algopro` | Algoritma & Pemrograman | 9 | 36 | 46 | Flowchart, Python, modularitas, Kisi-Kisi UAS, StegoVault (`lab-algopro.js`) |
 | `SO` | Sistem Operasi | 10 | 40 | 40 | Linux, `chmod`, SSH, pipeline, Bash (`lab-so.js`) |
 | `Arkom` | Arsitektur Komputer | 10 | 40 | 40 | CPU, cache, I/O, biner & rangkaian digital (`lab-arkom.js`) |
 | `Matdis` | Matematika Diskrit | 8 | 32 | 32 | Logika, himpunan, cipher klasik, graf & tree (`lab-matdis.js`) |
 | `DGM` | Desain Grafis & Multimedia | 6 | 24 | 24 | Vektor, *Design Thinking*, tipografi, kemasan (`lab-dgm.js`) |
 | `B. Indo` | Bahasa Indonesia | 9 | 36 | 48 | Ragam baku, EYD V, kalimat efektif, karya ilmiah (`lab-bindo.js`) |
-| **Total** | **9 Mata Kuliah** | **80** | **343** | **323** | **9 / 9 lab aktif** |
+| **Total** | **9 Mata Kuliah** | **80** | **343** | **333** | **9 / 9 lab aktif** |
 
 ---
 
@@ -139,6 +143,7 @@ node --check assets/app.js
 
 ## Status & Rilis Terakhir
 
+- **`v3.4.2`:** arsitektur 2 lapis Kisi-Kisi UAS (halaman khusus, lencana/filter Fokus UAS, paket Simulasi 10 soal UAS) dan bedah penuh 10 butir Kisi-Kisi UAS Algopro beserta 10 esai berkode, 10 *flashcard* H-1, pengayaan `AP 01`/`AP 02`/`AP 06`, dan preset ke-7 `Lab AP`.
 - **`v3.4.1`:** 100% pembahasan khusus pilihan salah (343/343 soal, 1.029 distraktor), tautan soal keliru ke subbab materi, integrasi kesalahan Simulasi Ujian ke Ruang Belajar, perbaikan kontras 6 tema, label 13 referensi internal, dan lazy-load 9 lab interaktif.
 - **`v3.4.0`:** Ruang Belajar berbasis kesalahan kuis, contoh bertahap 80/80 modul, 252 pembahasan pilihan keliru, perapihan redaksi 96 soal, beranda baru, ikon SVG seragam, dan latar tematik paralaks 9 mata kuliah.
 - **`v3.3.11`:** identitas TRK26, pencarian lengkap, akses keyboard, dan pemulihan latihan per modul.

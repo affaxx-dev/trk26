@@ -3,7 +3,7 @@ window.PORTAL_DATA = Object.assign(window.PORTAL_DATA || {}, {
     title: "TRK26",
     kelas: "Prodi D4 TRK • Polines",
     semester: "Semester 1 (Ganjil 2026/2027)",
-    version: "3.4.1",
+    version: "3.4.2",
     driveFolderUrl: "https://drive.google.com/drive/folders/19bFx1cS8O_sy-Mh_s7KxZqev5LrDX1fM",
     creator: {
       name: "Akhmad Muwaffaq",
@@ -14,6 +14,17 @@ window.PORTAL_DATA = Object.assign(window.PORTAL_DATA || {}, {
   },
   // Newest first. Keep these notes bundled so they work without a connection.
   releases: [
+    {
+      version: '3.4.2', date: '2026-12-28', title: 'Halaman Kisi-Kisi UAS dan fokus Algopro',
+      added: [
+        'Halaman khusus Kisi-Kisi UAS terintegrasi di bawah Peta Konsep lengkap dengan peta bernomor interaktif, lencana UAS, dan filter Fokus UAS untuk mata kuliah berkisi-kisi resmi.',
+        'Bedah lengkap 10 butir Kisi-Kisi UAS Algopro (pseudocode bervalidasi, jebakan int("5.5"), Kode A vs Kode B, return vs print, arsitektur CAD, refaktoring modular, geometri koordinat/diagonal, serta presisi IEEE 754), 10 soal latihan esai berkode, 10 flashcard kilat H-1, dan preset ke-7 Lab AP.',
+        'Paket Simulasi Ujian Fokus Kisi-Kisi UAS (10 Soal) untuk mata kuliah dengan minimal 10 soal PG bertanda fokus UAS.'
+      ],
+      changed: [
+        'Modul AP 01, AP 02, dan AP 06 diperkaya dengan materi inti kisi-kisi UAS serta lencana Fokus UAS tanpa mengubah jumlah modul reguler maupun kontrak sinkronisasi server.'
+      ]
+    },
     {
       version: '3.4.1', date: '2026-12-27', title: 'Tautan materi langsung dan 100 persen pembahasan opsi',
       added: [

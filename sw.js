@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const CACHE_NAME = 'portal-ti1a-v3.4.1-study';
+  const CACHE_NAME = 'portal-ti1a-v3.4.2-study';
   const PRECACHE_URLS = [
     './',
     './index.html',
